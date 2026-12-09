@@ -5,6 +5,7 @@
 /// event-name strings or import a Firebase analytics package directly.
 abstract final class AnalyticsEvents {
   static const String appOpen = 'app_open';
+  static const String windowsFirstOpen = 'windows_first_open';
   static const String mapOpened = 'map_opened';
   static const String pdfOpened = 'pdf_opened';
   static const String search = 'search';

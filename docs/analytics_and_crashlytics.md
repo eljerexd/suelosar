@@ -4,8 +4,10 @@
 
 Application code depends only on `AnalyticsService`. Firebase event names,
 parameters, failure normalization, and SDK calls stay inside
-`FirebaseAnalyticsService`. The implementation is registered once during
-startup, after Firebase initialization.
+`FirebaseAnalyticsService`. Supported mobile/macOS platforms register it after
+Firebase initialization. Windows uses `WindowsInstallAnalyticsService`; it does
+not initialize Firebase and only reports pseudonymous installation opens via
+the Vercel Measurement Protocol endpoint.
 
 Event calls are fire-and-forget. Callers use `unawaited`, the analytics service
 silently absorbs SDK failures, and no analytics path performs synchronous disk
@@ -43,6 +45,25 @@ keys other than `duration_ms` and `reason`.
 Firebase itself collects platform-level data according to its standard SDK
 configuration. Review the Google Play Data safety declaration whenever the SDK
 configuration changes.
+
+## Windows installation activity
+
+Windows persists a cryptographically random numeric GA4 `client_id` in
+`SharedPreferences`, separately from the synchronization UUID. It sends
+`windows_first_open` once after the server acknowledges it and `app_open` at
+most once per UTC date. A failed request is not marked sent and can be retried
+on a later startup/resume. Requests are fire-and-forget and abort after two
+seconds; analytics errors never interrupt application startup or use. The
+server accepts only these events, applies an aggregate Redis rate limit, and
+forwards them to a configured GA4 Web stream. It does not persist the client ID
+in Redis or log request bodies.
+
+GA4 reserves `first_open`, so Windows uses `windows_first_open`. For a daily
+installation estimate, report distinct `Total users` for `app_open`, not raw
+event count. This is an installation-open proxy, not a person count or a
+measurement of foreground duration. The GA4 Measurement Protocol secret stays
+in Vercel Production environment variables and must never be shipped in the
+app or installer.
 
 ## Adding an event safely
 

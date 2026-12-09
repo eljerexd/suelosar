@@ -15,6 +15,7 @@ void main() {
   test('analytics catalog and parameter allowlist remain privacy safe', () {
     const expectedEvents = <String>{
       'app_open',
+      'windows_first_open',
       'map_opened',
       'pdf_opened',
       'search',
@@ -28,20 +29,20 @@ void main() {
       'sync_failed',
       'feedback_opened',
     };
-    final eventSource = File(
-      'lib/analytics/analytics_events.dart',
-    ).readAsStringSync();
-    final declaredEvents = RegExp(
-      r"static const String [a-zA-Z]+ = '([^']+)';",
-    ).allMatches(eventSource).map((match) => match.group(1)).toSet();
+    final eventSource = File('lib/analytics/analytics_events.dart')
+        .readAsStringSync();
+    final declaredEvents = RegExp(r"static const String [a-zA-Z]+ = '([^']+)';")
+        .allMatches(eventSource)
+        .map((match) => match.group(1))
+        .toSet();
     expect(declaredEvents, expectedEvents);
 
-    final firebaseSource = File(
-      'lib/analytics/firebase_analytics_service.dart',
-    ).readAsStringSync();
-    final parameterKeys = RegExp(
-      r"'([a-z_]+)'\s*:",
-    ).allMatches(firebaseSource).map((match) => match.group(1)).toSet();
+    final firebaseSource = File('lib/analytics/firebase_analytics_service.dart')
+        .readAsStringSync();
+    final parameterKeys = RegExp(r"'([a-z_]+)'\s*:")
+        .allMatches(firebaseSource)
+        .map((match) => match.group(1))
+        .toSet();
     expect(parameterKeys, <String>{'duration_ms', 'reason'});
   });
 
@@ -83,31 +84,26 @@ void main() {
     expect(_occurrences(mapSource, '.logFavoriteAdded()'), 1);
     expect(_occurrences(mapSource, '.logGpsEnabled()'), 1);
 
-    final pdfSource = File(
-      'lib/screens/pdf_viewer_screen.dart',
-    ).readAsStringSync();
+    final pdfSource = File('lib/screens/pdf_viewer_screen.dart')
+        .readAsStringSync();
     expect(_occurrences(pdfSource, '.logPdfOpened()'), 1);
     expect(pdfSource, contains('if (_pdfOpenLogged) return;'));
 
-    final searchSource = File(
-      'lib/analytics/analytics_actions.dart',
-    ).readAsStringSync();
+    final searchSource = File('lib/analytics/analytics_actions.dart')
+        .readAsStringSync();
     expect(_occurrences(searchSource, '.logSearch()'), 1);
 
-    final soilMapsSource = File(
-      'lib/screens/soil_maps_screen.dart',
-    ).readAsStringSync();
+    final soilMapsSource = File('lib/screens/soil_maps_screen.dart')
+        .readAsStringSync();
     expect(_occurrences(soilMapsSource, '.logFavoriteAdded()'), 1);
 
-    final settingsSource = File(
-      'lib/screens/settings_screen.dart',
-    ).readAsStringSync();
+    final settingsSource = File('lib/screens/settings_screen.dart')
+        .readAsStringSync();
     expect(_occurrences(settingsSource, '.logGpsEnabled()'), 1);
     expect(_occurrences(settingsSource, '.logFeedbackOpened()'), 1);
 
-    final syncSource = File(
-      'lib/sync/sync_coordinator.dart',
-    ).readAsStringSync();
+    final syncSource = File('lib/sync/sync_coordinator.dart')
+        .readAsStringSync();
     expect(_occurrences(syncSource, '.logSyncStarted()'), 1);
     expect(_occurrences(syncSource, '.logSyncCompleted('), 1);
     expect(_occurrences(syncSource, '.logSyncFailed('), 2);
@@ -155,9 +151,8 @@ void main() {
   });
 
   test('Crashlytics production fatal handlers remain configured', () {
-    final serviceSource = File(
-      'lib/analytics/firebase_analytics_service.dart',
-    ).readAsStringSync();
+    final serviceSource = File('lib/analytics/firebase_analytics_service.dart')
+        .readAsStringSync();
     expect(serviceSource, contains('FlutterError.onError ='));
     expect(serviceSource, contains('recordFlutterFatalError'));
     expect(serviceSource, contains('PlatformDispatcher.instance.onError ='));

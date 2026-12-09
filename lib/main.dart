@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import 'analytics/firebase_analytics_service.dart';
 import 'analytics/analytics_service.dart';
+import 'analytics/windows_install_analytics_service.dart';
 import 'app/suelos_ar_app.dart';
 import 'firebase_options.dart';
 import 'services/device_identity_service.dart';
@@ -22,10 +23,18 @@ Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
   unawaited(_cleanupUpdateHelperDirectory(args));
 
-  await FirebaseAnalyticsService.initialize(
-    optionsProvider: () => DefaultFirebaseOptions.currentPlatform,
-  );
-  unawaited(AnalyticsService.instance.logAppOpen());
+  final isWindowsApp =
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.windows;
+  if (isWindowsApp) {
+    final analytics = WindowsInstallAnalyticsService();
+    AnalyticsService.register(analytics);
+    analytics.start();
+  } else {
+    await FirebaseAnalyticsService.initialize(
+      optionsProvider: () => DefaultFirebaseOptions.currentPlatform,
+    );
+    unawaited(AnalyticsService.instance.logAppOpen());
+  }
   await DeviceIdentityService.instance.initialize();
   await const LocalSyncMigrationService().migrate();
   await SettingsService.instance.initialize();
@@ -34,8 +43,6 @@ Future<void> main(List<String> args) async {
       updatePreviewModeEnabled &&
       !kIsWeb &&
       defaultTargetPlatform == TargetPlatform.windows;
-  final isWindowsApp =
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.windows;
   http.Client? windowsUpdateClient;
   if (isWindowsApp && !updatePreview) {
     try {
