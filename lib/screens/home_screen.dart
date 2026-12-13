@@ -24,6 +24,7 @@ import '../widgets/responsive_desktop_shell.dart';
 import '../widgets/windows_update_availability_dialog.dart';
 import '../widgets/windows_update_status_indicator.dart';
 import '../widgets/windows_update_success_dialog.dart';
+import '../widgets/windows_update_ui_text.dart';
 import 'personal_markers_screen.dart';
 import 'synchronization_screen.dart';
 
@@ -83,7 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(startupMessage),
+            content: Text(sanitizeWindowsUpdateUiText(startupMessage)),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -98,7 +99,14 @@ class _HomeScreenState extends State<HomeScreen> {
     final installedVersion = await confirmation.consume(
       installedVersionReader:
           widget.installedVersionReader ??
-          () async => (await PackageInfo.fromPlatform()).version,
+          () async {
+            final packageInfo = await PackageInfo.fromPlatform();
+            return UpdateVersion.fromPackageInfo(
+                  version: packageInfo.version,
+                  buildNumber: packageInfo.buildNumber,
+                )?.toString() ??
+                '';
+          },
     );
     if (installedVersion == null || !mounted || _updateSuccessDialogOpen) {
       return;
@@ -243,9 +251,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                   textAlign: TextAlign.center,
                                   style: Theme.of(context).textTheme.bodyLarge
                                       ?.copyWith(
-                                        color: Theme.of(
-                                          context,
-                                        ).colorScheme.onSurfaceVariant,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurfaceVariant,
                                         height: 1.35,
                                       ),
                                 ),
@@ -258,9 +266,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               title: 'Mapa de Suelos',
                               subtitle: 'Explorar el visor GIS interactivo.',
                               primary: true,
-                              onTap: () => Navigator.of(
-                                context,
-                              ).pushNamed(AppRoutes.gisMap),
+                              onTap: () =>
+                                  Navigator.of(context)
+                                      .pushNamed(AppRoutes.gisMap),
                             ),
                             const SizedBox(height: 18),
                             LayoutBuilder(
@@ -280,11 +288,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                         key: const ValueKey('module-soil-maps'),
                                         icon: AppIcons.pdf,
                                         title: 'Cartas de Suelo',
-                                        subtitle:
-                                            'Buscar y consultar cartas descriptivas en PDF.',
-                                        onTap: () => Navigator.of(
-                                          context,
-                                        ).pushNamed(AppRoutes.soilMaps),
+                                        subtitle: 'Buscar y consultar cartas descriptivas en PDF.',
+                                        onTap: () =>
+                                            Navigator.of(context)
+                                                .pushNamed(AppRoutes.soilMaps),
                                       ),
                                     ),
                                     SizedBox(
@@ -295,8 +302,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         ),
                                         icon: AppIcons.location,
                                         title: 'Marcadores',
-                                        subtitle:
-                                            'Registrar y administrar observaciones de campo.',
+                                        subtitle: 'Registrar y administrar observaciones de campo.',
                                         onTap: () => _openPersonalMarkers(
                                           context,
                                           desktopWindowService,
@@ -316,9 +322,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                           subtitle:
                                               'Preferencias de la aplicación.',
                                           subdued: true,
-                                          onTap: () => Navigator.of(
-                                            context,
-                                          ).pushNamed(AppRoutes.settings),
+                                          onTap: () => Navigator.of(context)
+                                              .pushNamed(AppRoutes.settings),
                                         ),
                                       ),
                                     ),
@@ -1069,9 +1074,8 @@ class _SyncSummaryRow extends StatelessWidget {
             child: Text(
               value,
               textAlign: TextAlign.end,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(fontWeight: FontWeight.w600),
             ),
           ),
         ],
@@ -1303,9 +1307,8 @@ class _ModuleCardState extends State<_ModuleCard> {
           textAlign: TextAlign.start,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant),
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: colorScheme.onSurfaceVariant),
         ),
       ],
     );

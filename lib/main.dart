@@ -15,12 +15,21 @@ import 'services/local_sync_migration_service.dart';
 import 'services/settings_service.dart';
 import 'services/windows_update_indicator_controller.dart';
 import 'services/windows_update_http_client.dart';
+import 'services/windows_installation_manifest.dart';
 import 'services/windows_update_preview_mode.dart';
 import 'services/windows_update_success_confirmation.dart';
 import 'sync/sync_bootstrap.dart';
 
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (kProfileMode || kDebugMode) {
+    debugPrint(
+      'LOCALITY_LABEL_DIAG_CAPTURE_READY '
+      '${DateTime.now().toUtc().toIso8601String()} '
+      'mode=${kProfileMode ? 'profile' : 'debug'} '
+      'platform=${defaultTargetPlatform.name}',
+    );
+  }
   unawaited(_cleanupUpdateHelperDirectory(args));
 
   final isWindowsApp =
@@ -68,21 +77,34 @@ Future<void> main(List<String> args) async {
           : null,
     ),
   );
+  if (isWindowsApp && !updatePreview) {
+    unawaited(_createTransitionManifestAfterStartup());
+  }
+}
+
+Future<void> _createTransitionManifestAfterStartup() async {
+  try {
+    await Future<void>.delayed(const Duration(seconds: 30));
+    final manifest =
+        await WindowsInstallationManifestService.forCurrentWindowsApp();
+    await manifest?.ensureTransitionBaseline();
+  } on Object catch (error, stackTrace) {
+    debugPrint('Windows installation manifest migration failed: $error');
+    debugPrintStack(stackTrace: stackTrace);
+  }
 }
 
 String? _startupUpdateMessage(List<String> args) {
   final outcome = _argumentValue(args, '--suelosar-update-result=');
   final version = _argumentValue(args, '--suelosar-update-version=');
   if (version == null ||
-      !RegExp(
-        r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$',
-      ).hasMatch(version)) {
+      !RegExp(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$')
+          .hasMatch(version)) {
     return null;
   }
   return switch (outcome) {
-    'cancelled' => 'La instalación de la versión $version se canceló.',
-    'recovered' =>
-      'No se completó la actualización a $version. SuelosAR volvió a abrirse; verificá la versión instalada.',
+    'cancelled' => 'La actualización se canceló.',
+    'recovered' => 'No se completó la actualización. SuelosAR volvió a abrirse; verificá el estado.',
     _ => null,
   };
 }
