@@ -18,6 +18,17 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
+val flutterSdkPath = Properties().apply {
+    rootProject.file("local.properties").inputStream().use(::load)
+}.getProperty("flutter.sdk") ?: error("flutter.sdk is missing from local.properties")
+val flutterProguardRules = File(
+    flutterSdkPath,
+    "packages/flutter_tools/gradle/flutter_proguard_rules.pro",
+)
+check(flutterProguardRules.isFile) {
+    "Flutter ProGuard rules not found at ${flutterProguardRules.path}"
+}
+
 val disableGeolocatorDiagnostic = providers
     .gradleProperty("disableGeolocatorDiagnostic")
     .map(String::toBoolean)
@@ -69,6 +80,18 @@ android {
             versionNameSuffix = "-beta"
             resValue("string", "app_name", "SuelosAR Beta")
         }
+        create("hostedQa") {
+            dimension = "env"
+            applicationIdSuffix = ".hostedqa"
+            versionNameSuffix = "-hosted-qa"
+            resValue("string", "app_name", "SuelosAR QA hospedada")
+        }
+        create("hostedQaSync") {
+            dimension = "env"
+            applicationIdSuffix = ".hostedqasynctest"
+            versionNameSuffix = "-hosted-qa-sync"
+            resValue("string", "app_name", "SuelosAR QA Sync")
+        }
         // Standalone APK distributed outside Google Play. Dart uses the
         // `web` flavor to keep Play Feature Delivery APIs disabled; the APK
         // packages provincial archives as regular assets.
@@ -84,7 +107,13 @@ android {
         create("release") {
             keyAlias = keystoreProperties["keyAlias"] as String
             keyPassword = keystoreProperties["keyPassword"] as String
-            storeFile = rootProject.file(keystoreProperties["storeFile"] as String)
+            storeFile = keystoreProperties.getProperty("storeFile")?.let { configuredPath ->
+                if (configuredPath.replace('\\', '/').startsWith("keys/")) {
+                    rootProject.projectDir.parentFile.resolve(configuredPath)
+                } else {
+                    rootProject.file(configuredPath)
+                }
+            }
             storePassword = keystoreProperties["storePassword"] as String
         }
     }
@@ -97,7 +126,13 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("release")
-            proguardFiles("proguard-rules.pro")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                flutterProguardRules,
+                "proguard-rules.pro",
+            )
         }
     }
 
@@ -129,13 +164,14 @@ flutter {
 // figura en google-services.json (solo tiene registrado "ar.com.suelosar"),
 // así que las tareas nativas de Google Services/Crashlytics fallarían para
 // Beta con "No matching client found for package name". Esto NO afecta a
-// Firebase en tiempo de ejecución: lib/main.dart inicializa Firebase con
-// FirebaseOptions explícitas (firebase_options.dart), no con los recursos
-// que generan estas tareas. Deshabilitarlas es reversible (basta con borrar
-// este bloque) y no toca google-services.json ni la config de producción.
+    // Firebase en tiempo de ejecución: lib/main.dart inicializa Firebase con
+    // FirebaseOptions explícitas (firebase_options.dart), no con los recursos
+    // que generan estas tareas. Los entrypoints QA no usan Firebase. Deshabilitar
+    // estas tareas para Beta y HostedQa evita exigir clientes de Firebase con
+    // application IDs de prueba; no toca google-services.json ni producción.
 afterEvaluate {
     tasks.matching {
-        it.name.contains("Beta") &&
+        (it.name.contains("Beta") || it.name.contains("HostedQa")) &&
             (it.name.contains("GoogleServices") || it.name.contains("Crashlytics"))
     }.configureEach {
         enabled = false

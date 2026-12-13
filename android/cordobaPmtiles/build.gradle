@@ -63,6 +63,12 @@ android {
         beta {
             dimension "env"
         }
+        hostedQa {
+            dimension "env"
+        }
+        hostedQaSync {
+            dimension "env"
+        }
     }
 
     // Assets-only module, no Kotlin/Java source — see santaFePmtiles for

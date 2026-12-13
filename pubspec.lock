@@ -669,7 +669,7 @@ packages:
     source: hosted
     version: "0.4.0-pre.1"
   maplibre_native:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: maplibre_native
       sha256: "7c28412d8c095b5b2507dcc586de48fd25d63a045d3bfab39bdd36a98a527f17"

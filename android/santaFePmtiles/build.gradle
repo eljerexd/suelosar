@@ -79,6 +79,12 @@ android {
         beta {
             dimension "env"
         }
+        hostedQa {
+            dimension "env"
+        }
+        hostedQaSync {
+            dimension "env"
+        }
     }
 
     // The generated sourceSets block above (applicationVariants.all)
