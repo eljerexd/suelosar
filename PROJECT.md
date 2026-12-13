@@ -20,13 +20,18 @@ La aplicación debe priorizar:
 
 Actualmente el proyecto ya dispone de:
 
-* Motor GIS propio.
-* Renderizado vectorial mediante PMTiles + Mapbox Vector Tiles.
-* Visualización interactiva de polígonos de suelo.
-* Apertura de Cartas de Suelo en PDF.
-* Selección de polígonos.
-* Optimizaciones de rendimiento para grandes volúmenes de datos.
-* Pipeline Docker para generar el mapa.
+* Visualización de polígonos de suelo desde PMTiles para Buenos Aires, Santa Fe y Córdoba.
+* Dos motores de render detrás de `SoilMapEngine`: MapLibre nativo y FlutterMap.
+  En Windows se usa MapLibre si Vulkan inicializa correctamente; si no, FlutterMap.
+  La selección es interna; no hay selector visible para el usuario.
+* Mapa base de referencia offline por provincia (provincias, departamentos, ríos,
+  rutas, ciudades) desde `assets/maps/agronomic_reference_map*.json`.
+* Búsqueda de series, cartas de suelo en PDF, selección de polígonos, marcadores,
+  favoritos y mediciones.
+* Sincronización entre dispositivos con Supabase (autenticación anónima, vinculación
+  por código, cola persistente).
+* Actualizador de Windows desde GitHub Releases, con paquetes diferenciales
+  verificados por SHA-256 y instalador completo como recuperación.
 
 ---
 
@@ -58,13 +63,11 @@ Prioridad baja:
 
 # Tecnologías
 
-* Flutter
-* Dart
-* PMTiles
-* Mapbox Vector Tiles (MVT)
-* SQLite
-* Docker
-* Tippecanoe
+* Flutter / Dart
+* MapLibre nativo (`maplibre`, `maplibre_native`) y `flutter_map`
+* PMTiles y Mapbox Vector Tiles (MVT)
+* Supabase (autenticación anónima, RPC, migraciones SQL)
+* Play Feature Delivery (Android) y Inno Setup (Windows)
 * Git
 
 ---
@@ -75,15 +78,23 @@ La aplicación está dividida en módulos.
 
 lib/
 
-* constants/
-* data/
-* gis/
-* models/
-* screens/
-* services/
-* widgets/
+* main.dart: arranque (identidad de dispositivo, migración local, sync, actualizador, `runApp`).
+* app/: rutas de la aplicación.
+* analytics/: analítica de instalación de Windows.
+* constants/, models/, repositories/, export/, utils/
+* gis/: motor GIS, capas, repositorios PMTiles y engines (`gis/engine/`).
+* pairing/ y sync/: sincronización, vinculación de dispositivos y gates de arranque.
+* screens/ y widgets/: UI (una pantalla por archivo).
+* services/: actualizador de Windows, manifiesto de instalación, pairing y sync.
 
-El módulo GIS es independiente del resto de la aplicación.
+Los entrypoints de QA (`sync_qa_main.dart`, `sync_hosted_qa_main.dart`,
+`sync_hosted_qa_sync_main.dart`) son alternativos al principal y no cambian la app.
+
+El módulo GIS es independiente del resto de la aplicación en su API: la UI usa
+`SoilMapEngine`, no un widget de mapa concreto.
+
+Documentación técnica detallada: `docs/ARQUITECTURA_GIS_MAPLIBRE_1_8_ES.md`,
+`docs/SUPABASE_SYNC_E2E_AND_PAIRING_DIAGNOSTICS.md`, `docs/WINDOWS_DIFFERENTIAL_UPDATER_*`.
 
 ---
 
