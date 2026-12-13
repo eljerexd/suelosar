@@ -27,6 +27,7 @@ migrate_working_dir/
 # is commented out by default.
 #.vscode/
 .vscode/supabase.env.json
+.vscode/supabase.hostedqa.env.json
 
 # Flutter/Dart/Pub related
 **/doc/api/
@@ -71,3 +72,43 @@ app.*.map.json
 /flutter_*.png
 node_modules/
 node_modules
+
+# Local signing credentials and environment-specific secrets
+# See https://flutter.dev/to/reference-keystore
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+key.properties
+secrets.properties
+.env
+.env.*
+!.env.example
+!.env.*.example
+supabase/.temp/
+
+# Local build outputs and installers: keep out of the repository
+# (store them outside the repo, e.g. suelosar-external-*).
+*.apk
+*.aab
+*.msi
+/artifacts/
+/build-*/
+/.dart_tool-*/
+/.widget_preview/
+/.tls-build
+/release-symbols/
+/META-INF/
+/data/
+/suelosar_diag.txt
+*.output
+
+# Local-only signing and key material (only the README is versioned)
+/keys/*
+!/keys/README.md
+
+# Third-party redistributable prerequisite for the Windows installer:
+# keep it in tool/prerequisites locally, do not version the binary.
+/tool/prerequisites/*.exe
