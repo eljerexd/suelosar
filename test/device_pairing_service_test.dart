@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:suelosar/pairing/device_pairing_backend.dart';
@@ -83,6 +85,62 @@ void main() {
 
     service.dispose();
   });
+
+  test(
+    'pairing consumes the bootstrap registration without a second RPC',
+    () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final backend = _PairingBackendFake();
+      final ready = Completer<PairingBootstrapResult>();
+      var registrationCalls = 0;
+      final service = DevicePairingService(
+        backend: backend,
+        registrationLoader: () async => _registration,
+        registerDevice: (_) {
+          registrationCalls++;
+          return ready.future;
+        },
+      );
+
+      final starting = service.start();
+      await Future<void>.delayed(Duration.zero);
+      expect(backend.registrationCalls, 0);
+      expect(registrationCalls, 1);
+
+      ready.complete(_bootstrapResult(backend));
+      await starting;
+      expect(backend.registrationCalls, 0);
+      expect(service.status, DevicePairingStatus.idle);
+      expect(service.isRegistered, isTrue);
+
+      service.dispose();
+    },
+  );
+
+  test(
+    'does not call pairing backend when the shared bootstrap is blocked',
+    () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final backend = _PairingBackendFake();
+      final service = DevicePairingService(
+        backend: backend,
+        registrationLoader: () async => _registration,
+        registerDevice: (_) async =>
+            throw const DevicePairingException('P0001 registration rejected'),
+      );
+
+      await expectLater(
+        service.start(),
+        throwsA(isA<DevicePairingException>()),
+      );
+
+      expect(backend.registrationCalls, 0);
+      expect(service.status, DevicePairingStatus.error);
+      expect(service.lastError, 'P0001 registration rejected');
+
+      service.dispose();
+    },
+  );
 
   test('manual and QR pairing share the same service workflow', () async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
@@ -285,3 +343,9 @@ class _PairingBackendFake implements DevicePairingBackend {
     return updated;
   }
 }
+
+PairingBootstrapResult _bootstrapResult(_PairingBackendFake backend) =>
+    PairingBootstrapResult(
+      group: backend.group,
+      devices: backend.storedDevices,
+    );

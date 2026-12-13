@@ -12,6 +12,8 @@ import '../sync/sync_coordinator.dart';
 import '../sync/sync_engine.dart';
 import '../sync/sync_operation.dart';
 import '../sync/sync_status.dart';
+import '../sync/sync_startup_failure.dart';
+import '../pairing/supabase_device_pairing_backend.dart';
 import 'connectivity_service.dart';
 import 'device_identity_service.dart';
 
@@ -30,8 +32,10 @@ class SynchronizationService extends ChangeNotifier {
     String Function()? backendAdapterName,
     Duration? Function()? pollingInterval,
     String? Function()? backendStartupError,
+    SyncStartupFailureKind? Function()? startupFailureKind,
     InitialHistorySyncProgress Function()? initialHistoryProgress,
     SynchronizeAction? reuploadLocalDataAction,
+    SynchronizeAction? retryStartupAction,
   }) : _engine = engine ?? SyncEngine.instance,
        _connectivity = connectivity ?? ConnectivityService.instance,
        _queue = queue ?? SyncEngine.instance.queue,
@@ -47,11 +51,14 @@ class SynchronizationService extends ChangeNotifier {
            pollingInterval ?? (() => SyncBootstrap.pollingInterval),
        _backendStartupError =
            backendStartupError ?? (() => SyncBootstrap.startupError),
+       _startupFailureKind =
+           startupFailureKind ?? (() => SyncBootstrap.startupFailureKind),
        _initialHistoryProgress =
            initialHistoryProgress ??
            (() => SyncBootstrap.initialHistoryProgress),
        _reuploadLocalDataAction =
-           reuploadLocalDataAction ?? SyncBootstrap.reuploadLocalData;
+           reuploadLocalDataAction ?? SyncBootstrap.reuploadLocalData,
+       _retryStartupAction = retryStartupAction ?? SyncBootstrap.retryStartup;
 
   final SyncEngine _engine;
   final ConnectivityService _connectivity;
@@ -63,8 +70,10 @@ class SynchronizationService extends ChangeNotifier {
   final String Function() _backendAdapterName;
   final Duration? Function() _pollingInterval;
   final String? Function() _backendStartupError;
+  final SyncStartupFailureKind? Function() _startupFailureKind;
   final InitialHistorySyncProgress Function() _initialHistoryProgress;
   final SynchronizeAction _reuploadLocalDataAction;
+  final SynchronizeAction _retryStartupAction;
   StreamSubscription<ConnectivityStatus>? _connectivitySubscription;
   bool _started = false;
   bool _disposed = false;
@@ -76,6 +85,7 @@ class SynchronizationService extends ChangeNotifier {
   DateTime? _lastSuccessfulAt;
   String? _lastError;
   String? _lastDownloadCursor;
+  String? _lastPairingRpcDiagnostic;
 
   SyncStatus get engineStatus => _engine.status.value;
   ConnectivityStatus get connectivityStatus => _connectivity.status;
@@ -102,7 +112,16 @@ class SynchronizationService extends ChangeNotifier {
     return startupError?.trim().isNotEmpty == true ? startupError : _lastError;
   }
 
+  SyncStartupFailureKind? get startupFailureKind => _startupFailureKind();
+  bool get canRetryStartup => const {
+    SyncStartupFailureKind.authentication,
+    SyncStartupFailureKind.deviceRegistration,
+    SyncStartupFailureKind.network,
+    SyncStartupFailureKind.coordinator,
+  }.contains(startupFailureKind);
+
   String? get lastDownloadCursor => _lastDownloadCursor;
+  String? get lastPairingRpcDiagnostic => _lastPairingRpcDiagnostic;
   bool get isBackendConfigured => _backendConfigured();
   bool get isBackendConnected => _backendConnected();
   String get backendAdapter => _backendAdapterName();
@@ -136,6 +155,9 @@ class SynchronizationService extends ChangeNotifier {
       _lastDownloadCursor = preferences.getString(
         SyncCoordinator.cursorStorageKey,
       );
+      _lastPairingRpcDiagnostic = preferences.getString(
+        SupabaseDevicePairingBackend.diagnosticStorageKey,
+      );
       if (!_disposed) _notifyIfChanged('refresh');
     } finally {
       _refreshing = false;
@@ -148,7 +170,14 @@ class SynchronizationService extends ChangeNotifier {
     return started;
   }
 
-  Future<bool> retryFailedOperations() => synchronizeNow();
+  Future<bool> retryFailedOperations() async {
+    if (_backendStartupError()?.trim().isNotEmpty == true) {
+      final started = await _retryStartupAction();
+      await refresh();
+      return started;
+    }
+    return synchronizeNow();
+  }
 
   Future<bool> reuploadLocalData() async {
     final started = await _reuploadLocalDataAction();
@@ -201,7 +230,9 @@ class SynchronizationService extends ChangeNotifier {
       _device.platform,
       _lastSuccessfulAt,
       lastError,
+      startupFailureKind,
       _lastDownloadCursor,
+      _lastPairingRpcDiagnostic,
       isBackendConfigured,
       isBackendConnected,
       backendAdapter,

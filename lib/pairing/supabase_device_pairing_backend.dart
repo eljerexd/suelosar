@@ -1,12 +1,21 @@
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'device_pairing_backend.dart';
 import 'device_pairing_models.dart';
+import '../sync/sync_logger.dart';
+import '../sync/sync_diagnostic_recorder.dart';
+import '../sync/sync_identity_continuity_guard.dart';
 
 class SupabaseDevicePairingBackend implements DevicePairingBackend {
-  const SupabaseDevicePairingBackend(this._client);
+  const SupabaseDevicePairingBackend(this._client, {this.correlationId});
+
+  static const String diagnosticStorageKey = 'sync.pairing.last_rpc_diagnostic';
 
   final SupabaseClient _client;
+  final String? correlationId;
 
   @override
   bool get isConfigured => _client.auth.currentUser != null;
@@ -20,7 +29,22 @@ class SupabaseDevicePairingBackend implements DevicePairingBackend {
       'p_device_name': registration.deviceName,
       'p_platform': registration.platform,
     });
-    return _bootstrapFrom(response, registration.deviceUuid);
+    await SyncDiagnosticRecorder.record(
+      origin: 'SupabaseDevicePairingBackend',
+      stage: 'register_sync_device_rpc',
+      outcome: 'response_received',
+    );
+    final result = await _bootstrapFrom(
+      response,
+      registration.deviceUuid,
+      rpc: 'register_sync_device',
+    );
+    await SyncDiagnosticRecorder.record(
+      origin: 'SupabaseDevicePairingBackend',
+      stage: 'validate_register_sync_device_response',
+      outcome: 'succeeded',
+    );
+    return result;
   }
 
   @override
@@ -58,7 +82,11 @@ class SupabaseDevicePairingBackend implements DevicePairingBackend {
       'p_token': token,
       'p_pairing_code': pairingCode,
     });
-    final bootstrap = _bootstrapFrom(response, registration.deviceUuid);
+    final bootstrap = await _bootstrapFrom(
+      response,
+      registration.deviceUuid,
+      rpc: 'claim_pairing_session',
+    );
     return PairingClaimResult(
       group: bootstrap.group,
       devices: bootstrap.devices,
@@ -120,23 +148,70 @@ class SupabaseDevicePairingBackend implements DevicePairingBackend {
         'El servicio devolvió una respuesta inválida.',
       );
     } on PostgrestException catch (error) {
-      throw DevicePairingException(_friendlyMessage(error.message));
+      final diagnostic = _diagnostic(
+        rpc: function,
+        code: error.code,
+        message: error.message,
+        details: error.details,
+        hint: error.hint,
+        deviceUuid: _deviceUuidFromParams(params),
+      );
+      await _recordDiagnostic(diagnostic);
+      throw DevicePairingException(
+        _friendlyMessage(error.message),
+        diagnostic: diagnostic,
+      );
+    } catch (error) {
+      final diagnostic = _diagnostic(
+        rpc: function,
+        code: 'CLIENT_ERROR',
+        message: '${error.runtimeType}: $error',
+        deviceUuid: _deviceUuidFromParams(params),
+      );
+      await _recordDiagnostic(diagnostic);
+      throw DevicePairingException(
+        'No se pudo completar la vinculación.',
+        diagnostic: diagnostic,
+      );
     }
   }
 
-  PairingBootstrapResult _bootstrapFrom(
+  Future<PairingBootstrapResult> _bootstrapFrom(
     Map<String, Object?> response,
-    String currentDeviceUuid,
-  ) {
+    String currentDeviceUuid, {
+    required String rpc,
+  }) async {
     final pairingError = response['error']?.toString();
     if (pairingError != null && pairingError.isNotEmpty) {
-      throw DevicePairingException(_friendlyMessage(pairingError));
+      final diagnostic = _diagnostic(
+        rpc: rpc,
+        code: response['code']?.toString() ?? 'RPC_RESPONSE_ERROR',
+        message: response['message'] ?? pairingError,
+        details: response['details'],
+        hint: response['hint'],
+        deviceUuid: currentDeviceUuid,
+      );
+      await _recordDiagnostic(diagnostic);
+      throw DevicePairingException(
+        _friendlyMessage(pairingError),
+        diagnostic: diagnostic,
+      );
     }
     final groupMap = response['group'];
     final devicesValue = response['devices'];
     if (groupMap is! Map || devicesValue is! List) {
-      throw const DevicePairingException(
+      final diagnostic = _diagnostic(
+        rpc: rpc,
+        code: 'INVALID_RPC_RESPONSE',
+        message:
+            'Expected group object and devices list; received '
+            'group=${groupMap.runtimeType}, devices=${devicesValue.runtimeType}.',
+        deviceUuid: currentDeviceUuid,
+      );
+      await _recordDiagnostic(diagnostic);
+      throw DevicePairingException(
         'No se pudo obtener el grupo de sincronización.',
+        diagnostic: diagnostic,
       );
     }
     final group = Map<String, Object?>.from(groupMap);
@@ -144,8 +219,18 @@ class SupabaseDevicePairingBackend implements DevicePairingBackend {
     final groupUuid = group['group_uuid']?.toString() ?? '';
     final ownerUuid = group['owner_device_uuid']?.toString() ?? '';
     if (createdAt == null || groupUuid.isEmpty || ownerUuid.isEmpty) {
-      throw const DevicePairingException(
+      final diagnostic = _diagnostic(
+        rpc: rpc,
+        code: 'INVALID_RPC_RESPONSE',
+        message:
+            'Group response is missing a valid created_at, group_uuid, '
+            'or owner_device_uuid.',
+        deviceUuid: currentDeviceUuid,
+      );
+      await _recordDiagnostic(diagnostic);
+      throw DevicePairingException(
         'El grupo de sincronización recibido no es válido.',
+        diagnostic: diagnostic,
       );
     }
     return PairingBootstrapResult(
@@ -183,8 +268,76 @@ class SupabaseDevicePairingBackend implements DevicePairingBackend {
   DateTime? _date(Object? value) =>
       DateTime.tryParse(value?.toString() ?? '')?.toLocal();
 
+  Map<String, Object?> _diagnostic({
+    required String rpc,
+    required String? code,
+    required Object? message,
+    Object? details,
+    Object? hint,
+    String? deviceUuid,
+  }) => <String, Object?>{
+    'recorded_at': DateTime.now().toUtc().toIso8601String(),
+    if (correlationId != null) 'correlation_id': correlationId,
+    'rpc': rpc,
+    'auth_state': _client.auth.currentSession == null
+        ? 'session_absent'
+        : 'session_present',
+    'error_category': _errorCategory(code),
+    'code': _safeText(code),
+    'message': _safeText(message),
+    'details': _safeText(details),
+    'hint': _safeText(hint),
+    if (deviceUuid != null)
+      'device_uuid_fingerprint':
+          SyncIdentityContinuityGuard.deviceUuidFingerprint(deviceUuid),
+  };
+
+  String? _deviceUuidFromParams(Map<String, Object?> params) {
+    for (final key in const [
+      'p_device_uuid',
+      'p_current_device_uuid',
+      'p_target_device_uuid',
+    ]) {
+      final value = params[key]?.toString().trim();
+      if (value != null && value.isNotEmpty) return value;
+    }
+    return null;
+  }
+
+  Future<void> _recordDiagnostic(Map<String, Object?> diagnostic) async {
+    SyncLogger.instance.log('Supabase pairing RPC failed', diagnostic);
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.setString(diagnosticStorageKey, jsonEncode(diagnostic));
+    } catch (_) {
+      // Preserve the user-facing error if local diagnostic storage is unavailable.
+    }
+  }
+
+  String? _safeText(Object? value) {
+    if (value == null) return null;
+    return SyncDiagnosticRecorder.sanitize(value.toString());
+  }
+
+  String _errorCategory(String? code) => switch (code?.toUpperCase()) {
+    'P0001' => 'identity_conflict',
+    '401' || 'PGRST301' => 'authentication',
+    '403' => 'permission',
+    'CLIENT_ERROR' => 'network_or_timeout',
+    'INVALID_RPC_RESPONSE' => 'malformed_response',
+    null => 'unexpected',
+    _ => 'postgrest',
+  };
+
   String _friendlyMessage(String message) {
     final normalized = message.toLowerCase();
+    if (normalized.contains('device identity already registered') ||
+        normalized.contains(
+          'authentication already registered to another device',
+        )) {
+      return 'La identidad de este dispositivo no coincide con la registrada. '
+          'Se conservaron los datos locales; no reinstales ni borres la app.';
+    }
     if (normalized.contains('expired')) return 'El código ya venció.';
     if (normalized.contains('invalid pairing') ||
         normalized.contains('invalid_pairing')) {

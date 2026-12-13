@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -13,6 +14,7 @@ import 'package:suelosar/sync/sync_coordinator.dart';
 import 'package:suelosar/sync/sync_engine.dart';
 import 'package:suelosar/sync/sync_logger.dart';
 import 'package:suelosar/sync/sync_state.dart';
+import 'package:suelosar/sync/sync_status.dart';
 
 import 'support/recording_analytics_service.dart';
 
@@ -56,6 +58,7 @@ void main() {
     await repository.saveMarkers([marker]);
 
     await _waitForUpload(backend, marker.uuid);
+    await _waitForStatus(engine, SyncStatus.completed);
     expect(await queue.readAll(), isEmpty);
 
     await coordinator.dispose();
@@ -64,13 +67,53 @@ void main() {
   });
 
   test(
+    'dispose waits for an active sync before its streams are closed',
+    () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final connectivity = ConnectivityService(
+        initialStatus: ConnectivityStatus.online,
+      );
+      final engine = SyncEngine(
+        queue: PersistentSyncQueue(storageKey: 'test.phase3.dispose.queue'),
+        connectivity: connectivity,
+        logger: SyncLogger(sink: (_) {}),
+      );
+      final backend = _FakeSyncBackend(
+        downloadStarted: Completer<void>(),
+        continueDownload: Completer<void>(),
+      );
+      final coordinator = SyncCoordinator(
+        engine: engine,
+        backend: backend,
+        logger: SyncLogger(sink: (_) {}),
+        pollInterval: const Duration(days: 1),
+      );
+
+      await coordinator.start();
+      await backend.downloadStarted!.future;
+      var disposed = false;
+      final disposing = coordinator.dispose().then((_) => disposed = true);
+      await Future<void>.delayed(Duration.zero);
+      expect(disposed, isFalse);
+
+      backend.continueDownload!.complete();
+      await disposing;
+      await engine.dispose();
+      await connectivity.dispose();
+      expect(disposed, isTrue);
+    },
+  );
+
+  test(
     'polling uploads queued changes and merges the newest remote record',
     () async {
       final analytics = RecordingAnalyticsService();
       AnalyticsService.register(analytics);
       SharedPreferences.setMockInitialValues(<String, Object>{});
       await SettingsService.instance.initialize();
-      final connectivity = ConnectivityService();
+      final connectivity = ConnectivityService(
+        initialStatus: ConnectivityStatus.online,
+      );
       final queue = PersistentSyncQueue(storageKey: 'test.phase3.queue');
       final engine = SyncEngine(
         queue: queue,
@@ -123,7 +166,8 @@ void main() {
         pollInterval: const Duration(days: 1),
       );
 
-      await coordinator.synchronizeNow();
+      expect(await coordinator.start(), isTrue);
+      await _waitForStatus(engine, SyncStatus.completed);
 
       expect(backend.uploaded.single.operation.uuid, local.uuid);
       expect(await queue.readAll(), isEmpty);
@@ -155,7 +199,9 @@ void main() {
       final analytics = RecordingAnalyticsService();
       AnalyticsService.register(analytics);
       SharedPreferences.setMockInitialValues(<String, Object>{});
-      final connectivity = ConnectivityService();
+      final connectivity = ConnectivityService(
+        initialStatus: ConnectivityStatus.online,
+      );
       final queue = PersistentSyncQueue(storageKey: 'test.phase3.retry.queue');
       final engine = SyncEngine(
         queue: queue,
@@ -186,7 +232,8 @@ void main() {
         pollInterval: const Duration(days: 1),
       );
 
-      await coordinator.synchronizeNow();
+      expect(await coordinator.start(), isTrue);
+      await _waitForStatus(engine, SyncStatus.error);
 
       final queued = await queue.readAll();
       expect(queued, hasLength(1));
@@ -208,11 +255,15 @@ class _FakeSyncBackend implements SyncBackendAdapter {
     this.downloadBatch = const SyncDownloadBatch(changes: [], nextCursor: null),
     this.error,
     this.downloadDelay = Duration.zero,
+    this.downloadStarted,
+    this.continueDownload,
   });
 
   final SyncDownloadBatch downloadBatch;
   final Object? error;
   final Duration downloadDelay;
+  final Completer<void>? downloadStarted;
+  final Completer<void>? continueDownload;
   final List<PreparedSyncUpload> uploaded = [];
 
   @override
@@ -227,6 +278,10 @@ class _FakeSyncBackend implements SyncBackendAdapter {
     if (downloadDelay > Duration.zero) {
       await Future<void>.delayed(downloadDelay);
     }
+    if (downloadStarted case final started?) {
+      if (!started.isCompleted) started.complete();
+    }
+    await continueDownload?.future;
     return downloadBatch;
   }
 }
@@ -245,4 +300,12 @@ Future<void> _waitForUpload(_FakeSyncBackend backend, String uuid) async {
     await Future<void>.delayed(const Duration(milliseconds: 5));
   }
   fail('Marker $uuid was not uploaded automatically.');
+}
+
+Future<void> _waitForStatus(SyncEngine engine, SyncStatus expected) async {
+  for (var attempt = 0; attempt < 200; attempt++) {
+    if (engine.status.value == expected) return;
+    await Future<void>.delayed(const Duration(milliseconds: 5));
+  }
+  fail('Sync engine did not reach $expected.');
 }

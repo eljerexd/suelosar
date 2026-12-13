@@ -1,0 +1,4 @@
+project_id = "suelosar-hosted-qa"
+
+[auth]
+enable_anonymous_sign_ins = true

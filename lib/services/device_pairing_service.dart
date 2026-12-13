@@ -5,20 +5,38 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../pairing/device_pairing_backend.dart';
 import '../pairing/device_pairing_models.dart';
 import '../pairing/supabase_device_pairing_backend.dart';
+import '../sync/sync_bootstrap.dart';
+import '../sync/sync_diagnostic_recorder.dart';
 import '../sync/uuid_v4.dart';
 
 typedef PairingRegistrationLoader =
     Future<PairingDeviceRegistration> Function();
 typedef PairingBackendLoader = DevicePairingBackend Function();
+typedef PairingRegistrationAction = Future<PairingBootstrapResult> Function(
+  PairingDeviceRegistration,
+);
 
 class DevicePairingService extends ChangeNotifier {
   DevicePairingService({
     DevicePairingBackend? backend,
     required PairingRegistrationLoader registrationLoader,
     PairingBackendLoader? backendLoader,
+    PairingRegistrationAction? registerDevice,
   }) : _backendLoader = backendLoader ?? _defaultBackend {
     _backend = backend;
     _registrationLoader = registrationLoader;
+    _usesBootstrapRegistration =
+        registerDevice == null && backend == null && backendLoader == null;
+    if (registerDevice != null) {
+      _registerDevice = registerDevice;
+    } else if (backend != null) {
+      _registerDevice = backend.registerCurrentDevice;
+    } else if (backendLoader != null) {
+      _registerDevice = (registration) =>
+          (_backend ??= _backendLoader()).registerCurrentDevice(registration);
+    } else {
+      _registerDevice = SyncBootstrap.ensureDeviceRegistered;
+    }
   }
 
   static const String groupStorageKey = 'sync.group_uuid';
@@ -26,6 +44,8 @@ class DevicePairingService extends ChangeNotifier {
   DevicePairingBackend? _backend;
   late final PairingRegistrationLoader _registrationLoader;
   final PairingBackendLoader _backendLoader;
+  late final PairingRegistrationAction _registerDevice;
+  late final bool _usesBootstrapRegistration;
   PairingDeviceRegistration? _registration;
   SyncGroup? _group;
   List<PairedDevice> _devices = const [];
@@ -44,6 +64,7 @@ class DevicePairingService extends ChangeNotifier {
       _devices.where((device) => !device.isCurrentDevice).length;
   String? get lastError => _lastError;
   bool get isConfigured => _backend?.isConfigured ?? false;
+  bool get isRegistered => _started;
   bool get isBusy => const {
     DevicePairingStatus.loading,
     DevicePairingStatus.creating,
@@ -58,22 +79,79 @@ class DevicePairingService extends ChangeNotifier {
 
   Future<void> start() async {
     if (_started) return;
+    var stage = 'load_device_registration';
     try {
+      await SyncDiagnosticRecorder.record(
+        origin: 'DevicePairingService',
+        stage: stage,
+        outcome: 'started',
+      );
       _registration = await _registrationLoader();
-      if (_backend == null || !_backend!.isConfigured) {
-        _backend = _backendLoader();
+      await SyncDiagnosticRecorder.record(
+        origin: 'DevicePairingService',
+        stage: stage,
+        outcome: 'succeeded',
+      );
+
+      stage = 'register_sync_device';
+      if (!_usesBootstrapRegistration) {
+        if (_backend == null || !_backend!.isConfigured) {
+          _backend = _backendLoader();
+        }
+        if (!isConfigured) {
+          await SyncDiagnosticRecorder.record(
+            origin: 'DevicePairingService',
+            stage: 'resolve_pairing_backend',
+            outcome: 'backend_not_configured',
+          );
+          _notify();
+          return;
+        }
       }
-      if (!isConfigured) {
-        _notify();
-        return;
-      }
-      _started = true;
+      await SyncDiagnosticRecorder.record(
+        origin: 'DevicePairingService',
+        stage: stage,
+        outcome: 'started',
+      );
+      late PairingBootstrapResult result;
       await _run(DevicePairingStatus.loading, () async {
-        final result = await _backend!.registerCurrentDevice(_registration!);
+        result = await _registerDevice(_registration!);
+        if (_usesBootstrapRegistration) {
+          _backend ??= _backendLoader();
+        }
+        if (!isConfigured) {
+          throw const DevicePairingException(
+            'El registro se completó, pero el cliente de sincronización no está disponible.',
+          );
+        }
         await _applyBootstrap(result);
       });
-    } catch (_) {
+      _started = true;
+      await SyncDiagnosticRecorder.record(
+        origin: 'DevicePairingService',
+        stage: stage,
+        outcome: 'succeeded',
+      );
+    } catch (error) {
       _started = false;
+      if (_usesBootstrapRegistration) {
+        try {
+          _backend ??= _backendLoader();
+        } catch (_) {
+          // Keep the bootstrap's typed failure if the client is unavailable.
+        }
+      }
+      _status = DevicePairingStatus.error;
+      _lastError = error is DevicePairingException
+          ? error.message
+          : 'No se pudo validar el registro del dispositivo.';
+      _notify();
+      await SyncDiagnosticRecorder.record(
+        origin: 'DevicePairingService',
+        stage: stage,
+        outcome: 'failed',
+        error: _lastError,
+      );
       rethrow;
     }
   }

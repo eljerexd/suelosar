@@ -10,6 +10,7 @@ import '../services/device_pairing_service.dart';
 import '../services/synchronization_service.dart';
 import '../sync/sync_status.dart';
 import '../sync/initial_history_sync.dart';
+import '../sync/sync_start_failure_message.dart';
 import '../utils/app_motion.dart';
 import '../widgets/app_notification.dart';
 import '../widgets/device_pairing_flow.dart';
@@ -204,8 +205,26 @@ class _SynchronizationScreenState extends State<SynchronizationScreen> {
     if (!_pairingService.isConfigured) {
       AppNotification.show(
         context,
-        message: 'El servicio de sincronización no está configurado.',
+        message: syncStartFailureMessage(
+          configurationPresent: _service.isBackendConfigured,
+          diagnostic: _service.lastError,
+          failureKind: _service.startupFailureKind,
+        ),
         type: AppNotificationType.warning,
+      );
+      return;
+    }
+    if (!_pairingService.isRegistered) {
+      AppNotification.show(
+        context,
+        message:
+            _pairingService.lastError ??
+            syncStartFailureMessage(
+              configurationPresent: _service.isBackendConfigured,
+              diagnostic: _service.lastError,
+              failureKind: _service.startupFailureKind,
+            ),
+        type: AppNotificationType.error,
       );
       return;
     }
@@ -333,7 +352,11 @@ class _SynchronizationScreenState extends State<SynchronizationScreen> {
     AppNotification.show(
       context,
       message: !started
-          ? 'Supabase no está configurado.'
+          ? syncStartFailureMessage(
+              configurationPresent: _service.isBackendConfigured,
+              diagnostic: _service.lastError,
+              failureKind: _service.startupFailureKind,
+            )
           : failed
           ? 'No se pudo completar la sincronización.'
           : 'La sincronización espera una conexión.',
@@ -343,12 +366,23 @@ class _SynchronizationScreenState extends State<SynchronizationScreen> {
 
   Future<void> _retryFailedOperations() async {
     final started = await _service.retryFailedOperations();
+    if (started && !_pairingService.isRegistered) {
+      try {
+        await _pairingService.start();
+      } catch (_) {
+        // The startup diagnostic remains visible in the status card.
+      }
+    }
     if (!mounted) return;
     final failed = _service.engineStatus == SyncStatus.error;
     AppNotification.show(
       context,
       message: !started
-          ? 'Supabase no está configurado.'
+          ? syncStartFailureMessage(
+              configurationPresent: _service.isBackendConfigured,
+              diagnostic: _service.lastError,
+              failureKind: _service.startupFailureKind,
+            )
           : failed
           ? 'El reintento no pudo completarse.'
           : 'Reintento completado.',
@@ -820,9 +854,8 @@ class _DeviceListTile extends StatelessWidget {
                           : device.deviceName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: Theme.of(context).textTheme.bodyLarge
+                          ?.copyWith(fontWeight: FontWeight.w600),
                     ),
                   ),
                   if (device.isCurrentDevice) ...[
@@ -837,9 +870,8 @@ class _DeviceListTile extends StatelessWidget {
                 '${device.lastSynchronizationAt == null ? 'Nunca sincronizado' : _relativeTime(device.lastSynchronizationAt)}',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: colors.onSurfaceVariant),
               ),
             ],
           ),
@@ -905,10 +937,8 @@ class _SmallBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: color,
-          fontWeight: FontWeight.w700,
-        ),
+        style: Theme.of(context).textTheme.labelSmall
+            ?.copyWith(color: color, fontWeight: FontWeight.w700),
       ),
     );
   }
@@ -936,9 +966,8 @@ class _LastSyncCard extends StatelessWidget {
           children: [
             Text(
               _relativeTime(lastSync),
-              style: Theme.of(
-                context,
-              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 6),
             Text(
@@ -1083,11 +1112,18 @@ class _AdvancedCard extends StatelessWidget {
                 ),
               ),
               OutlinedButton.icon(
-                onPressed: busy || !service.hasFailedOperations
+                onPressed:
+                    busy ||
+                        (!service.hasFailedOperations &&
+                            !service.canRetryStartup)
                     ? null
                     : onRetry,
                 icon: const Icon(AppIcons.refresh),
-                label: const Text('Reintentar fallos'),
+                label: Text(
+                  service.canRetryStartup
+                      ? 'Reintentar servicio'
+                      : 'Reintentar fallos',
+                ),
               ),
               TextButton.icon(
                 onPressed: busy || service.queueSize == 0 ? null : onClear,
@@ -1134,6 +1170,12 @@ class _AdvancedCard extends StatelessWidget {
             value: service.lastError?.trim().isNotEmpty == true
                 ? service.lastError!
                 : 'Ninguno',
+          ),
+          _DiagnosticBlock(
+            label: 'Último diagnóstico PostgREST de vinculación',
+            value: service.lastPairingRpcDiagnostic?.trim().isNotEmpty == true
+                ? service.lastPairingRpcDiagnostic!
+                : 'Sin registro',
           ),
           const SizedBox(height: 12),
           Align(
@@ -1253,9 +1295,8 @@ class _InfoRow extends StatelessWidget {
             child: SelectableText(
               value,
               textAlign: TextAlign.end,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(fontWeight: FontWeight.w600),
             ),
           ),
         ],
@@ -1298,9 +1339,8 @@ class _UuidRow extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.end,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(fontWeight: FontWeight.w600),
             ),
           ),
           IconButton(
@@ -1336,9 +1376,8 @@ class _DiagnosticBlock extends StatelessWidget {
           const SizedBox(height: 4),
           SelectableText(
             value,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(height: 1.35),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(height: 1.35),
           ),
         ],
       ),
@@ -1372,9 +1411,8 @@ class _MetricRow extends StatelessWidget {
           Expanded(child: Text(label)),
           Text(
             '$value',
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w700),
           ),
         ],
       ),
@@ -1429,10 +1467,8 @@ class _StatusChip extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             label,
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w700,
-            ),
+            style: Theme.of(context).textTheme.labelMedium
+                ?.copyWith(color: color, fontWeight: FontWeight.w700),
           ),
         ],
       ),

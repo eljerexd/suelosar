@@ -89,9 +89,10 @@ class PairingClaimResult {
 }
 
 class DevicePairingException implements Exception {
-  const DevicePairingException(this.message);
+  const DevicePairingException(this.message, {this.diagnostic});
 
   final String message;
+  final Map<String, Object?>? diagnostic;
 
   @override
   String toString() => message;
