@@ -47,8 +47,11 @@ import '../widgets/personal_marker_category_icon.dart';
 import '../widgets/responsive_desktop_shell.dart';
 import '../widgets/saved_measurement_overflow_menu.dart';
 import 'engine/flutter_map_engine.dart';
+import 'engine/gis_renderer_selection.dart';
 import 'engine/maplibre_engine.dart';
 import 'engine/soil_map_engine.dart';
+import 'gis_runtime_diagnostics.dart';
+import 'windows_vulkan_fallback_notice.dart';
 import 'gis_feature.dart';
 import 'gis_layer.dart';
 import 'gis_location_service.dart';
@@ -171,9 +174,18 @@ class _GisMapScreenState extends State<GisMapScreen>
     'DISABLE_GEOLOCATOR',
   );
 
-  late final SoilMapEngine _mapEngine;
+  late SoilMapEngine _mapEngine;
   final Stopwatch _mapInitializationClock = Stopwatch()..start();
-  final GlobalKey _mapKey = GlobalKey();
+  GlobalKey _mapKey = GlobalKey();
+  _GisStartupState _gisStartupState = const _GisStartupState(
+    phase: _GisStartupPhase.initializing,
+  );
+  bool _repositoryReady = false;
+  bool _retryingGisStartup = false;
+  bool _handlingMapLibreFailure = false;
+  bool _vulkanFallbackDetected = false;
+  FlutterExceptionHandler? _previousFlutterErrorHandler;
+  FlutterExceptionHandler? _mapLibreFlutterErrorHandler;
 
   late final GisRepository _repository;
 
@@ -358,9 +370,54 @@ class _GisMapScreenState extends State<GisMapScreen>
     _cordobaFeatureMetadataRepository = CordobaFeatureMetadataRepository();
     _cordobaSeriesPercentageRepository = CordobaSeriesPercentageRepository();
     unawaited(AnalyticsService.instance.logMapOpened());
+    final rendererSelection = widget.engine == null
+        ? GisRendererSelector.select(
+            requested: _useMapLibreNative,
+            isWindows: Platform.isWindows,
+            isAndroid: Platform.isAndroid,
+          )
+        : null;
+    _vulkanFallbackDetected =
+        Platform.isWindows &&
+        rendererSelection?.kind == GisRendererKind.flutterMap &&
+        rendererSelection?.error != null;
     _mapEngine =
         widget.engine ??
-        (_useMapLibreNative ? MapLibreEngine() : FlutterMapEngine());
+        (rendererSelection!.kind == GisRendererKind.mapLibreNative
+            ? MapLibreEngine()
+            : FlutterMapEngine());
+    _gisStartupState = _GisStartupState(
+      phase:
+          rendererSelection?.kind == GisRendererKind.flutterMap &&
+              rendererSelection?.error != null
+          ? _GisStartupPhase.switchingRenderer
+          : rendererSelection?.kind == GisRendererKind.mapLibreNative
+          ? _GisStartupPhase.initializingMapLibre
+          : _GisStartupPhase.loadingOfflineResources,
+      detail: rendererSelection?.error?.toString(),
+    );
+    if (_mapEngine is MapLibreEngine && Platform.isWindows) {
+      _installMapLibreFlutterErrorHandler();
+    }
+    unawaited(
+      GisRuntimeDiagnostics.record(
+        stage: rendererSelection?.error == null
+            ? 'renderer-selected'
+            : 'renderer-fallback-selected',
+        renderer: _rendererName,
+        fields: {
+          'reason':
+              rendererSelection?.reason ?? 'Motor inyectado por el caller.',
+          'mapLibreRequested': _useMapLibreNative,
+          'pmtilesPaths': [
+            for (final coverage in (widget.coverages ?? MapCoverage.all))
+              coverage.config.pmtilesAsset,
+          ],
+        },
+        error: rendererSelection?.error,
+        stackTrace: rendererSelection?.stackTrace,
+      ),
+    );
     _ownsRenderMetrics = widget.renderMetrics == null;
     _renderMetrics = widget.renderMetrics ?? GisRenderMetrics.disabled();
     _desktopWindowService =
@@ -432,6 +489,10 @@ class _GisMapScreenState extends State<GisMapScreen>
     if (_disableGisTilePipelineForDiagnostic) {
       _updateOverlay(isLoading: false);
       debugPrint('GIS diagnostic: tile pipeline disabled.');
+      _setGisStartupState(
+        const _GisStartupState(phase: _GisStartupPhase.ready),
+        stage: 'diagnostic-pipeline-disabled',
+      );
     } else {
       unawaited(_initializeArchive());
     }
@@ -621,6 +682,10 @@ class _GisMapScreenState extends State<GisMapScreen>
 
   @override
   void dispose() {
+    final handler = _mapLibreFlutterErrorHandler;
+    if (handler != null && identical(FlutterError.onError, handler)) {
+      FlutterError.onError = _previousFlutterErrorHandler;
+    }
     for (final coverage in _coverages) {
       final delivery = coverage.onDemandDelivery;
       final listener = _onDemandDeliveryListeners[coverage.id];
@@ -1414,10 +1479,235 @@ class _GisMapScreenState extends State<GisMapScreen>
     setState(() => _mapVisualsPaused = shouldPause);
   }
 
+  String get _rendererName =>
+      _mapEngine is MapLibreEngine ? 'maplibre-native' : 'flutter-map';
+
+  void _installMapLibreFlutterErrorHandler() {
+    if (_mapLibreFlutterErrorHandler != null) return;
+    final previous = FlutterError.onError;
+    _previousFlutterErrorHandler = previous;
+    late final FlutterExceptionHandler handler;
+    handler = (details) {
+      if (details.library == 'maplibre_native' &&
+          _mapEngine is MapLibreEngine &&
+          !_handlingMapLibreFailure) {
+        unawaited(
+          _switchToFlutterMap(
+            details.exception,
+            details.stack ?? StackTrace.current,
+          ),
+        );
+      }
+      if (previous != null) {
+        previous(details);
+      } else {
+        FlutterError.presentError(details);
+      }
+    };
+    _mapLibreFlutterErrorHandler = handler;
+    FlutterError.onError = handler;
+  }
+
+  void _setGisStartupState(
+    _GisStartupState state, {
+    required String stage,
+    Map<String, Object?> fields = const {},
+    Object? error,
+    StackTrace? stackTrace,
+  }) {
+    if (mounted) {
+      setState(() => _gisStartupState = state);
+    } else {
+      _gisStartupState = state;
+    }
+    unawaited(
+      GisRuntimeDiagnostics.record(
+        stage: stage,
+        renderer: _rendererName,
+        fields: {
+          'durationMs': _mapInitializationClock.elapsedMilliseconds,
+          ...fields,
+        },
+        error: error,
+        stackTrace: stackTrace,
+      ),
+    );
+  }
+
+  void _failGisStartup({
+    required String stage,
+    required String message,
+    required Object error,
+    required StackTrace stackTrace,
+  }) {
+    if (!mounted) {
+      unawaited(
+        GisRuntimeDiagnostics.record(
+          stage: stage,
+          renderer: _rendererName,
+          error: error,
+          stackTrace: stackTrace,
+        ),
+      );
+      return;
+    }
+    _setGisStartupState(
+      _GisStartupState(
+        phase: _GisStartupPhase.error,
+        detail: '${error.runtimeType}: $error',
+      ),
+      stage: stage,
+      error: error,
+      stackTrace: stackTrace,
+    );
+    _updateOverlay(isLoading: false, error: message);
+  }
+
+  Future<void> _switchToFlutterMap(Object error, StackTrace stackTrace) async {
+    if (!mounted || _mapEngine is! MapLibreEngine || _handlingMapLibreFailure) {
+      return;
+    }
+    _handlingMapLibreFailure = true;
+    final failedEngine = _mapEngine;
+    _setGisStartupState(
+      _GisStartupState(
+        phase: _GisStartupPhase.switchingRenderer,
+        detail: error.toString(),
+      ),
+      stage: 'maplibre-initialization-failed',
+      error: error,
+      stackTrace: stackTrace,
+    );
+    try {
+      _tileRequestId++;
+      _visibleTileCoordinates = const <GisTileCoordinates>{};
+      _prefetchedTileCoordinates = const <GisTileCoordinates>{};
+      setState(() {
+        _mapEngine = FlutterMapEngine();
+        _mapKey = GlobalKey();
+        _isMapReady = false;
+        _gisStartupState = const _GisStartupState(
+          phase: _GisStartupPhase.loadingOfflineResources,
+          detail: 'El renderer alternativo está cargando los mapas locales.',
+        );
+      });
+      failedEngine.dispose();
+      unawaited(
+        GisRuntimeDiagnostics.record(
+          stage: 'renderer-fallback-active',
+          renderer: _rendererName,
+          fields: {'reason': error.toString()},
+          error: error,
+          stackTrace: stackTrace,
+        ),
+      );
+    } catch (fallbackError, fallbackStackTrace) {
+      _failGisStartup(
+        stage: 'renderer-fallback-failed',
+        message: 'No se pudo cambiar al mapa alternativo.',
+        error: fallbackError,
+        stackTrace: fallbackStackTrace,
+      );
+    } finally {
+      _handlingMapLibreFailure = false;
+    }
+  }
+
+  Future<void> _retryGisStartup() async {
+    if (_retryingGisStartup) return;
+    _retryingGisStartup = true;
+    try {
+      _updateOverlay(isLoading: true);
+      _setGisStartupState(
+        const _GisStartupState(
+          phase: _GisStartupPhase.loadingOfflineResources,
+          detail: 'Reintentando la carga de recursos locales.',
+        ),
+        stage: 'gis-retry-start',
+      );
+      if (!_repositoryReady) {
+        await _initializeArchive();
+        return;
+      }
+      if (!_isMapReady) {
+        final oldEngine = _mapEngine;
+        setState(() {
+          _mapEngine = FlutterMapEngine();
+          _mapKey = GlobalKey();
+        });
+        oldEngine.dispose();
+        return;
+      }
+      _tileRequestId++;
+      _visibleTileCoordinates = const <GisTileCoordinates>{};
+      _prefetchedTileCoordinates = const <GisTileCoordinates>{};
+      await _loadVisibleTiles(_mapEngine.camera, _archiveInfo);
+    } finally {
+      _retryingGisStartup = false;
+      if (mounted) setState(() {});
+    }
+  }
+
+  void _markGisReady() {
+    if (!_repositoryReady ||
+        !_isMapReady ||
+        _gisStartupState.phase == _GisStartupPhase.error ||
+        _gisStartupState.phase == _GisStartupPhase.ready) {
+      return;
+    }
+    _setGisStartupState(
+      const _GisStartupState(phase: _GisStartupPhase.ready),
+      stage: 'gis-ready',
+      fields: {
+        'visibleTileCount': _visibleTiles.length,
+        'visiblePolygonCount': _visibleTiles.values.fold<int>(
+          0,
+          (count, tile) => count + tile.polygons.length,
+        ),
+      },
+    );
+    if (_vulkanFallbackDetected && Platform.isWindows) {
+      unawaited(
+        WindowsVulkanFallbackNotice.showIfEligible(
+          context: context,
+          isWindows: true,
+          vulkanUnavailable: true,
+          fallbackReady: true,
+        ),
+      );
+    }
+  }
+
   Future<void> _initializeArchive() async {
     if (_disableGisTilePipelineForDiagnostic) return;
     if (kProfileMode) debugPrint('GIS_LABEL_TIMING map_screen_created_ms=0');
     unawaited(_preloadSeriesNamesIfNeeded());
+    final initializingMapLibre = _mapEngine is MapLibreEngine;
+    _setGisStartupState(
+      _GisStartupState(
+        phase: initializingMapLibre
+            ? _GisStartupPhase.initializingMapLibre
+            : _GisStartupPhase.loadingOfflineResources,
+        detail: initializingMapLibre
+            ? 'Preparando MapLibre Native.'
+            : 'Abriendo los recursos geográficos locales.',
+      ),
+      stage: initializingMapLibre
+          ? 'maplibre-initialization-start'
+          : 'offline-resource-load-start',
+      fields: {
+        'coverageArchives': [
+          for (final coverage in _coverages)
+            {
+              'coverageId': coverage.id,
+              'archivePath':
+                  Platform.isWindows && coverage.onDemandDelivery != null
+                  ? coverage.onDemandDelivery!.resolveWindowsArchiveFile().path
+                  : coverage.config.pmtilesAsset,
+            },
+        ],
+      },
+    );
 
     try {
       // Reference labels and linework are bundled map data, independent of
@@ -1431,18 +1721,32 @@ class _GisMapScreenState extends State<GisMapScreen>
           'GIS_LABEL_TIMING reference_sources_ready_from_screen_ms=${_mapInitializationClock.elapsedMilliseconds}',
         );
       }
-    } catch (_) {
-      if (!mounted) return;
-      _updateOverlay(
-        isLoading: false,
-        error: 'No se pudo cargar la información geográfica.',
+      _setGisStartupState(
+        const _GisStartupState(
+          phase: _GisStartupPhase.loadingOfflineResources,
+          detail: 'Abriendo los mapas de suelos locales.',
+        ),
+        stage: 'offline-resource-load-start',
       );
+    } catch (error, stackTrace) {
+      if (_mapEngine is MapLibreEngine) {
+        await _switchToFlutterMap(error, stackTrace);
+      } else {
+        _failGisStartup(
+          stage: 'reference-basemap-load-failed',
+          message: 'No se pudo inicializar el mapa offline.',
+          error: error,
+          stackTrace: stackTrace,
+        );
+        return;
+      }
     }
 
     if (!mounted) return;
+    late final GisArchiveInfo archiveInfo;
     try {
       final archiveClock = Stopwatch()..start();
-      final archiveInfo = await _repository.initialize();
+      archiveInfo = await _repository.initialize();
       archiveClock.stop();
       if (kProfileMode) {
         debugPrint(
@@ -1456,14 +1760,19 @@ class _GisMapScreenState extends State<GisMapScreen>
       setState(() {
         _archiveInfo = archiveInfo;
       });
+    } catch (error, stackTrace) {
+      _failGisStartup(
+        stage: 'pmtiles-repository-initialize-failed',
+        message: 'No se pudieron abrir los mapas de suelos locales.',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return;
+    }
 
-      if (_isMapReady) {
-        unawaited(_loadVisibleTiles(_mapEngine.camera, archiveInfo));
-      }
-
-      // No-op for FlutterMapEngine (its polygons keep rendering through the
-      // existing tile pipeline above), kept because it is part of the
-      // [SoilMapEngine] contract for engines that render polygons natively.
+    try {
+      // FlutterMapEngine renders through GisMapScreen's existing local tile
+      // pipeline. MapLibre receives the same repository's native sources.
       final colorScheme = Theme.of(context).colorScheme;
       final nativeSources = _repository is GisNativeMapSourceProvider
           ? await (_repository as GisNativeMapSourceProvider)
@@ -1478,20 +1787,41 @@ class _GisMapScreenState extends State<GisMapScreen>
         sources: nativeSources,
       );
       soilLayerClock.stop();
+      _repositoryReady = true;
+      unawaited(
+        GisRuntimeDiagnostics.record(
+          stage: 'offline-resources-ready',
+          renderer: _rendererName,
+          fields: {
+            'durationMs': _mapInitializationClock.elapsedMilliseconds,
+            'soilLayerDurationMs': soilLayerClock.elapsedMilliseconds,
+            'minZoom': archiveInfo.minZoom,
+            'maxZoom': archiveInfo.maxZoom,
+          },
+        ),
+      );
       if (kProfileMode) {
         debugPrint(
           'GIS_LABEL_TIMING soil_layer_ready_ms=${soilLayerClock.elapsedMilliseconds} screen_elapsed_ms=${_mapInitializationClock.elapsedMilliseconds}',
         );
       }
-    } catch (_) {
-      if (!mounted) {
-        return;
+      if (_isMapReady) {
+        unawaited(_loadVisibleTiles(_mapEngine.camera, archiveInfo));
       }
-
-      _updateOverlay(
-        isLoading: false,
-        error: 'No se pudo cargar la información geográfica.',
-      );
+    } catch (error, stackTrace) {
+      if (_mapEngine is MapLibreEngine) {
+        await _switchToFlutterMap(error, stackTrace);
+        if (!mounted) return;
+        _repositoryReady = true;
+        unawaited(_loadVisibleTiles(_mapEngine.camera, archiveInfo));
+      } else {
+        _failGisStartup(
+          stage: 'soil-layer-initialize-failed',
+          message: 'No se pudo preparar la capa de polígonos de suelos.',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
     }
   }
 
@@ -1760,8 +2090,8 @@ class _GisMapScreenState extends State<GisMapScreen>
       children: [
         _mapEngine.buildMapSurface(
           key: _mapKey,
-          initialCenter: _defaultCoverage.config.initialCenter,
-          initialZoom: _initialZoom,
+          initialCenter: _mapViewportState.value.center,
+          initialZoom: _mapViewportState.value.zoom,
           minZoom: math.max(_minimumMapZoom, archiveInfo.minZoom.toDouble()),
           maxZoom: archiveInfo.maxZoom + 2,
           backgroundColor: colorScheme.surfaceContainerLowest,
@@ -1771,7 +2101,7 @@ class _GisMapScreenState extends State<GisMapScreen>
             _isMapReady = true;
             _updateMapViewportState(_mapEngine.camera);
             _consumePendingPersonalMarkerFocusIfReady();
-            if (!_disableGisTilePipelineForDiagnostic) {
+            if (!_disableGisTilePipelineForDiagnostic && _repositoryReady) {
               unawaited(_loadVisibleTiles(_mapEngine.camera, archiveInfo));
             }
             if (!_disableGeolocatorForDiagnostic &&
@@ -1968,6 +2298,7 @@ class _GisMapScreenState extends State<GisMapScreen>
               ),
           ],
         ),
+        if (!_mapVisualsPaused) _buildGisStartupOverlay(),
         if (!_mapVisualsPaused)
           Positioned.fill(
             child: ValueListenableBuilder<_MapOverlayState>(
@@ -3911,7 +4242,7 @@ class _GisMapScreenState extends State<GisMapScreen>
     SoilMapCameraState camera,
     GisArchiveInfo archiveInfo,
   ) {
-    if (_disableGisTilePipelineForDiagnostic) return;
+    if (_disableGisTilePipelineForDiagnostic || !_repositoryReady) return;
     if (!_isFiniteCameraState(camera)) {
       return;
     }
@@ -3926,7 +4257,7 @@ class _GisMapScreenState extends State<GisMapScreen>
     SoilMapCameraState camera,
     GisArchiveInfo archiveInfo,
   ) async {
-    if (_disableGisTilePipelineForDiagnostic) return;
+    if (_disableGisTilePipelineForDiagnostic || !_repositoryReady) return;
     if (!_isFiniteCameraState(camera)) {
       return;
     }
@@ -3944,6 +4275,7 @@ class _GisMapScreenState extends State<GisMapScreen>
     final prefetchSet = prefetchCoordinates.toSet();
     if (setEquals(visibleSet, _visibleTileCoordinates) &&
         setEquals(prefetchSet, _prefetchedTileCoordinates)) {
+      _markGisReady();
       return;
     }
 
@@ -3969,6 +4301,7 @@ class _GisMapScreenState extends State<GisMapScreen>
 
     if (uncachedCoordinates.isEmpty) {
       _enforceRenderedTileCacheLimit();
+      _markGisReady();
       return;
     }
 
@@ -3987,15 +4320,33 @@ class _GisMapScreenState extends State<GisMapScreen>
 
       _publishVisibleTiles(visibleCoordinates, visibleBounds);
       _updateOverlay(isLoading: false);
-    } catch (_) {
+      _markGisReady();
+    } catch (error, stackTrace) {
       if (!mounted || requestId != _tileRequestId) {
         return;
       }
-
-      _updateOverlay(
-        isLoading: false,
-        error: 'No se pudieron cargar los polígonos visibles.',
+      unawaited(
+        GisRuntimeDiagnostics.record(
+          stage: 'visible-tile-load-failed',
+          renderer: _rendererName,
+          fields: {'requestCount': uncachedCoordinates.length},
+          error: error,
+          stackTrace: stackTrace,
+        ),
       );
+      if (_gisStartupState.phase != _GisStartupPhase.ready) {
+        _failGisStartup(
+          stage: 'initial-visible-tile-load-failed',
+          message: 'No se pudieron cargar los polígonos visibles offline.',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      } else {
+        _updateOverlay(
+          isLoading: false,
+          error: 'No se pudieron cargar los polígonos visibles.',
+        );
+      }
     }
   }
 
@@ -4044,6 +4395,106 @@ class _GisMapScreenState extends State<GisMapScreen>
     if (_overlayState.value != nextState) {
       _overlayState.value = nextState;
     }
+  }
+
+  Widget _buildGisStartupOverlay() {
+    final state = _gisStartupState;
+    if (state.phase == _GisStartupPhase.ready) {
+      return const SizedBox.shrink();
+    }
+    final colorScheme = Theme.of(context).colorScheme;
+    if (state.phase == _GisStartupPhase.error) {
+      return Positioned.fill(
+        child: ColoredBox(
+          color: colorScheme.scrim.withValues(alpha: 0.28),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Card(
+                margin: const EdgeInsets.all(24),
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'No se pudo iniciar el mapa',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Los recursos geográficos no terminaron de cargar. '
+                        'Verificá que los mapas offline estén disponibles y '
+                        'volvé a intentarlo.',
+                      ),
+                      if (state.detail case final detail?) ...[
+                        const SizedBox(height: 12),
+                        SelectableText(
+                          detail,
+                          maxLines: 5,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: colorScheme.onSurfaceVariant),
+                        ),
+                      ],
+                      const SizedBox(height: 16),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: FilledButton.icon(
+                          onPressed: _retryingGisStartup
+                              ? null
+                              : () => unawaited(_retryGisStartup()),
+                          icon: const Icon(Icons.refresh),
+                          label: const Text('Reintentar'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    final label = switch (state.phase) {
+      _GisStartupPhase.initializing => 'Inicializando GIS…',
+      _GisStartupPhase.initializingMapLibre => 'Inicializando MapLibre…',
+      _GisStartupPhase.switchingRenderer =>
+        'Cambiando al renderer alternativo…',
+      _GisStartupPhase.loadingOfflineResources => 'Cargando recursos offline…',
+      _GisStartupPhase.ready => '',
+      _GisStartupPhase.error => '',
+    };
+    return Positioned(
+      top: 12,
+      left: 12,
+      right: 12,
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 440),
+          child: Card(
+            color: colorScheme.surfaceContainerHigh,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                  const SizedBox(width: 12),
+                  Flexible(child: Text(label)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Map<GisTileCoordinates, _RenderedGisTile> _tilesForCoordinates(
@@ -5923,6 +6374,22 @@ class _MapOverlayState {
 
   @override
   int get hashCode => Object.hash(isLoading, error);
+}
+
+enum _GisStartupPhase {
+  initializing,
+  initializingMapLibre,
+  switchingRenderer,
+  loadingOfflineResources,
+  ready,
+  error,
+}
+
+class _GisStartupState {
+  const _GisStartupState({required this.phase, this.detail});
+
+  final _GisStartupPhase phase;
+  final String? detail;
 }
 
 enum _LayerVisibilityOption { soilPolygons, referenceBasemap }

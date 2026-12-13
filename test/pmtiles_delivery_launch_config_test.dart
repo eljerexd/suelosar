@@ -16,6 +16,8 @@ void main() {
               configuration['name'] ==
               'SuelosAR Alpha - Android MapLibre (Debug)',
         );
+    expect(androidMapLibre['program'], r'${workspaceFolder}/lib/main.dart');
+    expect(androidMapLibre['flutterMode'], 'debug');
     final arguments = (androidMapLibre['toolArgs'] as List<dynamic>)
         .cast<String>();
 
@@ -38,6 +40,8 @@ void main() {
               configuration['name'] ==
               'SuelosAR Alpha - Android MapLibre (Local PMTiles)',
         );
+    expect(localMapLibre['program'], r'${workspaceFolder}/lib/main.dart');
+    expect(localMapLibre['flutterMode'], 'debug');
     final arguments = (localMapLibre['toolArgs'] as List<dynamic>)
         .cast<String>();
 

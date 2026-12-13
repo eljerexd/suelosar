@@ -30,14 +30,8 @@ void main() {
       expect(config.pmtilesLayerName, AssetPaths.gisLayerName);
       // Fase 5: Santa Fe now has its own validated reference basemap,
       // separate from Buenos Aires'.
-      expect(
-        config.referenceMapAsset,
-        AssetPaths.santaFeAgronomicReferenceMap,
-      );
-      expect(
-        config.referenceMapAsset,
-        isNot(AssetPaths.agronomicReferenceMap),
-      );
+      expect(config.referenceMapAsset, AssetPaths.santaFeAgronomicReferenceMap);
+      expect(config.referenceMapAsset, isNot(AssetPaths.agronomicReferenceMap));
     });
 
     test('Buenos Aires config is untouched', () {
@@ -49,48 +43,76 @@ void main() {
     });
   });
 
-  group('Santa Fe reference basemap (Fase 5) — schema matches Buenos Aires', () {
-    late Map<String, dynamic> sfJson;
-    late Map<String, dynamic> baJson;
+  group(
+    'Santa Fe reference basemap (Fase 5) — schema matches Buenos Aires',
+    () {
+      late Map<String, dynamic> sfJson;
+      late Map<String, dynamic> baJson;
 
-    setUpAll(() {
-      sfJson = jsonDecode(
-        File(AssetPaths.santaFeAgronomicReferenceMap).readAsStringSync(),
+      setUpAll(() {
+        sfJson = jsonDecode(
+          File(AssetPaths.santaFeAgronomicReferenceMap).readAsStringSync(),
+        );
+        baJson = jsonDecode(
+          File(AssetPaths.agronomicReferenceMap).readAsStringSync(),
+        );
+      });
+
+      test('crs is EPSG:4326, same as required by the loader', () {
+        expect(sfJson['crs'], 'EPSG:4326');
+        expect(sfJson['crs'], baJson['crs']);
+      });
+
+      test('has exactly the same layer keys as Buenos Aires', () {
+        final sfLayers = (sfJson['layers'] as Map).keys.toSet();
+        final baLayers = (baJson['layers'] as Map).keys.toSet();
+        expect(sfLayers, baLayers);
+      });
+
+      test('majorCities entries have the same shape as Buenos Aires', () {
+        final city = (sfJson['layers']['majorCities'] as List).first as Map;
+        expect(city.keys.toSet(), {'name', 'lat', 'lon', 'importance'});
+        expect(city['importance'], anyOf('primary', 'secondary'));
+      });
+
+      test(
+        'keeps province data distinct while allowing homonymous localities',
+        () {
+          expect(sfJson['bbox'], isNot(baJson['bbox']));
+          final sfCities = (sfJson['layers']['majorCities'] as List)
+              .cast<Map<String, dynamic>>();
+          final baCities = (baJson['layers']['majorCities'] as List)
+              .cast<Map<String, dynamic>>();
+          final sfCoordinates = sfCities
+              .map((city) => '${city['lat']},${city['lon']}')
+              .toSet();
+          final baCoordinates = baCities
+              .map((city) => '${city['lat']},${city['lon']}')
+              .toSet();
+          expect(sfCoordinates.intersection(baCoordinates), isEmpty);
+
+          final sharedNames = sfCities
+              .map((city) => city['name'])
+              .toSet()
+              .intersection(baCities.map((city) => city['name']).toSet());
+          expect(sharedNames, containsAll(['Avellaneda', 'Las Toscas']));
+          for (final name in sharedNames) {
+            final sfMatches = sfCities.where((city) => city['name'] == name);
+            final baMatches = baCities.where((city) => city['name'] == name);
+            for (final sfCity in sfMatches) {
+              for (final baCity in baMatches) {
+                expect(
+                  '${sfCity['lat']},${sfCity['lon']}',
+                  isNot('${baCity['lat']},${baCity['lon']}'),
+                  reason: '$name is a valid homonym at a different location.',
+                );
+              }
+            }
+          }
+        },
       );
-      baJson = jsonDecode(
-        File(AssetPaths.agronomicReferenceMap).readAsStringSync(),
-      );
-    });
-
-    test('crs is EPSG:4326, same as required by the loader', () {
-      expect(sfJson['crs'], 'EPSG:4326');
-      expect(sfJson['crs'], baJson['crs']);
-    });
-
-    test('has exactly the same layer keys as Buenos Aires', () {
-      final sfLayers = (sfJson['layers'] as Map).keys.toSet();
-      final baLayers = (baJson['layers'] as Map).keys.toSet();
-      expect(sfLayers, baLayers);
-    });
-
-    test('majorCities entries have the same shape as Buenos Aires', () {
-      final city =
-          (sfJson['layers']['majorCities'] as List).first as Map;
-      expect(city.keys.toSet(), {'name', 'lat', 'lon', 'importance'});
-      expect(city['importance'], anyOf('primary', 'secondary'));
-    });
-
-    test('does not reuse Buenos Aires\' actual data', () {
-      expect(sfJson['bbox'], isNot(baJson['bbox']));
-      final sfCityNames = (sfJson['layers']['majorCities'] as List)
-          .map((c) => (c as Map)['name'])
-          .toSet();
-      final baCityNames = (baJson['layers']['majorCities'] as List)
-          .map((c) => (c as Map)['name'])
-          .toSet();
-      expect(sfCityNames.intersection(baCityNames), isEmpty);
-    });
-  });
+    },
+  );
 
   group('Santa Fe PMTiles archive (real asset, real pipeline output)', () {
     // .fromFile reads the same asset directly off disk, exercising the same
@@ -136,7 +158,11 @@ void main() {
         }
       }
 
-      expect(found, isNotNull, reason: 'expected at least one z4 tile with features');
+      expect(
+        found,
+        isNotNull,
+        reason: 'expected at least one z4 tile with features',
+      );
       // CAP_USO is real INTA data (the `gat` field) for the large majority
       // of Santa Fe features — see Fase 3 report section A.
       final capUso = found!.properties['CAP_USO'];
@@ -166,7 +192,10 @@ void main() {
         isNotNull,
         reason: '$rawSeriesValue should resolve via the real index',
       );
-      expect(location!.assetPath, 'assets/pdfs_santa_fe/mapa_suelos_santa_fe.pdf');
+      expect(
+        location!.assetPath,
+        'assets/pdfs_santa_fe/mapa_suelos_santa_fe.pdf',
+      );
       expect(location.startPage, expectedStartPage);
       expect(location.endPage, expectedEndPage);
     }

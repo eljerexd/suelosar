@@ -27,12 +27,10 @@ class MultiCoverageRepository
   MultiCoverageRepository({
     required this.coverages,
     required this.defaultCoverageId,
-    Future<bool> Function(MapCoverage coverage)? isCoverageAvailable,
-    GisRepository Function(MapCoverage coverage)? repositoryBuilder,
+    this._isCoverageAvailable,
+    this._repositoryBuilder,
   }) : assert(coverages.isNotEmpty),
-       assert(coverages.any((coverage) => coverage.id == defaultCoverageId)),
-       _isCoverageAvailable = isCoverageAvailable,
-       _repositoryBuilder = repositoryBuilder;
+       assert(coverages.any((coverage) => coverage.id == defaultCoverageId));
 
   final List<MapCoverage> coverages;
   final String defaultCoverageId;

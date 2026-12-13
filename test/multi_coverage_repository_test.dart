@@ -18,24 +18,36 @@ import 'package:suelosar/gis/province_config.dart';
 /// outside both returns empty without erroring.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  const channel = MethodChannel('plugins.flutter.io/path_provider');
+  late Directory supportDirectory;
 
   // MultiCoverageRepository builds real PmTilesGisRepository.fromAsset
   // instances internally (the exact same path GisMapScreen uses) — that
   // needs path_provider's platform channel, which flutter_test doesn't
   // implement by default. Mocking it to a temp directory lets the real
   // asset-copy code run headlessly instead of bypassing it.
-  setUpAll(() {
-    const channel = MethodChannel('plugins.flutter.io/path_provider');
+  setUpAll(() async {
+    supportDirectory = await Directory.systemTemp.createTemp(
+      'multi_coverage_test_',
+    );
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (call) async {
           if (call.method == 'getApplicationSupportDirectory') {
-            final dir = await Directory.systemTemp.createTemp(
-              'multi_coverage_test_',
-            );
-            return dir.path;
+            return supportDirectory.path;
           }
           return null;
         });
+  });
+
+  tearDownAll(() async {
+    try {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+    } finally {
+      if (await supportDirectory.exists()) {
+        await supportDirectory.delete(recursive: true);
+      }
+    }
   });
 
   late MultiCoverageRepository repository;
