@@ -211,7 +211,7 @@ class _WindowsUpdateStatusIndicatorState
       animation: widget.controller,
       builder: (context, _) {
         final controller = widget.controller;
-        final presentation = _presentation(context, controller);
+        final presentation = _presentation(controller);
         final isChecking =
             controller.state == WindowsUpdateIndicatorState.checking;
         final hasDownloadPopup = controller.hasDownloadPopup;
@@ -330,10 +330,8 @@ class _WindowsUpdateStatusIndicatorState
   }
 
   _WindowsUpdatePresentation _presentation(
-    BuildContext context,
     WindowsUpdateIndicatorController controller,
   ) {
-    final release = controller.latestAvailableRelease;
     return switch (controller.state) {
       WindowsUpdateIndicatorState.checking => const _WindowsUpdatePresentation(
         label: 'Buscando actualizaciones...',
@@ -352,9 +350,8 @@ class _WindowsUpdateStatusIndicatorState
         border: Color(0xFFD3DFCA),
       ),
       WindowsUpdateIndicatorState.updateAvailable => _WindowsUpdatePresentation(
-        label: 'Nueva versión ${release?.version.toDisplayString() ?? ''}',
-        semanticLabel:
-            'Nueva versión ${release?.version.toDisplayString() ?? 'disponible'}. Ver detalles.',
+        label: 'Nueva actualización disponible',
+        semanticLabel: 'Nueva actualización disponible. Ver detalles.',
         icon: AppIcons.downloadArrow,
         background: const Color(0xFF687654),
         foreground: Colors.white,

@@ -6,7 +6,7 @@ import 'package:suelosar/widgets/windows_update_success_dialog.dart';
 import 'package:suelosar/widgets/windows_update_status_popover.dart';
 
 void main() {
-  testWidgets('success dialog shows the installed version and continues', (
+  testWidgets('success dialog hides the installed version and continues', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -32,8 +32,11 @@ void main() {
       find.text('La actualización se instaló correctamente'),
       findsOneWidget,
     );
-    expect(find.text('VERSIÓN 1.7.0'), findsOneWidget);
-    expect(find.text('VERSIÓN 1.7.0+20'), findsNothing);
+    expect(find.textContaining(RegExp(r'\d+\.\d+\.\d+')), findsNothing);
+    expect(
+      find.byKey(const ValueKey('windows-update-success-version')),
+      findsNothing,
+    );
     final checkIcon = tester.widget<Icon>(
       find.byKey(const ValueKey('windows-update-success-icon')),
     );
@@ -51,7 +54,9 @@ void main() {
     expect(find.byType(WindowsUpdateSuccessDialog), findsNothing);
   });
 
-  testWidgets('success dialog hides different build numbers', (tester) async {
+  testWidgets('success dialog never displays semantic or build numbers', (
+    tester,
+  ) async {
     for (final version in ['1.7.0+20', '1.7.0+21']) {
       await tester.pumpWidget(
         MaterialApp(
@@ -60,45 +65,44 @@ void main() {
           ),
         ),
       );
-      expect(find.text('VERSIÓN 1.7.0'), findsOneWidget);
-      expect(find.textContaining('+'), findsNothing);
+      expect(find.textContaining(RegExp(r'\d+\.\d+\.\d+')), findsNothing);
+      expect(find.textContaining(RegExp(r'\b\d+\b')), findsNothing);
     }
   });
 
-  testWidgets('availability dialog hides build metadata for both versions', (
-    tester,
-  ) async {
-    final release = WindowsReleaseInfo(
-      tag: 'v1.8.0',
-      version: SemanticVersion.tryParse('1.8.0+25')!,
-      name: 'SuelosAR 1.8.0',
-      description: 'Mejoras y correcciones.',
-      publishedAt: DateTime.utc(2026, 11, 3),
-      assets: const [],
-      htmlUrl: Uri.parse('https://example.invalid/releases/v1.8.0'),
-    );
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: WindowsUpdateAvailabilityDialog(
-            release: release,
-            installedVersion: '1.7.0+21',
-            verifiedCheck: null,
-            isPreview: false,
-            downloadUnavailableReason: null,
+  testWidgets(
+    'availability dialog does not display version or build metadata',
+    (tester) async {
+      final release = WindowsReleaseInfo(
+        tag: 'v1.8.0',
+        version: SemanticVersion.tryParse('1.8.0+25')!,
+        name: 'SuelosAR 1.8.0',
+        description: 'Mejoras y correcciones.',
+        publishedAt: DateTime.utc(2026, 11, 3),
+        assets: const [],
+        htmlUrl: Uri.parse('https://example.invalid/releases/v1.8.0'),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: WindowsUpdateAvailabilityDialog(
+              release: release,
+              installedVersion: '1.7.0+21',
+              verifiedCheck: null,
+              isPreview: false,
+              downloadUnavailableReason: null,
+            ),
           ),
         ),
-      ),
-    );
+      );
 
-    expect(find.text('1.7.0'), findsOneWidget);
-    expect(find.text('1.8.0'), findsNWidgets(2));
-    expect(find.textContaining('+'), findsNothing);
-  });
+      expect(find.text('Nueva actualización disponible'), findsOneWidget);
+      expect(find.textContaining(RegExp(r'\d+\.\d+\.\d+')), findsNothing);
+      expect(find.textContaining(RegExp(r'\b\d+\b')), findsNothing);
+    },
+  );
 
-  testWidgets('update popup hides build metadata for installed and download', (
-    tester,
-  ) async {
+  testWidgets('download popup hides the full target build', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(
@@ -113,9 +117,8 @@ void main() {
       ),
     );
 
-    expect(find.text('1.7.0'), findsNothing);
-    expect(find.text('Versión 1.8.0'), findsOneWidget);
-    expect(find.textContaining('+'), findsNothing);
+    expect(find.textContaining(RegExp(r'\d+\.\d+\.\d+')), findsNothing);
+    expect(find.textContaining(RegExp(r'\b\d+\b')), findsNothing);
   });
 
   testWidgets('up-to-date popup hides installed build metadata', (
@@ -133,8 +136,34 @@ void main() {
         ),
       ),
     );
-    expect(find.text('1.7.0'), findsOneWidget);
-    expect(find.textContaining('+'), findsNothing);
+    expect(find.textContaining(RegExp(r'\d+\.\d+\.\d+')), findsNothing);
+    expect(find.textContaining(RegExp(r'\b\d+\b')), findsNothing);
+  });
+
+  testWidgets('download failure sanitizes versions from its user message', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: WindowsUpdateStatusPopover(
+            state: WindowsUpdatePopoverState.downloadFailed,
+            installedVersion: '1.8.1+26',
+            downloadVersion: '1.9.0+30',
+            downloadErrorMessage: 'No se pudo verificar 1.9.0+30, build 30.',
+            reduceAnimations: true,
+            onCheck: _noop,
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      find.text('No se pudo verificar esta versión, compilación actual.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining(RegExp(r'\d+\.\d+\.\d+')), findsNothing);
+    expect(find.textContaining(RegExp(r'\b\d+\b')), findsNothing);
   });
 }
 

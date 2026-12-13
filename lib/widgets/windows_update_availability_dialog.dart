@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../services/windows_update_models.dart';
 import '../services/windows_update_preview_mode.dart';
+import 'windows_update_ui_text.dart';
 
 enum WindowsUpdateDialogAction { later, download }
 
@@ -34,7 +35,9 @@ Future<WindowsUpdateDialogAction?> showWindowsUpdateAvailabilityDialog(
       builder: (context, _) {
         final latest = latestRelease?.call();
         final displayedRelease =
-            latest != null && latest.version.compareTo(release.version) == 0
+            latest != null &&
+                latest.updateVersion.toString() ==
+                    release.updateVersion.toString()
             ? latest
             : release;
         return buildDialog(
@@ -76,7 +79,7 @@ class WindowsUpdateAvailabilityDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final notes = release.description.trim();
+    final notes = sanitizeWindowsUpdateUiText(release.description);
     return Dialog(
       key: const ValueKey('windows-update-availability-dialog'),
       backgroundColor: const Color(0xFFFAF8F0),
@@ -115,28 +118,14 @@ class WindowsUpdateAvailabilityDialog extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        'Nueva versión disponible',
+                        'Nueva actualización disponible',
                         style: theme.textTheme.titleLarge?.copyWith(
                           color: const Color(0xFF3F4038),
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    _VersionBadge(version: release.version.toDisplayString()),
                   ],
-                ),
-                const SizedBox(height: 20),
-                _VersionLine(
-                  label: 'Versión instalada',
-                  version: formatWindowsUpdateVersion(
-                    installedVersion ?? 'No disponible',
-                  ),
-                ),
-                const SizedBox(height: 8),
-                _VersionLine(
-                  label: 'Nueva versión',
-                  version: release.version.toDisplayString(),
                 ),
                 const SizedBox(height: 16),
                 if (notes.isEmpty)
@@ -183,9 +172,9 @@ class WindowsUpdateAvailabilityDialog extends StatelessWidget {
                       height: 42,
                       child: OutlinedButton(
                         key: const ValueKey('update-dialog-later'),
-                        onPressed: () => Navigator.of(
-                          context,
-                        ).pop(WindowsUpdateDialogAction.later),
+                        onPressed: () =>
+                            Navigator.of(context)
+                                .pop(WindowsUpdateDialogAction.later),
                         style: _secondaryButtonStyle,
                         child: const Text('Más tarde'),
                       ),
@@ -195,9 +184,9 @@ class WindowsUpdateAvailabilityDialog extends StatelessWidget {
                       child: FilledButton.icon(
                         key: const ValueKey('update-dialog-download'),
                         onPressed: _canStartDownload
-                            ? () => Navigator.of(
-                                context,
-                              ).pop(WindowsUpdateDialogAction.download)
+                            ? () =>
+                                  Navigator.of(context)
+                                      .pop(WindowsUpdateDialogAction.download)
                             : null,
                         style: FilledButton.styleFrom(
                           backgroundColor: const Color(0xFF687654),
@@ -238,8 +227,10 @@ class WindowsUpdateAvailabilityDialog extends StatelessWidget {
     if (verifiedCheck?.status == WindowsUpdateStatus.checksumUnavailable) {
       return 'No hay un SHA-256 verificable para este instalador.';
     }
-    return downloadUnavailableReason ??
-        'No se pudo verificar un instalador para esta versión.';
+    return sanitizeWindowsUpdateUiText(
+      downloadUnavailableReason ??
+          'No se pudo verificar el paquete de actualización.',
+    );
   }
 
   static final _secondaryButtonStyle = OutlinedButton.styleFrom(
@@ -251,30 +242,6 @@ class WindowsUpdateAvailabilityDialog extends StatelessWidget {
   );
 }
 
-class _VersionBadge extends StatelessWidget {
-  const _VersionBadge({required this.version});
-
-  final String version;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    key: const ValueKey('update-dialog-version-badge'),
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-    decoration: BoxDecoration(
-      color: const Color(0xFFE8EFE2),
-      borderRadius: BorderRadius.circular(20),
-      border: Border.all(color: const Color(0xFFD3DFCA)),
-    ),
-    child: Text(
-      version,
-      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-        color: const Color(0xFF4E693A),
-        fontWeight: FontWeight.w700,
-      ),
-    ),
-  );
-}
-
 class _ReleaseNotes extends StatelessWidget {
   const _ReleaseNotes({required this.text});
 
@@ -282,10 +249,8 @@ class _ReleaseNotes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.bodyMedium?.copyWith(
-      color: const Color(0xFF5A5B52),
-      height: 1.4,
-    );
+    final style = Theme.of(context).textTheme.bodyMedium
+        ?.copyWith(color: const Color(0xFF5A5B52), height: 1.4);
     return LayoutBuilder(
       builder: (context, constraints) {
         final painter = TextPainter(
@@ -307,32 +272,4 @@ class _ReleaseNotes extends StatelessWidget {
       },
     );
   }
-}
-
-class _VersionLine extends StatelessWidget {
-  const _VersionLine({required this.label, required this.version});
-
-  final String label;
-  final String version;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: Text(
-          label,
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(color: const Color(0xFF66685E)),
-        ),
-      ),
-      Text(
-        version,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: const Color(0xFF41443B),
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    ],
-  );
 }

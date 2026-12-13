@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../services/windows_update_models.dart';
-
 Future<void> showWindowsUpdateSuccessDialog(
   BuildContext context, {
   required String installedVersion,
@@ -74,25 +72,6 @@ class WindowsUpdateSuccessDialog extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: const Color(0xFF65685E),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 7,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE8EFE2),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    'VERSIÓN ${formatWindowsUpdateVersion(installedVersion)}',
-                    key: const ValueKey('windows-update-success-version'),
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: const Color(0xFF526B3F),
-                      fontWeight: FontWeight.w700,
-                    ),
                   ),
                 ),
                 const SizedBox(height: 16),

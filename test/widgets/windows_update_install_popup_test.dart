@@ -26,7 +26,13 @@ void main() {
     );
 
     expect(find.text('Descarga completada'), findsOneWidget);
+    expect(
+      find.text('El paquete de actualización se descargó y verificó.'),
+      findsOneWidget,
+    );
     expect(find.text('Actualizar y reiniciar'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'\d+\.\d+\.\d+')), findsNothing);
+    expect(find.textContaining(RegExp(r'\b\d+\b')), findsNothing);
     await tester.tap(
       find.byKey(const ValueKey('windows-update-download-dismiss')),
     );
@@ -56,6 +62,7 @@ void main() {
       find.byKey(const ValueKey('windows-update-install')),
     );
     expect(button.onPressed, isNull);
+    expect(find.text('1.8.0'), findsNothing);
     expect(
       find.text(
         'La instalación automática está pendiente de validación en Windows.',

@@ -15,6 +15,32 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{});
   });
 
+  testWidgets('startup update feedback hides versions and build numbers', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(platform: TargetPlatform.windows),
+        home: HomeScreen(
+          deviceLinkedStatusLoader: () async => false,
+          windowsUpdateStartupMessage:
+              'No se completó la actualización a 1.8.2+27 (build 27).',
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(
+      find.text(
+        'No se completó la actualización a esta versión (compilación actual).',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining(RegExp(r'\d+\.\d+\.\d+')), findsNothing);
+    expect(find.textContaining(RegExp(r'\b\d+\b')), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets(
     'Windows Home shows the update indicator opposite sync controls',
     (tester) async {
@@ -60,12 +86,12 @@ void main() {
     },
   );
 
-  testWidgets('update indicator hides build metadata in the release version', (
+  testWidgets('update indicator hides version and build for an update', (
     tester,
   ) async {
     final controller = _controller(
-      () async => _updateAvailable('1.8.0+25'),
-      installedVersion: '1.7.0+21',
+      () async => _updateAvailable('1.8.0+26', installedVersion: '1.8.0+25'),
+      installedVersion: '1.8.0+25',
     );
     await controller.initialize();
     await controller.checkCompletion;
@@ -80,8 +106,8 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('Nueva versión 1.8.0'), findsOneWidget);
-    expect(find.textContaining('+'), findsNothing);
+    expect(find.text('Nueva actualización disponible'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'\d+\.\d+\.\d+')), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
     controller.dispose();
   });
@@ -105,7 +131,7 @@ void main() {
       await tester.tap(find.text('Aplicación actualizada'));
       await tester.pumpAndSettle();
       expect(find.text('Ya tenés la última versión'), findsOneWidget);
-      expect(find.text('SuelosAR 1.7.0 está actualizado.'), findsOneWidget);
+      expect(find.text('SuelosAR está actualizado.'), findsOneWidget);
       expect(find.textContaining(RegExp(r'\+\d+')), findsNothing);
       expect(find.byType(SnackBar), findsNothing);
       expect(
@@ -221,7 +247,7 @@ void main() {
         find.byKey(const ValueKey('windows-update-status-popover')),
         findsOneWidget,
       );
-      expect(find.text('SuelosAR 1.8.2 está actualizado.'), findsOneWidget);
+      expect(find.text('SuelosAR está actualizado.'), findsOneWidget);
       expect(
         find.byKey(const ValueKey('update-popover-check-spinner')),
         findsNothing,
@@ -232,17 +258,14 @@ void main() {
     },
   );
 
-  testWidgets('up-to-date popover shows only the semantic installed version', (
+  testWidgets('up-to-date popover hides the installed version and build', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(320, 600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    for (final (installedVersion, semanticVersion) in <(String, String)>[
-      ('1.8.2+27', '1.8.2'),
-      ('1.9.0+30', '1.9.0'),
-    ]) {
+    for (final installedVersion in <String>['1.8.2+27', '1.9.0+30']) {
       final controller = _controller(
         () async => _upToDate(installedVersion: installedVersion),
         installedVersion: installedVersion,
@@ -260,11 +283,10 @@ void main() {
 
       await tester.tap(find.text('Aplicación actualizada'));
       await tester.pumpAndSettle();
-      expect(
-        find.text('SuelosAR $semanticVersion está actualizado.'),
-        findsOneWidget,
-      );
+      expect(find.text('SuelosAR está actualizado.'), findsOneWidget);
+      expect(find.textContaining(RegExp(r'\d+\.\d+\.\d+')), findsNothing);
       expect(find.textContaining(RegExp(r'\+\d+')), findsNothing);
+      expect(find.textContaining(RegExp(r'\b\d+\b')), findsNothing);
       expect(tester.takeException(), isNull);
 
       await tester.pumpWidget(const SizedBox.shrink());
@@ -395,14 +417,14 @@ void main() {
       ),
     );
 
-    await tester.tap(find.text('Nueva versión 1.8.0'));
+    await tester.tap(find.text('Nueva actualización disponible'));
     await tester.pumpAndSettle();
     expect(
       find.byKey(const ValueKey('windows-update-availability-dialog')),
       findsOneWidget,
     );
     expect(find.text('Notas de versión'), findsOneWidget);
-    expect(find.text('1.7.0'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'\d+\.\d+\.\d+')), findsNothing);
     final download = tester.widget<FilledButton>(
       find.byKey(const ValueKey('update-dialog-download')),
     );
@@ -480,7 +502,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('update-dialog-later')));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Nueva versión 1.7.0'));
+      await tester.tap(find.text('Nueva actualización disponible'));
       await tester.pumpAndSettle();
 
       expect(checkCount, 1);
@@ -592,7 +614,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Aplicación actualizada'), findsOneWidget);
-      expect(find.text('Nueva versión 1.7.0'), findsNothing);
+      expect(find.text('Nueva actualización disponible'), findsNothing);
       expect(
         find.byKey(const ValueKey('windows-update-availability-dialog')),
         findsNothing,

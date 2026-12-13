@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:suelosar/screens/home_screen.dart';
 import 'package:suelosar/services/windows_update_indicator_controller.dart';
 import 'package:suelosar/services/windows_update_models.dart';
+import 'package:suelosar/services/windows_update_preview_mode.dart';
 import 'package:suelosar/widgets/windows_update_availability_dialog.dart';
 import 'package:suelosar/widgets/windows_update_status_popover.dart';
 
@@ -10,21 +11,33 @@ void main() {
   testWidgets('update indicator opens the preview and Más tarde closes it', (
     tester,
   ) async {
+    if (!updatePreviewModeEnabled) {
+      expect(
+        () => WindowsUpdateIndicatorController.forDevelopmentPreview(),
+        throwsStateError,
+      );
+      return;
+    }
     final controller = WindowsUpdateIndicatorController.forDevelopmentPreview();
     addTearDown(controller.dispose);
     await controller.initialize();
 
     await tester.pumpWidget(_app(controller));
-    expect(find.text('Nueva versión 1.8.0'), findsOneWidget);
-    await tester.tap(find.text('Nueva versión 1.8.0'));
+    expect(find.text('Nueva actualización disponible'), findsOneWidget);
+    await tester.tap(find.text('Nueva actualización disponible'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Nueva versión disponible'), findsOneWidget);
-    expect(find.text('1.7.0'), findsOneWidget);
-    expect(find.text('1.8.0'), findsNWidgets(2));
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('windows-update-availability-dialog')),
+        matching: find.text('Nueva actualización disponible'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining(RegExp(r'\d+\.\d+\.\d+')), findsNothing);
     expect(
       find.byKey(const ValueKey('update-dialog-version-badge')),
-      findsOneWidget,
+      findsNothing,
     );
     expect(
       tester.widget<OutlinedButton>(
@@ -56,18 +69,25 @@ void main() {
       find.byKey(const ValueKey('windows-update-availability-dialog')),
       findsNothing,
     );
-    expect(find.text('Nueva versión 1.8.0'), findsOneWidget);
+    expect(find.text('Nueva actualización disponible'), findsOneWidget);
   });
 
   testWidgets('Descargar closes the dialog and starts popup progress', (
     tester,
   ) async {
+    if (!updatePreviewModeEnabled) {
+      expect(
+        () => WindowsUpdateIndicatorController.forDevelopmentPreview(),
+        throwsStateError,
+      );
+      return;
+    }
     final controller = WindowsUpdateIndicatorController.forDevelopmentPreview();
     addTearDown(controller.dispose);
     await controller.initialize();
 
     await tester.pumpWidget(_app(controller));
-    await tester.tap(find.text('Nueva versión 1.8.0'));
+    await tester.tap(find.text('Nueva actualización disponible'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('update-dialog-download')));
     await tester.pump();
@@ -155,11 +175,18 @@ void main() {
   testWidgets('popup cancellation returns to a dismissible cancelled state', (
     tester,
   ) async {
+    if (!updatePreviewModeEnabled) {
+      expect(
+        () => WindowsUpdateIndicatorController.forDevelopmentPreview(),
+        throwsStateError,
+      );
+      return;
+    }
     final controller = WindowsUpdateIndicatorController.forDevelopmentPreview();
     addTearDown(controller.dispose);
     await controller.initialize();
     await tester.pumpWidget(_app(controller));
-    await tester.tap(find.text('Nueva versión 1.8.0'));
+    await tester.tap(find.text('Nueva actualización disponible'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('update-dialog-download')));
     await tester.pump(const Duration(seconds: 2));
@@ -185,11 +212,18 @@ void main() {
   testWidgets('simulation completes at 100 percent without a real callback', (
     tester,
   ) async {
+    if (!updatePreviewModeEnabled) {
+      expect(
+        () => WindowsUpdateIndicatorController.forDevelopmentPreview(),
+        throwsStateError,
+      );
+      return;
+    }
     final controller = WindowsUpdateIndicatorController.forDevelopmentPreview();
     addTearDown(controller.dispose);
     await controller.initialize();
     await tester.pumpWidget(_app(controller));
-    await tester.tap(find.text('Nueva versión 1.8.0'));
+    await tester.tap(find.text('Nueva actualización disponible'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('update-dialog-download')));
     await tester.pump();
@@ -214,6 +248,13 @@ void main() {
   testWidgets('centered update dialog remains usable in a narrow window', (
     tester,
   ) async {
+    if (!updatePreviewModeEnabled) {
+      expect(
+        () => WindowsUpdateIndicatorController.forDevelopmentPreview(),
+        throwsStateError,
+      );
+      return;
+    }
     tester.view.physicalSize = const Size(320, 600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -227,10 +268,16 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Nueva versión disponible'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('windows-update-availability-dialog')),
+        matching: find.text('Nueva actualización disponible'),
+      ),
+      findsOneWidget,
+    );
     expect(
       find.byKey(const ValueKey('update-dialog-version-badge')),
-      findsOneWidget,
+      findsNothing,
     );
     final dialog = tester.getRect(
       find.byKey(const ValueKey('windows-update-availability-dialog')),
@@ -240,7 +287,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('dialog renders the actual version and release notes values', (
+  testWidgets('dialog hides version identifiers in UI and release notes', (
     tester,
   ) async {
     final release = WindowsReleaseInfo(
@@ -266,9 +313,9 @@ void main() {
       ),
     );
 
-    expect(find.text('1.8.3'), findsNWidgets(2));
-    expect(find.text('1.7.2'), findsOneWidget);
-    expect(find.text('Notas oficiales para 1.8.3.'), findsOneWidget);
+    expect(find.text('Nueva actualización disponible'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'\d+\.\d+\.\d+')), findsNothing);
+    expect(find.text('Notas oficiales para esta versión.'), findsOneWidget);
     expect(
       find.text('Correcciones, mejoras y novedades de esta versión.'),
       findsNothing,

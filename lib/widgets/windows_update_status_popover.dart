@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../services/windows_update_indicator_controller.dart';
 import '../services/windows_update_models.dart';
+import 'windows_update_ui_text.dart';
 
 enum WindowsUpdatePopoverState {
   checking,
@@ -119,12 +120,7 @@ class WindowsUpdateStatusPopover extends StatelessWidget {
     final isUpToDate = state == WindowsUpdatePopoverState.upToDate;
     final isChecking = state == WindowsUpdatePopoverState.checking;
     final hasUpdate = state == WindowsUpdatePopoverState.updateAvailable;
-    final semanticVersion = isUpToDate && installedVersion != null
-        ? SemanticVersion.tryParse(installedVersion!)?.toDisplayString()
-        : null;
-    final subtitle = semanticVersion == null
-        ? presentation.subtitle
-        : 'SuelosAR $semanticVersion está actualizado.';
+    final subtitle = presentation.subtitle;
     return Column(
       key: ValueKey(state),
       mainAxisSize: MainAxisSize.min,
@@ -300,16 +296,19 @@ class WindowsUpdateStatusPopover extends StatelessWidget {
       WindowsUpdatePopoverState.downloadCompleted =>
         isPreviewDownload
             ? 'Demostración completada; no se creó ningún archivo.'
-            : 'El instalador se descargó y verificó.',
+            : 'El paquete de actualización se descargó y verificó.',
       WindowsUpdatePopoverState.downloadCancelled => 'No se instaló nada.',
-      WindowsUpdatePopoverState.downloadFailed =>
+      WindowsUpdatePopoverState.downloadFailed => sanitizeWindowsUpdateUiText(
         downloadErrorMessage ?? 'No se pudo completar la descarga.',
+      ),
       WindowsUpdatePopoverState.preparingInstall =>
-        'Verificando el instalador y preparando Windows...',
+        'Verificando el paquete y preparando Windows...',
       WindowsUpdatePopoverState.waitingForApplicationShutdown =>
-        'SuelosAR se cerrará para continuar con el instalador.',
+        'SuelosAR se cerrará para continuar con la actualización.',
       WindowsUpdatePopoverState.installationFailed =>
-        downloadErrorMessage ?? 'La actualización no se inició.',
+        sanitizeWindowsUpdateUiText(
+          downloadErrorMessage ?? 'La actualización no se inició.',
+        ),
       _ => null,
     };
 
@@ -353,13 +352,6 @@ class WindowsUpdateStatusPopover extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  if (downloadVersion != null)
-                    Text(
-                      'Versión ${formatWindowsUpdateVersion(downloadVersion!)}',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: const Color(0xFF66685E),
-                      ),
-                    ),
                 ],
               ),
             ),
