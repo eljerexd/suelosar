@@ -13,7 +13,7 @@
 
 ## Repository state
 
-- Workspace: `C:\Users\jerem\suelosar-alpha`
+- Workspace: `<ruta local del proyecto>`
 - Branch: `alpha`
 - HEAD: `148d0980a7dc9d40e4a35a25ee54ba3e6ef42de9`
 - MapLibre package: `maplibre 0.4.0-pre.1`

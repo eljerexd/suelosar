@@ -52,7 +52,7 @@ El perfil posterior al LOD sigue mostrando trabajo en transformación de offsets
 
 - `flutter test` sobre seis suites GIS/mapas: 14 pruebas completadas, sin fallos.
 - `flutter analyze lib/gis/gis_map_screen.dart test/gis_render_performance_test.dart`: sin issues.
-- `flutter build windows --release --dart-define-from-file=C:\Users\jerem\suelosar\.vscode\supabase.env.json`, desde una copia aislada: compilación correcta, 103,4 s. No se generó ni ejecutó un Setup.
+- `flutter build windows --release --dart-define-from-file=<RUTA_LOCAL>\.vscode\supabase.env.json`, desde una copia aislada: compilación correcta, 103,4 s. No se generó ni ejecutó un Setup.
 - `git diff --check`: código 0; quedaron solo avisos de conversión LF/CRLF de dos archivos `generated_plugins.cmake` preexistentes.
 - Suite completa: no finalizó limpia. Llegó a 373 casos y 6 skips; `Home launcher opens and filters soil memories` falló dentro de la corrida completa porque el catálogo seguía cargando y no apareció `Junín`. Ese test pasó aislado tanto en la rama actual como en la snapshot base. No se cambió el test ni se atribuye el fallo a esta modificación.
 - El análisis global encontró dos infos `prefer_initializing_formals` ya existentes en `lib/gis/multi_coverage_repository.dart` y un error de import en el archivo preexistente no versionado `lib/widgets/windows_update_preview_dialog.dart` (falta `windows_update_availability_dialog.dart`). Ninguno está en los archivos modificados.
@@ -69,7 +69,7 @@ No se cambiaron geometrías, PMTiles, atributos agronómicos, versión, descarga
 
 ## Validación cruzada Release — 2026-11-04
 
-Se hizo una segunda comprobación A/B en Release en ambas plataformas. Para recoger `FrameTiming` del renderer Release se usó un entrypoint temporal que montaba directamente el mismo `GisMapScreen` y el PMTiles incluido en assets. El entrypoint se retiró al terminar. Baseline: `GIS_ADAPTIVE_POLYGON_LOD=false`; candidato: `true`. Los APK/outputs Windows, logs y capturas quedaron fuera del repositorio en `D:\SuelosAR_GIS_Benchmark_beta_20261103`.
+Se hizo una segunda comprobación A/B en Release en ambas plataformas. Para recoger `FrameTiming` del renderer Release se usó un entrypoint temporal que montaba directamente el mismo `GisMapScreen` y el PMTiles incluido en assets. El entrypoint se retiró al terminar. Baseline: `GIS_ADAPTIVE_POLYGON_LOD=false`; candidato: `true`. Los APK/outputs Windows, logs y capturas quedaron fuera del repositorio en `<ruta local de benchmark>`.
 
 ### Android Release
 
@@ -137,7 +137,7 @@ No se midió PSS/Native Heap para esta transformación específica. El cambio An
 - `git diff --check`: sin errores; solo las advertencias CRLF conocidas en `generated_plugins.cmake`.
 - Android y Windows se compilaron en Release desde un espejo temporal fuera del repo usando el archivo de defines por ruta absoluta; su contenido no se imprimió. No hubo build de producción ni Setup.
 - No se completó un benchmark físico Android. FPS del AVD no equivale a hardware real; Windows no produjo un lote de frame timings confiable en esta ejecución.
-- Los APK, outputs Release Windows, logs y capturas quedaron bajo `D:\SuelosAR_GIS_Benchmark_beta_20261103\phase2-geometry-projection`. A la última medición, el árbol completo de benchmark ocupaba 63,76 GiB: `android` 3,41 GiB, `baseline` 17,72 GiB, `candidate-alt-renderer` 17,15 GiB, `windows` 2,99 GiB y `phase2-geometry-projection` 22,49 GiB. La copia parcial `source-current-beta\.claude` ocupa 0,198 GiB dentro de la última carpeta. La limpieza de copias antiguas fue solo inspeccionada: los builds de referencia/raw se preservaron; la política de ejecución bloqueó la eliminación recursiva y no se usó otra vía. Quedaban 344,75 GiB libres en D:.
+- Los APK, outputs Release Windows, logs y capturas quedaron bajo `<ruta local de benchmark>`. A la última medición, el árbol completo de benchmark ocupaba 63,76 GiB: `android` 3,41 GiB, `baseline` 17,72 GiB, `candidate-alt-renderer` 17,15 GiB, `windows` 2,99 GiB y `phase2-geometry-projection` 22,49 GiB. La copia parcial `source-current-beta\.claude` ocupa 0,198 GiB dentro de la última carpeta. La limpieza de copias antiguas fue solo inspeccionada: los builds de referencia/raw se preservaron; la política de ejecución bloqueó la eliminación recursiva y no se usó otra vía. Quedaban 344,75 GiB libres en D:.
 
 **Decisión:** conservar la transformación afín **solo en Android**, por la reducción moderada de tiempo MVT en Profile y en 2/3 corridas Release finales; Windows usa sin cambios la proyección anterior. No hay evidencia de mejora global de FPS, tiempo de pantalla completa o zoom. El cuello de botella restante es el render/pintado de geometría densa; la siguiente mejora deberá atacar esa etapa solo si una medición específica demuestra una ganancia sin alterar LOD, topología o hit testing.
 
