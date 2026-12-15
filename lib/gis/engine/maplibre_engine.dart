@@ -1243,6 +1243,17 @@ class MapLibreEngine implements SoilMapEngine {
   }
 
   @override
+  void zoomAtScreenPointTo(Offset screenPoint, double zoom) {
+    if (!zoom.isFinite || !_gesturesEnabled) return;
+    final mapState = _mapStateKey?.currentState;
+    if (mapState is! ml.MapLibreMapState) return;
+    final currentZoom = camera.zoom;
+    final targetZoom = zoom.clamp(_minZoom, _maxZoom).toDouble();
+    final delta = targetZoom - currentZoom;
+    if (delta != 0) mapState.gestureCamera?.zoomBy(delta, screenPoint);
+  }
+
+  @override
   void rotate(double degrees) {
     _controller?.moveCamera(bearing: degrees);
   }

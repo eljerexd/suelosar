@@ -40,6 +40,7 @@ import '../sync/uuid_v4.dart';
 import '../utils/app_motion.dart';
 import '../widgets/app_notification.dart';
 import '../widgets/desktop_fullscreen_state_builder.dart';
+import 'measurement_tag_pinch.dart';
 import '../widgets/destructive_action_confirmation.dart';
 import '../widgets/floating_app_bar_card.dart';
 import '../widgets/measurement_color_selector.dart';
@@ -2184,6 +2185,8 @@ class _GisMapScreenState extends State<GisMapScreen>
                 mapZoom: _mapEngine.rendersSoilPolygonsInternally
                     ? () => _mapEngine.camera.zoom
                     : null,
+                onPinchZoom: _zoomFromTagPinch,
+                pinchCurrentZoom: () => _mapEngine.camera.zoom,
                 onHoverMeasurementChanged: (id) {
                   if (_hoveredSavedMeasurementId != id && mounted) {
                     setState(() => _hoveredSavedMeasurementId = id);
@@ -2215,6 +2218,8 @@ class _GisMapScreenState extends State<GisMapScreen>
                   mapZoom: _mapEngine.rendersSoilPolygonsInternally
                       ? () => _mapEngine.camera.zoom
                       : null,
+                  onPinchZoom: _zoomFromTagPinch,
+                  pinchCurrentZoom: () => _mapEngine.camera.zoom,
                   onPointerSignal: _handleMeasurementPointerSignal,
                 ),
               ),
@@ -3394,6 +3399,12 @@ class _GisMapScreenState extends State<GisMapScreen>
       return;
     }
     _moveAreaVertexTo(index, point);
+  }
+
+  /// Zoom por pellizco sobre un tag. El punto focal llega en coordenadas
+  /// locales del viewport, igual que el scroll del mouse.
+  void _zoomFromTagPinch(Offset screenPoint, double zoom) {
+    _mapEngine.zoomAtScreenPointTo(screenPoint, zoom);
   }
 
   void _handleMeasurementPointerSignal(PointerSignalEvent event) {
@@ -9135,6 +9146,8 @@ class _SavedMeasurementsLayer extends StatefulWidget {
     this.cameraChanges,
     this.mapZoom,
     this.onHoverMeasurementChanged,
+    this.onPinchZoom,
+    this.pinchCurrentZoom,
     required this.onPointerSignal,
   });
 
@@ -9148,6 +9161,8 @@ class _SavedMeasurementsLayer extends StatefulWidget {
   final Listenable? cameraChanges;
   final double? Function()? mapZoom;
   final ValueChanged<String?>? onHoverMeasurementChanged;
+  final void Function(Offset screenPoint, double zoom)? onPinchZoom;
+  final double Function()? pinchCurrentZoom;
   final ValueChanged<PointerSignalEvent> onPointerSignal;
 
   @override
@@ -9272,6 +9287,8 @@ class _SavedMeasurementsLayerState extends State<_SavedMeasurementsLayer> {
               projectPoint: widget.projectPoint,
               cameraChanges: widget.cameraChanges,
               mapZoom: widget.mapZoom,
+              onPinchZoom: widget.onPinchZoom,
+              pinchCurrentZoom: widget.pinchCurrentZoom,
               onHideMeasurement: widget.onHideMeasurement,
               onSelectMeasurement: widget.onSelectMeasurement,
               onHoverMeasurement: (measurementId) {
@@ -9337,6 +9354,8 @@ class _SavedMeasurementLabels extends StatefulWidget {
     this.projectPoint,
     this.cameraChanges,
     this.mapZoom,
+    this.onPinchZoom,
+    this.pinchCurrentZoom,
     required this.onPointerSignal,
   });
 
@@ -9349,6 +9368,8 @@ class _SavedMeasurementLabels extends StatefulWidget {
   final Offset? Function(LatLng point)? projectPoint;
   final Listenable? cameraChanges;
   final double? Function()? mapZoom;
+  final void Function(Offset screenPoint, double zoom)? onPinchZoom;
+  final double Function()? pinchCurrentZoom;
   final ValueChanged<PointerSignalEvent> onPointerSignal;
 
   @override
@@ -9359,6 +9380,56 @@ class _SavedMeasurementLabels extends StatefulWidget {
 class _SavedMeasurementLabelsState extends State<_SavedMeasurementLabels> {
   final MeasurementLabelPlacementCache _placementCache =
       MeasurementLabelPlacementCache();
+
+  /// Un tracker por tag: el pinch se reconoce cuando los dos dedos caen sobre
+  /// el mismo tag. Así el tag no bloquea el zoom del mapa.
+  final Map<String, MeasurementTagPinchTracker> _pinchTrackers = {};
+
+  MeasurementTagPinchTracker _pinchTrackerFor(String id) =>
+      _pinchTrackers.putIfAbsent(id, MeasurementTagPinchTracker.new);
+
+  /// Posición del puntero en coordenadas locales del viewport del mapa. Este
+  /// widget ocupa el mismo rectángulo que el mapa (Positioned.fill).
+  Offset _viewportPosition(Offset globalPosition) {
+    final box = context.findRenderObject();
+    if (box is RenderBox && box.hasSize) {
+      return box.globalToLocal(globalPosition);
+    }
+    return globalPosition;
+  }
+
+  void _applyTagPinch(MeasurementTagPinchUpdate? update) {
+    if (update == null) return;
+    widget.onPinchZoom?.call(update.focal, update.zoom);
+  }
+
+  void _handleTagPointerDown(String id, PointerDownEvent event) {
+    final onPinchZoom = widget.onPinchZoom;
+    final currentZoom = widget.pinchCurrentZoom;
+    if (onPinchZoom == null || currentZoom == null) return;
+    final update = _pinchTrackerFor(id).pointerDown(
+      event.pointer,
+      _viewportPosition(event.position),
+      currentZoom(),
+    );
+    _applyTagPinch(update);
+  }
+
+  void _handleTagPointerMove(String id, PointerMoveEvent event) {
+    final tracker = _pinchTrackers[id];
+    if (tracker == null) return;
+    _applyTagPinch(
+      tracker.pointerMove(event.pointer, _viewportPosition(event.position)),
+    );
+  }
+
+  void _handleTagPointerEnd(String id, int pointer) {
+    _pinchTrackers[id]?.pointerUp(pointer);
+  }
+
+  void _handleTagPointerCancel(String id, int pointer) {
+    _pinchTrackers[id]?.pointerCancel(pointer);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -9405,6 +9476,11 @@ class _SavedMeasurementLabelsState extends State<_SavedMeasurementLabels> {
         final occupied = <Rect>[];
         final placements = <_SavedMeasurementLabelPlacement>[];
         _placementCache.retainOnly(priorityOrder.map((item) => item.id));
+        _pinchTrackers.removeWhere(
+          (id, tracker) =>
+              tracker.pointerCount == 0 &&
+              !priorityOrder.any((item) => item.id == id),
+        );
         for (final measurement in priorityOrder) {
           final labelPoint = savedMeasurementLabelAnchor(measurement);
           if (labelPoint == null) continue;
@@ -9476,6 +9552,22 @@ class _SavedMeasurementLabelsState extends State<_SavedMeasurementLabels> {
                       opacity: placement.opacity,
                       child: Listener(
                         onPointerSignal: widget.onPointerSignal,
+                        onPointerDown: (event) => _handleTagPointerDown(
+                          placement.measurement.id,
+                          event,
+                        ),
+                        onPointerMove: (event) => _handleTagPointerMove(
+                          placement.measurement.id,
+                          event,
+                        ),
+                        onPointerUp: (event) => _handleTagPointerEnd(
+                          placement.measurement.id,
+                          event.pointer,
+                        ),
+                        onPointerCancel: (event) => _handleTagPointerCancel(
+                          placement.measurement.id,
+                          event.pointer,
+                        ),
                         child: MouseRegion(
                           cursor: SystemMouseCursors.click,
                           onEnter: (_) => widget.onHoverMeasurement(
@@ -9490,9 +9582,15 @@ class _SavedMeasurementLabelsState extends State<_SavedMeasurementLabels> {
                               'select-saved-measurement-${placement.measurement.id}',
                             ),
                             behavior: HitTestBehavior.opaque,
-                            onTap: () => widget.onSelectMeasurement(
-                              placement.measurement,
-                            ),
+                            onTap: () {
+                              // Un pinch de dos dedos no debe terminar en tap.
+                              if (_pinchTrackers[placement.measurement.id]
+                                      ?.pinchSeen ??
+                                  false) {
+                                return;
+                              }
+                              widget.onSelectMeasurement(placement.measurement);
+                            },
                             child: Container(
                               key: ValueKey(
                                 'saved-measurement-${placement.measurement.id}',

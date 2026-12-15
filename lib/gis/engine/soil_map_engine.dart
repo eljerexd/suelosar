@@ -193,6 +193,11 @@ abstract interface class SoilMapEngine {
   /// surface. Used by interactive measurement overlays above the map.
   void zoomAtScreenPoint(Offset screenPoint, double scrollDeltaY);
 
+  /// Sets an absolute [zoom] keeping the geographic point under [screenPoint]
+  /// (local to the map surface) fixed. Used by pinch gestures on overlays above
+  /// the map. The engine clamps [zoom] to its configured min/max.
+  void zoomAtScreenPointTo(Offset screenPoint, double zoom);
+
   /// Rotates the camera to an absolute [degrees] heading (0 = north up).
   void rotate(double degrees);
 

@@ -128,6 +128,15 @@ class FlutterMapEngine implements SoilMapEngine {
   }
 
   @override
+  void zoomAtScreenPointTo(Offset screenPoint, double zoom) {
+    if (!zoom.isFinite) return;
+    final camera = _controller.camera;
+    final target = zoom.clamp(_minZoom, _maxZoom).toDouble();
+    if (target == camera.zoom) return;
+    _controller.move(camera.focusedZoomCenter(screenPoint, target), target);
+  }
+
+  @override
   void rotate(double degrees) => _controller.rotate(degrees);
 
   @override
