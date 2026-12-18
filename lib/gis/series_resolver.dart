@@ -14,11 +14,20 @@ class SeriesPdfLocation {
     required this.assetPath,
     this.startPage,
     this.endPage,
+    this.alternativeAssetPaths = const [],
   });
 
   final String assetPath;
   final int? startPage;
   final int? endPage;
+
+  /// Every document that matches the series when there is more than one
+  /// (e.g. two PDFs for "Cañada Seca"). Empty when the series has a single
+  /// document. When non-empty, the UI must let the user choose: [assetPath]
+  /// is only the first entry and is not a canonical choice.
+  final List<String> alternativeAssetPaths;
+
+  bool get isAmbiguous => alternativeAssetPaths.length > 1;
 }
 
 /// Resolves a [GisSoilSeries] read off a soil-polygon feature to where its
@@ -42,9 +51,14 @@ class BuenosAiresSeriesResolver implements SeriesResolver {
 
   @override
   Future<SeriesPdfLocation?> resolve(GisSoilSeries series) async {
-    final assetPath = await _repository.findPdfForSeries(series.name);
-    if (assetPath == null) return null;
-    return SeriesPdfLocation(assetPath: assetPath);
+    final assetPaths = await _repository.findPdfsForSeries(series.name);
+    if (assetPaths.isEmpty) return null;
+    return SeriesPdfLocation(
+      assetPath: assetPaths.first,
+      // More than one document: expose all of them so the UI asks the user
+      // instead of silently presenting the first one as the series' PDF.
+      alternativeAssetPaths: assetPaths.length > 1 ? assetPaths : const [],
+    );
   }
 }
 

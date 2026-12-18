@@ -137,6 +137,34 @@ void main() {
     });
   });
 
+  group('MultiCoverageRepository.loadTile — Villarino y Patagones', () {
+    // Regresión: los límites de Buenos Aires eran de un archivo anterior
+    // (minLatitude -39.000509). Todo tile al sur de 39°S descartaba la
+    // cobertura de Buenos Aires antes de pedir datos, así que los polígonos
+    // nuevos de Villarino y Patagones no se dibujaban al acercar el zoom.
+    test('los límites de Buenos Aires cubren el extremo sur del archivo', () {
+      expect(
+        MapCoverage.buenosAires.bounds.containsPoint(-40.7805, -62.2266),
+        isTrue,
+      );
+      expect(
+        MapCoverage.buenosAires.bounds.containsPoint(-41.0, -63.38),
+        isTrue,
+      );
+    });
+
+    test('un tile de Patagones devuelve features de Patagones', () async {
+      await repository.initialize();
+      final layer = await repository.loadTile(
+        const GisTileCoordinates(zoom: 12, x: 1339, y: 2556),
+      );
+      final codes = layer.features
+          .map((feature) => feature.properties['SIMBC'])
+          .whereType<String>();
+      expect(codes.any((code) => code.startsWith('PAT-')), isTrue);
+    });
+  });
+
   group('MultiCoverageRepository.coverageForFeatureId', () {
     test('unprefixed ids resolve to the default coverage (Buenos Aires)', () {
       final coverage = repository.coverageForFeatureId('12345');

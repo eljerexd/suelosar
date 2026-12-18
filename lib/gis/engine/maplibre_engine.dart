@@ -23,6 +23,7 @@ import 'maplibre_province_highlight_data.dart';
 import 'maplibre_geographic_annotations.dart';
 import 'maplibre_reference_basemap.dart';
 import 'maplibre_feature_selection.dart';
+import 'soil_hit_geometry.dart';
 import '../measurement_render_style.dart';
 import 'maplibre_measurement_styles.dart';
 import 'serial_async_queue.dart';
@@ -3241,8 +3242,8 @@ class MapLibreEngine implements SoilMapEngine {
       screenOffset,
       layerIds: [for (final source in _sources) '${source.id}$_fillSuffix'],
     );
-    if (rendered.isEmpty) return null;
-    final feature = rendered.first;
+    final feature = _selectRenderedSoilFeature(rendered, screenOffset);
+    if (feature == null) return null;
     final source = _sources
         .where((item) => item.id == feature.sourceId)
         .firstOrNull;
@@ -3267,6 +3268,54 @@ class MapLibreEngine implements SoilMapEngine {
           .toString(),
       soilMapId: _readInt(properties['soilMapId'] ?? properties['soil_map_id']),
     );
+  }
+
+  /// Elige el feature nativo que corresponde al toque.
+  ///
+  /// Sin fuentes que pidan validación, conserva el comportamiento histórico:
+  /// usa el primer resultado. Con una fuente que la pide (San Luis), acepta el
+  /// primer resultado cuya geometría contiene realmente la coordenada tocada,
+  /// respetando agujeros. Si ninguno la contiene, devuelve null, y la capa de
+  /// selección cae en la decodificación Dart existente.
+  ml.RenderedFeature? _selectRenderedSoilFeature(
+    List<ml.RenderedFeature> rendered,
+    Offset screenOffset,
+  ) {
+    if (rendered.isEmpty) return null;
+    final anySourceValidates = _sources.any(
+      (source) => source.validatesHitGeometry,
+    );
+    var touchLongitude = 0.0;
+    var touchLatitude = 0.0;
+    if (anySourceValidates) {
+      final touch = screenOffsetToLatLng(screenOffset);
+      if (touch == null) return null;
+      touchLongitude = touch.longitude;
+      touchLatitude = touch.latitude;
+    }
+    final candidates = [
+      for (final candidate in rendered)
+        () {
+          final source = _sources
+              .where((item) => item.id == candidate.sourceId)
+              .firstOrNull;
+          final geometry = candidate.geometry;
+          return SoilHitCandidate(
+            sourceKnown: source != null,
+            validatesHitGeometry: source?.validatesHitGeometry ?? false,
+            hasGeometry: geometry != null,
+            type: geometry?['type']?.toString() ?? '',
+            coordinates: geometry?['coordinates'],
+          );
+        }(),
+    ];
+    final index = selectSoilHitIndex(
+      candidates,
+      anySourceValidates: anySourceValidates,
+      longitude: touchLongitude,
+      latitude: touchLatitude,
+    );
+    return index == null ? null : rendered[index];
   }
 
   String _fallbackFeatureId(ml.RenderedFeature feature) {

@@ -69,6 +69,7 @@ import 'gis_render_metrics.dart';
 import 'gis_repository.dart';
 import 'buenos_aires_feature_metadata_repository.dart';
 import 'native_map_source.dart';
+import 'unit_display_symbol.dart';
 import 'gis_soil_series.dart';
 import 'cordoba_feature_metadata_repository.dart';
 import 'cordoba_series_percentage_repository.dart';
@@ -77,6 +78,7 @@ import 'map_coverage.dart';
 import 'multi_coverage_repository.dart';
 import 'pmtiles_delivery.dart';
 import 'province_config.dart';
+import 'san_luis_province_config.dart';
 import 'series_resolver.dart';
 import 'widgets/expandable_tools_fab.dart';
 import 'widgets/province_download_map_overlay.dart';
@@ -458,6 +460,9 @@ class _GisMapScreenState extends State<GisMapScreen>
                   assetPath: coverage.config.pmtilesAsset,
                   versionAssetPath: coverage.config.pmtilesVersionAsset,
                   layerName: coverage.config.pmtilesLayerName,
+                  // San Luis: hit tests confirmed against geometry (see
+                  // soil_hit_geometry.dart). Other coverages stay false.
+                  validatesHitGeometry: coverage.id == SanLuisProvince.id,
                 ),
         );
     for (final coverage in _coverages) {
@@ -3883,7 +3888,8 @@ class _GisMapScreenState extends State<GisMapScreen>
             feature.id,
             () => _ParcelIntersectionBuilder(
               featureId: feature.id,
-              unitSymbol: feature.properties['SIMBC']?.toString().trim() ?? '',
+              unitSymbol: unitDisplaySymbol(feature.properties),
+              unitIdentity: unitIdentityKey(feature.properties),
               dominantSoilSeries: series.isEmpty ? '' : series.first.name,
               capabilityClass:
                   feature.properties['CAP_USO']?.toString().trim() ?? '',
@@ -3902,6 +3908,7 @@ class _GisMapScreenState extends State<GisMapScreen>
                 (intersection) => ParcelSoilComposition(
                   featureId: intersection.featureId,
                   unitSymbol: intersection.unitSymbol,
+                  unitIdentity: intersection.unitIdentity,
                   dominantSoilSeries: intersection.dominantSoilSeries,
                   capabilityClass: intersection.capabilityClass,
                   areaSquareMeters: intersection.areaSquareMeters,
@@ -3926,10 +3933,7 @@ class _GisMapScreenState extends State<GisMapScreen>
         perimeterMeters: base.perimeterMeters,
         intersections: intersections,
         soilComposition: List<ParcelSoilComposition>.unmodifiable(composition),
-        dominantSoilUnit: _dominantCompositionValue(
-          composition,
-          (item) => item.unitSymbol,
-        ),
+        dominantSoilUnit: _dominantUnitSymbol(composition),
         dominantSoilSeries: _dominantCompositionValue(
           composition,
           (item) => item.dominantSoilSeries,
@@ -3950,6 +3954,26 @@ class _GisMapScreenState extends State<GisMapScreen>
       }
       _enforceRenderedTileCacheLimit();
     }
+  }
+
+  /// Dominant unit by area, grouped by internal identity so two different
+  /// units that print the same symbol are never summed together. The label
+  /// returned is the printed symbol of the winning identity.
+  String? _dominantUnitSymbol(List<ParcelSoilComposition> composition) {
+    final winningIdentity = _dominantCompositionValue(
+      composition,
+      (item) => item.unitIdentity.isEmpty ? item.featureId : item.unitIdentity,
+    );
+    if (winningIdentity == null) return null;
+    for (final item in composition) {
+      final identity = item.unitIdentity.isEmpty
+          ? item.featureId
+          : item.unitIdentity;
+      if (identity == winningIdentity && item.unitSymbol.trim().isNotEmpty) {
+        return item.unitSymbol.trim();
+      }
+    }
+    return null;
   }
 
   String? _dominantCompositionValue(
@@ -5044,16 +5068,28 @@ class _GisMapScreenState extends State<GisMapScreen>
           soilMapId: feature.soilMapId,
         ),
       );
-      final unitSymbol = feature.properties['SIMBC']?.toString().trim() ?? '';
+      // Shown name is the printed symbol; the dedupe key stays on SIMBC.
+      final unitSymbol = unitDisplaySymbol(feature.properties);
+      final internalSymbol = feature.properties['SIMBC']?.toString().trim() ?? '';
       final unitName = feature.properties['Nombre_UC']?.toString().trim() ?? '';
       final normalizedUnitSymbol = _normalizeSearchText(unitSymbol);
-      final unitKey = 'unit:$normalizedUnitSymbol';
+      final unitKey = 'unit:${_normalizeSearchText(internalSymbol)}';
       if (normalizedUnitSymbol.isNotEmpty &&
+          internalSymbol.isNotEmpty &&
           !_soilSeriesSearchIndex.containsKey(unitKey)) {
         _soilSeriesSearchIndex[unitKey] = _SoilSeriesSearchEntry(
           name: unitSymbol,
           normalizedName: normalizedUnitSymbol,
-          subtitle: unitName.isEmpty ? 'Unidad de suelo' : unitName,
+          // The internal code is shown too, so units that print the same
+          // symbol (e.g. several "L" lagoons) can be told apart.
+          subtitle: [unitName, internalSymbol]
+                  .where((part) => part.isNotEmpty)
+                  .join(' · ')
+                  .isEmpty
+              ? 'Unidad de suelo'
+              : [unitName, internalSymbol]
+                  .where((part) => part.isNotEmpty)
+                  .join(' · '),
           type: _MapSearchEntryType.unitSymbol,
           feature: searchFeature,
           center: polygon.bounds.center,
@@ -5105,7 +5141,10 @@ class _GisMapScreenState extends State<GisMapScreen>
         searchEntry.unitMatches.add(
           _SoilSeriesUnitMatch(
             unitSymbol: unitSymbol,
-            unitName: unitName.isEmpty ? 'Unidad sin nombre' : unitName,
+            unitName: [
+              unitName.isEmpty ? 'Unidad sin nombre' : unitName,
+              internalSymbol,
+            ].where((part) => part.isNotEmpty).join(' · '),
             percentage: soilSeries.percentage,
             searchEntry: _SoilSeriesSearchEntry(
               name: unitSymbol,
@@ -6030,7 +6069,7 @@ class _GisMapScreenState extends State<GisMapScreen>
                   children: [
                     _InfoRow(
                       label: 'Símbolo',
-                      value: _readAttribute(feature, 'SIMBC'),
+                      value: _readUnitSymbol(feature),
                     ),
                     _InfoRow(
                       label: 'Tipo',
@@ -6197,7 +6236,7 @@ class _GisMapScreenState extends State<GisMapScreen>
       _favoriteFeatures[feature.id] = FavoriteSoilFeature(
         id: feature.id,
         unitName: _readAttribute(feature, 'Nombre_UC'),
-        unitSymbol: _readAttribute(feature, 'SIMBC'),
+        unitSymbol: _readUnitSymbol(feature),
         soilSeries: series.map((soilSeries) => soilSeries.name).toList(),
         pdfIdentifier: _readOptionalPdfIdentifier(feature),
       );
@@ -6232,6 +6271,11 @@ class _GisMapScreenState extends State<GisMapScreen>
 
   String _readAttribute(GisFeature feature, String key) {
     final value = feature.properties[key]?.toString().trim() ?? '';
+    return value.isEmpty ? 'Sin datos' : value;
+  }
+
+  String _readUnitSymbol(GisFeature feature) {
+    final value = unitDisplaySymbol(feature.properties);
     return value.isEmpty ? 'Sin datos' : value;
   }
 
@@ -6281,8 +6325,8 @@ class _GisMapScreenState extends State<GisMapScreen>
           })
           .join(' ');
     }
-    final symbol = feature.properties['SIMBC']?.toString().trim();
-    return symbol == null || symbol.isEmpty ? 'Unidad cartográfica' : symbol;
+    final symbol = unitDisplaySymbol(feature.properties);
+    return symbol.isEmpty ? 'Unidad cartográfica' : symbol;
   }
 
   Future<List<SeriesPdfLocation?>> _findSeriesPdfs(
@@ -6321,7 +6365,7 @@ class _GisMapScreenState extends State<GisMapScreen>
               onPressed: () {
                 _openSeriesPdf(bottomSheetContext, series, location);
               },
-              child: const Text('Abrir PDF'),
+              child: Text(location.isAmbiguous ? 'Elegir PDF' : 'Abrir PDF'),
             ),
     );
   }
@@ -6338,10 +6382,23 @@ class _GisMapScreenState extends State<GisMapScreen>
       return;
     }
 
+    var assetPath = location.assetPath;
+    if (location.isAmbiguous) {
+      final chosen = await chooseSeriesPdf(
+        context,
+        seriesName: series.name,
+        assetPaths: location.alternativeAssetPaths,
+      );
+      if (chosen == null || !mounted) {
+        return;
+      }
+      assetPath = chosen;
+    }
+
     await openLocalPdfViewer(
       context,
       title: series.name,
-      assetPath: location.assetPath,
+      assetPath: assetPath,
       unavailableMessage: 'Serie no disponible.',
       initialPage: location.startPage,
       lastPage: location.endPage,
@@ -8648,7 +8705,10 @@ class _DesktopMapInformationPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final unitSymbol = feature?.properties['SIMBC']?.toString().trim();
+    final currentFeature = feature;
+    final unitSymbol = currentFeature == null
+        ? null
+        : unitDisplaySymbol(currentFeature.properties);
     final title = switch ((feature, measurement, marker)) {
       (final GisFeature value, _, _) =>
         _applySeriesNameResolver(
@@ -12211,12 +12271,14 @@ class _ParcelIntersectionBuilder {
   _ParcelIntersectionBuilder({
     required this.featureId,
     required this.unitSymbol,
+    required this.unitIdentity,
     required this.dominantSoilSeries,
     required this.capabilityClass,
   });
 
   final String featureId;
   final String unitSymbol;
+  final String unitIdentity;
   final String dominantSoilSeries;
   final String capabilityClass;
   final List<List<LatLng>> _includedRings = <List<LatLng>>[];
@@ -12248,6 +12310,7 @@ class _ParcelIntersectionBuilder {
     return ParcelSoilIntersection(
       featureId: featureId,
       unitSymbol: unitSymbol,
+      unitIdentity: unitIdentity,
       dominantSoilSeries: dominantSoilSeries,
       capabilityClass: capabilityClass,
       geometry: ParcelIntersectionGeometry(

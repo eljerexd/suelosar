@@ -120,7 +120,7 @@ class ProvinceConfig {
       coverage: 'Cobertura: Provincia de Buenos Aires',
       sourceLines: const ['Escala de origen: 1:50.000'],
     ),
-    pmtilesDownloadSizeBytes: 158646380,
+    pmtilesDownloadSizeBytes: 164012142,
   );
 
   /// Center/bounds read directly from the validated PMTiles archive's own

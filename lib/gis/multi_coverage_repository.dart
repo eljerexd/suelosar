@@ -286,6 +286,9 @@ class MultiCoverageRepository
               layerName: source.layerName,
               archivePath: source.archivePath,
               defaultCoverage: coverage.id == defaultCoverageId,
+              // Conserva el valor original: false sigue false, y San Luis
+              // conserva true. No se activa por defecto.
+              validatesHitGeometry: source.validatesHitGeometry,
             ),
           ),
         );

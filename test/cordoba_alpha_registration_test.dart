@@ -12,6 +12,7 @@ void main() {
       'buenos_aires',
       'santa_fe',
       'cordoba',
+      'san_luis',
     ]);
     expect(cordoba.config, same(ProvinceConfig.cordoba));
     expect(cordoba.onDemandDelivery, same(CordobaPmtilesDelivery.instance));

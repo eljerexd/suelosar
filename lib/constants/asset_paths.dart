@@ -30,11 +30,24 @@ class AssetPaths {
   static const String santaFeGisPmTilesVersion =
       'assets/maps/santa_fe_soil_polygons.pmtiles.sha256';
 
+  // San Luis — soil-unit PMTiles (single provincial archive built from the
+  // seven INTA sheets; stable key `hoja|ogc_fid`). Declared as a main asset
+  // for now; on-demand Android delivery is pending (see plan 06).
+  static const String sanLuisGisPmTiles =
+      'assets/maps/san_luis_soil_polygons.pmtiles';
+  static const String sanLuisGisPmTilesVersion =
+      'assets/maps/san_luis_soil_polygons.pmtiles.sha256';
+
   // Santa Fe — reference basemap (Fase 5). Same schema/style as
   // [agronomicReferenceMap] (see OfflineReferenceMapLayer) — sourced from
   // IGN WFS + GeoRef Argentina, clipped to Santa Fe's real extent.
   static const String santaFeAgronomicReferenceMap =
       'assets/maps/agronomic_reference_map_santa_fe.json';
+
+  static const String sanLuisSheetsIndex =
+      'assets/data/san_luis_series_index.json';
+  static const String sanLuisSheetsPdf =
+      'assets/pdfs_san_luis/san_luis_soil_sheets.pdf';
 
   static const String cordobaSeriesIndex =
       'assets/data/cordoba_series_index.json';
@@ -46,6 +59,8 @@ class AssetPaths {
       'assets/pdfs_cordoba/cordoba_series.pdf';
   static const String cordobaAgronomicReferenceMap =
       'assets/maps/agronomic_reference_map_cordoba.json';
+  static const String sanLuisAgronomicReferenceMap =
+      'assets/maps/agronomic_reference_map_san_luis.json';
   static const String cordobaGisPmTiles =
       'assets/maps/cordoba_soil_polygons.pmtiles';
   static const String cordobaGisPmTilesVersion =

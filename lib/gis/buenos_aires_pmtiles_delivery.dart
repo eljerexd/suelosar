@@ -299,7 +299,7 @@ class BuenosAiresPmtilesDelivery extends PmtilesDelivery {
   /// `notInstalled` on the next hot restart or app relaunch.
   Future<void> _simulateDevDownload() async {
     await simulateDevelopmentPmtilesDownload(
-      totalBytes: 158646380,
+      totalBytes: 164012142,
       setStatus: _setStatus,
       setDownloadBytes: _setDownloadBytes,
     );

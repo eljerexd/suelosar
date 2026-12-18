@@ -114,6 +114,11 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
 
   void _handleViewerReady() {
     _handleControllerChanged();
+    // pdfrx asigna la página inicial directamente (sin notificarla), así que
+    // onPageChanged nunca recibe la página en la que abre el documento.
+    // Se informa aquí la página que el visor ya tiene como actual.
+    final openedPage = _pdfController.pageNumber;
+    if (openedPage != null) _handlePageChanged(openedPage);
     if (_pdfOpenLogged) return;
     _pdfOpenLogged = true;
     unawaited(AnalyticsService.instance.logPdfOpened());
@@ -582,6 +587,47 @@ class _DesktopPdfZoomControls extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Asks the user which document to open when a series has several PDFs in
+/// the bundle. The app does not decide which one is canonical, so every
+/// option is shown with its file name. Returns null if the user cancels.
+Future<String?> chooseSeriesPdf(
+  BuildContext context, {
+  required String seriesName,
+  required List<String> assetPaths,
+}) {
+  return showDialog<String>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: Text('Documentos de $seriesName'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Hay más de un documento para esta serie. La aplicación no '
+              'determina cuál es el canónico; podés abrir cualquiera de los dos.',
+            ),
+            const SizedBox(height: 8),
+            for (final assetPath in assetPaths)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(assetPath.split('/').last),
+                onTap: () => Navigator.of(dialogContext).pop(assetPath),
+              ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(),
+          child: const Text('Cancelar'),
+        ),
+      ],
+    ),
+  );
 }
 
 Future<bool> openLocalPdfViewer(

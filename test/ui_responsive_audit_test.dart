@@ -148,6 +148,7 @@ void main() {
             // `rootBundle` read.
             santaFeCardsLoader: () async => const <SoilCard>[],
             cordobaCardsLoader: () async => const <SoilCard>[],
+            sanLuisCardsLoader: () async => const <SoilCard>[],
           ),
         ),
       );
@@ -209,6 +210,7 @@ void main() {
             ],
             santaFeCardsLoader: () async => const <SoilCard>[],
             cordobaCardsLoader: () async => const <SoilCard>[],
+            sanLuisCardsLoader: () async => const <SoilCard>[],
           ),
         ),
       );

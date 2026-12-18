@@ -18365,6 +18365,3614 @@
       "taxo_2rio": "Natracualf tipico",
       "POSIC1": "pendiente",
       "POSIC2": "Pie de pendiente"
+    },
+    "[\"214\",\"Bñ\"]": {
+      "SIMBC": "Bñ",
+      "POSIC6": "0"
+    },
+    "[\"557\",\"CoAoCñ\"]": {
+      "SIMBC": "CoAoCñ",
+      "POSIC6": "0"
+    },
+    "[\"582\",\"CoAoPi1\"]": {
+      "SIMBC": "CoAoPi1",
+      "POSIC6": "0"
+    },
+    "[\"628\",\"CoCpt\"]": {
+      "SIMBC": "CoCpt",
+      "POSIC6": "0"
+    },
+    "[\"1875\",\"R2\"]": {
+      "SIMBC": "R2",
+      "POSIC6": "0"
+    },
+    "[\"282\",\"Rio\"]": {
+      "SIMBC": "Rio"
+    },
+    "[\"282\",\"Mar\"]": {
+      "SIMBC": "Mar",
+      "POSIC6": "0"
+    },
+    "[\"10001\",\"VIL-000001\"]": {
+      "SIMBC": "VIL-000001",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10002\",\"VIL-000002\"]": {
+      "SIMBC": "VIL-000002",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Haplustol ácuico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10003\",\"VIL-000003\"]": {
+      "SIMBC": "VIL-000003",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Haplustol ácuico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10004\",\"VIL-000004\"]": {
+      "SIMBC": "VIL-000004",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10005\",\"VIL-000005\"]": {
+      "SIMBC": "VIL-000005",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10006\",\"VIL-000006\"]": {
+      "SIMBC": "VIL-000006",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Haplustol ácuico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10007\",\"VIL-000007\"]": {
+      "SIMBC": "VIL-000007",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Haplustol ácuico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10008\",\"VIL-000008\"]": {
+      "SIMBC": "VIL-000008",
+      "taxo_ppal": "Epiacuent aérico",
+      "taxo_2rio": "Cuarzipsament típico",
+      "taxo_3rio": "Endoacuol típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Lomas medanosas",
+      "POSIC3": "Bajos"
+    },
+    "[\"10009\",\"VIL-000009\"]": {
+      "SIMBC": "VIL-000009",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas"
+    },
+    "[\"10010\",\"VIL-000010\"]": {
+      "SIMBC": "VIL-000010",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "omas medanosas"
+    },
+    "[\"10011\",\"VIL-000011\"]": {
+      "SIMBC": "VIL-000011",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas"
+    },
+    "[\"10012\",\"VIL-000012\"]": {
+      "SIMBC": "VIL-000012",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas"
+    },
+    "[\"10013\",\"VIL-000013\"]": {
+      "SIMBC": "VIL-000013",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas"
+    },
+    "[\"10014\",\"VIL-000014\"]": {
+      "SIMBC": "VIL-000014",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas"
+    },
+    "[\"10015\",\"VIL-000015\"]": {
+      "SIMBC": "VIL-000015",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas"
+    },
+    "[\"10016\",\"VIL-000016\"]": {
+      "SIMBC": "VIL-000016",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas"
+    },
+    "[\"10017\",\"VIL-000017\"]": {
+      "SIMBC": "VIL-000017",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10018\",\"VIL-000018\"]": {
+      "SIMBC": "VIL-000018",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10019\",\"VIL-000019\"]": {
+      "SIMBC": "VIL-000019",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10020\",\"VIL-000020\"]": {
+      "SIMBC": "VIL-000020",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10021\",\"VIL-000021\"]": {
+      "SIMBC": "VIL-000021",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10022\",\"VIL-000022\"]": {
+      "SIMBC": "VIL-000022",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10023\",\"VIL-000023\"]": {
+      "SIMBC": "VIL-000023",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10024\",\"VIL-000024\"]": {
+      "SIMBC": "VIL-000024",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10025\",\"VIL-000025\"]": {
+      "SIMBC": "VIL-000025",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10026\",\"VIL-000026\"]": {
+      "SIMBC": "VIL-000026",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10027\",\"VIL-000027\"]": {
+      "SIMBC": "VIL-000027",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10028\",\"VIL-000028\"]": {
+      "SIMBC": "VIL-000028",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10029\",\"VIL-000029\"]": {
+      "SIMBC": "VIL-000029",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10030\",\"VIL-000030\"]": {
+      "SIMBC": "VIL-000030",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10031\",\"VIL-000031\"]": {
+      "SIMBC": "VIL-000031",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10032\",\"VIL-000032\"]": {
+      "SIMBC": "VIL-000032",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10033\",\"VIL-000033\"]": {
+      "SIMBC": "VIL-000033",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10034\",\"VIL-000034\"]": {
+      "SIMBC": "VIL-000034",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10035\",\"VIL-000035\"]": {
+      "SIMBC": "VIL-000035",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10036\",\"VIL-000036\"]": {
+      "SIMBC": "VIL-000036",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Ustortent típico",
+      "taxo_3rio": "Haplustol éntico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Lomas, planos altos"
+    },
+    "[\"10037\",\"VIL-000037\"]": {
+      "SIMBC": "VIL-000037",
+      "taxo_ppal": "Epiacuent aérico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Ustipsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"10038\",\"VIL-000038\"]": {
+      "SIMBC": "VIL-000038",
+      "taxo_ppal": "Epiacuent aérico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Ustipsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"10039\",\"VIL-000039\"]": {
+      "SIMBC": "VIL-000039",
+      "taxo_ppal": "Epiacuent aérico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Ustipsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"10040\",\"VIL-000040\"]": {
+      "SIMBC": "VIL-000040",
+      "taxo_ppal": "Epiacuent aérico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Ustipsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"10041\",\"VIL-000041\"]": {
+      "SIMBC": "VIL-000041",
+      "taxo_ppal": "Epiacuent aérico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Ustipsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"10042\",\"VIL-000042\"]": {
+      "SIMBC": "VIL-000042",
+      "taxo_ppal": "Epiacuent aérico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Ustipsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"10043\",\"VIL-000043\"]": {
+      "SIMBC": "VIL-000043",
+      "taxo_ppal": "Epiacuent aérico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Ustipsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"10044\",\"VIL-000044\"]": {
+      "SIMBC": "VIL-000044",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10045\",\"VIL-000045\"]": {
+      "SIMBC": "VIL-000045",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10046\",\"VIL-000046\"]": {
+      "SIMBC": "VIL-000046",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10047\",\"VIL-000047\"]": {
+      "SIMBC": "VIL-000047",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10048\",\"VIL-000048\"]": {
+      "SIMBC": "VIL-000048",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10049\",\"VIL-000049\"]": {
+      "SIMBC": "VIL-000049",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10050\",\"VIL-000050\"]": {
+      "SIMBC": "VIL-000050",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10051\",\"VIL-000051\"]": {
+      "SIMBC": "VIL-000051",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10052\",\"VIL-000052\"]": {
+      "SIMBC": "VIL-000052",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10053\",\"VIL-000053\"]": {
+      "SIMBC": "VIL-000053",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10054\",\"VIL-000054\"]": {
+      "SIMBC": "VIL-000054",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10055\",\"VIL-000055\"]": {
+      "SIMBC": "VIL-000055",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10056\",\"VIL-000056\"]": {
+      "SIMBC": "VIL-000056",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10057\",\"VIL-000057\"]": {
+      "SIMBC": "VIL-000057",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10058\",\"VIL-000058\"]": {
+      "SIMBC": "VIL-000058",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10059\",\"VIL-000059\"]": {
+      "SIMBC": "VIL-000059",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10060\",\"VIL-000060\"]": {
+      "SIMBC": "VIL-000060",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10061\",\"VIL-000061\"]": {
+      "SIMBC": "VIL-000061",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10062\",\"VIL-000062\"]": {
+      "SIMBC": "VIL-000062",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10063\",\"VIL-000063\"]": {
+      "SIMBC": "VIL-000063",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10064\",\"VIL-000064\"]": {
+      "SIMBC": "VIL-000064",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10065\",\"VIL-000065\"]": {
+      "SIMBC": "VIL-000065",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Haplustol éntico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Bajos"
+    },
+    "[\"10066\",\"VIL-000066\"]": {
+      "SIMBC": "VIL-000066",
+      "taxo_ppal": "Haplustol fluvéntico",
+      "taxo_2rio": "Fluvacuent típico",
+      "taxo_3rio": "Haplustol ácuico",
+      "taxo_4rio": "Cuarzipsament típico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pie de pendientes, bajos",
+      "POSIC4": "Lomas medanosas"
+    },
+    "[\"10067\",\"VIL-000067\"]": {
+      "SIMBC": "VIL-000067",
+      "taxo_ppal": "Haplustol fluvéntico",
+      "taxo_2rio": "Fluvacuent típico",
+      "taxo_3rio": "Haplustol ácuico",
+      "taxo_4rio": "Cuarzipsament típico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pie de pendientes, bajos",
+      "POSIC4": "Lomas medanosas"
+    },
+    "[\"10068\",\"VIL-000068\"]": {
+      "SIMBC": "VIL-000068",
+      "taxo_ppal": "Haplustol fluvacuéntico",
+      "taxo_2rio": "Fluvacuent típico",
+      "taxo_3rio": "Haplustol ácuico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pendientes bajas"
+    },
+    "[\"10069\",\"VIL-000069\"]": {
+      "SIMBC": "VIL-000069",
+      "taxo_ppal": "Haplustol fluvacuéntico",
+      "taxo_2rio": "Fluvacuent típico",
+      "taxo_3rio": "Haplustol ácuico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pendientes bajas"
+    },
+    "[\"10070\",\"VIL-000070\"]": {
+      "SIMBC": "VIL-000070",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Endoacuol típico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10071\",\"VIL-000071\"]": {
+      "SIMBC": "VIL-000071",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Haplustol éntico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pendientes cortas"
+    },
+    "[\"10072\",\"VIL-000072\"]": {
+      "SIMBC": "VIL-000072",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Haplustol éntico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pendientes cortas"
+    },
+    "[\"10073\",\"VIL-000073\"]": {
+      "SIMBC": "VIL-000073",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Haplustol éntico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pendientes cortas"
+    },
+    "[\"10074\",\"VIL-000074\"]": {
+      "SIMBC": "VIL-000074",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Haplustol éntico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pendientes cortas"
+    },
+    "[\"10075\",\"VIL-000075\"]": {
+      "SIMBC": "VIL-000075",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Haplustol éntico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pendientes cortas"
+    },
+    "[\"10076\",\"VIL-000076\"]": {
+      "SIMBC": "VIL-000076",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Cuarzipsament típico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Lomas medanosas"
+    },
+    "[\"10077\",\"VIL-000077\"]": {
+      "SIMBC": "VIL-000077",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Cuarzipsament típico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Lomas medanosas"
+    },
+    "[\"10078\",\"VIL-000078\"]": {
+      "SIMBC": "VIL-000078",
+      "taxo_ppal": "Paleustol petrocálcico",
+      "taxo_2rio": "Ustortent típico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Planos altos",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10079\",\"VIL-000079\"]": {
+      "SIMBC": "VIL-000079",
+      "taxo_ppal": "Paleustol petrocálcico",
+      "taxo_2rio": "Ustortent típico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Planos altos",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10080\",\"VIL-000080\"]": {
+      "SIMBC": "VIL-000080",
+      "taxo_ppal": "Ustortent típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "taxo_3rio": "Ustortent típico",
+      "POSIC1": "Lomas",
+      "POSIC2": "Bajos",
+      "POSIC3": "Planos altos, pendientes"
+    },
+    "[\"10081\",\"VIL-000081\"]": {
+      "SIMBC": "VIL-000081",
+      "taxo_ppal": "Ustifluvent típico",
+      "taxo_2rio": "Haplustol fluvéntico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos",
+      "POSIC3": "Planos altos"
+    },
+    "[\"10082\",\"VIL-000082\"]": {
+      "SIMBC": "VIL-000082",
+      "taxo_ppal": "Ustifluvent típico",
+      "taxo_2rio": "Haplustol fluvéntico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos",
+      "POSIC3": "Planos altos"
+    },
+    "[\"10083\",\"VIL-000083\"]": {
+      "SIMBC": "VIL-000083",
+      "taxo_ppal": "Ustifluvent típico",
+      "taxo_2rio": "Haplustol fluvéntico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos",
+      "POSIC3": "Planos altos"
+    },
+    "[\"10084\",\"VIL-000084\"]": {
+      "SIMBC": "VIL-000084",
+      "taxo_ppal": "Ustifluvent típico",
+      "taxo_2rio": "Haplustol fluvéntico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos",
+      "POSIC3": "Planos altos"
+    },
+    "[\"10085\",\"VIL-000085\"]": {
+      "SIMBC": "VIL-000085",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Lomas",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10086\",\"VIL-000086\"]": {
+      "SIMBC": "VIL-000086",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Lomas",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10087\",\"VIL-000087\"]": {
+      "SIMBC": "VIL-000087",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Lomas",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10088\",\"VIL-000088\"]": {
+      "SIMBC": "VIL-000088",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Lomas",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10089\",\"VIL-000089\"]": {
+      "SIMBC": "VIL-000089",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Lomas",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10090\",\"VIL-000090\"]": {
+      "SIMBC": "VIL-000090",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Lomas",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10091\",\"VIL-000091\"]": {
+      "SIMBC": "VIL-000091",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Lomas",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10092\",\"VIL-000092\"]": {
+      "SIMBC": "VIL-000092",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Lomas",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10093\",\"VIL-000093\"]": {
+      "SIMBC": "VIL-000093",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Lomas",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10094\",\"VIL-000094\"]": {
+      "SIMBC": "VIL-000094",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Lomas",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10095\",\"VIL-000095\"]": {
+      "SIMBC": "VIL-000095",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Lomas",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10096\",\"VIL-000096\"]": {
+      "SIMBC": "VIL-000096",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Lomas",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10097\",\"VIL-000097\"]": {
+      "SIMBC": "VIL-000097",
+      "taxo_ppal": "Ustipsament típico",
+      "POSIC1": "Lomas, planos altos"
+    },
+    "[\"10098\",\"VIL-000098\"]": {
+      "SIMBC": "VIL-000098",
+      "taxo_ppal": "Ustipsament típico",
+      "POSIC1": "Lomas, planos altos"
+    },
+    "[\"10099\",\"VIL-000099\"]": {
+      "SIMBC": "VIL-000099",
+      "taxo_ppal": "Ustipsament típico",
+      "POSIC1": "Lomas, planos altos"
+    },
+    "[\"10100\",\"VIL-000100\"]": {
+      "SIMBC": "VIL-000100",
+      "taxo_ppal": "Ustipsament típico",
+      "POSIC1": "Lomas, planos altos"
+    },
+    "[\"10101\",\"VIL-000101\"]": {
+      "SIMBC": "VIL-000101",
+      "taxo_ppal": "Ustipsament típico",
+      "POSIC1": "Lomas, planos altos"
+    },
+    "[\"10102\",\"VIL-000102\"]": {
+      "SIMBC": "VIL-000102",
+      "taxo_ppal": "Ustipsament típico",
+      "POSIC1": "Lomas, planos altos"
+    },
+    "[\"10103\",\"VIL-000103\"]": {
+      "SIMBC": "VIL-000103",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Haplustol fluvéntico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Planos altos",
+      "POSIC3": "Bajos"
+    },
+    "[\"10104\",\"VIL-000104\"]": {
+      "SIMBC": "VIL-000104",
+      "taxo_ppal": "Haplustol fluvéntico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Lomas, planos altos"
+    },
+    "[\"10105\",\"VIL-000105\"]": {
+      "SIMBC": "VIL-000105",
+      "taxo_ppal": "Haplustol fluvéntico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Lomas, planos altos"
+    },
+    "[\"10106\",\"VIL-000106\"]": {
+      "SIMBC": "VIL-000106",
+      "taxo_ppal": "Haplustol fluvéntico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Lomas, planos altos"
+    },
+    "[\"10107\",\"VIL-000107\"]": {
+      "SIMBC": "VIL-000107",
+      "taxo_ppal": "Haplustol fluvacuéntico",
+      "taxo_2rio": "Cuarzipsament típico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Lomas medanosas"
+    },
+    "[\"10108\",\"VIL-000108\"]": {
+      "SIMBC": "VIL-000108",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Ustortent típico",
+      "taxo_3rio": "Ustipsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Lomas, planos altos"
+    },
+    "[\"10109\",\"VIL-000109\"]": {
+      "SIMBC": "VIL-000109",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Ustortent típico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Planos bajos"
+    },
+    "[\"10110\",\"VIL-000110\"]": {
+      "SIMBC": "VIL-000110",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Bajos"
+    },
+    "[\"10111\",\"VIL-000111\"]": {
+      "SIMBC": "VIL-000111",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Bajos"
+    },
+    "[\"10112\",\"VIL-000112\"]": {
+      "SIMBC": "VIL-000112",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Bajos"
+    },
+    "[\"10113\",\"VIL-000113\"]": {
+      "SIMBC": "VIL-000113",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Bajos"
+    },
+    "[\"10114\",\"VIL-000114\"]": {
+      "SIMBC": "VIL-000114",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Bajos"
+    },
+    "[\"10115\",\"VIL-000115\"]": {
+      "SIMBC": "VIL-000115",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Bajos"
+    },
+    "[\"10116\",\"VIL-000116\"]": {
+      "SIMBC": "VIL-000116",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Bajos"
+    },
+    "[\"10117\",\"VIL-000117\"]": {
+      "SIMBC": "VIL-000117",
+      "taxo_ppal": "Cuarzipsament típico",
+      "POSIC1": "Lomas medanosas"
+    },
+    "[\"10118\",\"VIL-000118\"]": {
+      "SIMBC": "VIL-000118",
+      "taxo_ppal": "Cuarzipsament típico",
+      "POSIC1": "Lomas medanosas"
+    },
+    "[\"10119\",\"VIL-000119\"]": {
+      "SIMBC": "VIL-000119",
+      "taxo_ppal": "Endoacuol típico",
+      "taxo_2rio": "Epiacuent aérico",
+      "POSIC1": "Planos bajos",
+      "POSIC2": "Bajos"
+    },
+    "[\"10120\",\"VIL-000120\"]": {
+      "SIMBC": "VIL-000120",
+      "taxo_ppal": "Epiacuent aérico",
+      "taxo_2rio": "Cuarzipsament típico",
+      "taxo_3rio": "Endoacuol típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Lomas medanosas",
+      "POSIC3": "Bajos"
+    },
+    "[\"10121\",\"VIL-000121\"]": {
+      "SIMBC": "VIL-000121",
+      "taxo_ppal": "Epiacuent aérico",
+      "taxo_2rio": "Cuarzipsament típico",
+      "taxo_3rio": "Endoacuol típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Lomas medanosas",
+      "POSIC3": "Bajos"
+    },
+    "[\"10122\",\"VIL-000122\"]": {
+      "SIMBC": "VIL-000122",
+      "taxo_ppal": "Ustortent típico",
+      "taxo_2rio": "Epiacuent aérico",
+      "POSIC1": "Planos bajos",
+      "POSIC2": "Bajos"
+    },
+    "[\"10123\",\"VIL-000123\"]": {
+      "SIMBC": "VIL-000123",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Ustortent típico",
+      "taxo_3rio": "Epiacuent aérico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Bajos"
+    },
+    "[\"10124\",\"VIL-000124\"]": {
+      "SIMBC": "VIL-000124",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Ustortent típico",
+      "taxo_3rio": "Epiacuent aérico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Bajos"
+    },
+    "[\"10125\",\"VIL-000125\"]": {
+      "SIMBC": "VIL-000125",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Ustortent típico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos bajos"
+    },
+    "[\"10126\",\"VIL-000126\"]": {
+      "SIMBC": "VIL-000126",
+      "taxo_ppal": "Paleustol petrocálcico",
+      "taxo_2rio": "Ustortent típico",
+      "taxo_3rio": "Calciustol típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Lomas, planos altos",
+      "POSIC3": "Lomas"
+    },
+    "[\"10127\",\"VIL-000127\"]": {
+      "SIMBC": "VIL-000127",
+      "taxo_ppal": "Paleustol petrocálcico",
+      "taxo_2rio": "Ustortent típico",
+      "taxo_3rio": "Calciustol típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Lomas, planos altos",
+      "POSIC3": "Lomas"
+    },
+    "[\"10128\",\"VIL-000128\"]": {
+      "SIMBC": "VIL-000128",
+      "taxo_ppal": "Paleustol petrocálcico",
+      "taxo_2rio": "Ustortent típico",
+      "taxo_3rio": "Calciustol típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Lomas, planos altos",
+      "POSIC3": "Lomas"
+    },
+    "[\"10129\",\"VIL-000129\"]": {
+      "SIMBC": "VIL-000129",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10130\",\"VIL-000130\"]": {
+      "SIMBC": "VIL-000130",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Haplustol éntico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes cortas"
+    },
+    "[\"10131\",\"VIL-000131\"]": {
+      "SIMBC": "VIL-000131",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Endoacuol típico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10132\",\"VIL-000132\"]": {
+      "SIMBC": "VIL-000132",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10133\",\"VIL-000133\"]": {
+      "SIMBC": "VIL-000133",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10134\",\"VIL-000134\"]": {
+      "SIMBC": "VIL-000134",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10135\",\"VIL-000135\"]": {
+      "SIMBC": "VIL-000135",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10136\",\"VIL-000136\"]": {
+      "SIMBC": "VIL-000136",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10137\",\"VIL-000137\"]": {
+      "SIMBC": "VIL-000137",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10138\",\"VIL-000138\"]": {
+      "SIMBC": "VIL-000138",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10139\",\"VIL-000139\"]": {
+      "SIMBC": "VIL-000139",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10140\",\"VIL-000140\"]": {
+      "SIMBC": "VIL-000140",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10141\",\"VIL-000141\"]": {
+      "SIMBC": "VIL-000141",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10142\",\"VIL-000142\"]": {
+      "SIMBC": "VIL-000142",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10143\",\"VIL-000143\"]": {
+      "SIMBC": "VIL-000143",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10144\",\"VIL-000144\"]": {
+      "SIMBC": "VIL-000144",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10145\",\"VIL-000145\"]": {
+      "SIMBC": "VIL-000145",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10146\",\"VIL-000146\"]": {
+      "SIMBC": "VIL-000146",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10147\",\"VIL-000147\"]": {
+      "SIMBC": "VIL-000147",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10148\",\"VIL-000148\"]": {
+      "SIMBC": "VIL-000148",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10149\",\"VIL-000149\"]": {
+      "SIMBC": "VIL-000149",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10150\",\"VIL-000150\"]": {
+      "SIMBC": "VIL-000150",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10151\",\"VIL-000151\"]": {
+      "SIMBC": "VIL-000151",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10152\",\"VIL-000152\"]": {
+      "SIMBC": "VIL-000152",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10153\",\"VIL-000153\"]": {
+      "SIMBC": "VIL-000153",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Endoacuol típico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10154\",\"VIL-000154\"]": {
+      "SIMBC": "VIL-000154",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Endoacuol típico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10155\",\"VIL-000155\"]": {
+      "SIMBC": "VIL-000155",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Haplustol éntico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pendientes cortas"
+    },
+    "[\"10156\",\"VIL-000156\"]": {
+      "SIMBC": "VIL-000156",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Haplustol éntico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pendientes cortas"
+    },
+    "[\"10157\",\"VIL-000157\"]": {
+      "SIMBC": "VIL-000157",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Haplustol fluvéntico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Bajos"
+    },
+    "[\"10158\",\"VIL-000158\"]": {
+      "SIMBC": "VIL-000158",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Haplustol fluvéntico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Bajos"
+    },
+    "[\"10159\",\"VIL-000159\"]": {
+      "SIMBC": "VIL-000159",
+      "taxo_ppal": "Ustipsament típico",
+      "taxo_2rio": "Haplustol fluvéntico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Bajos"
+    },
+    "[\"10160\",\"VIL-000160\"]": {
+      "SIMBC": "VIL-000160",
+      "taxo_ppal": "Ustortent típico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Ustipsament típico",
+      "POSIC1": "Planos bajos",
+      "POSIC2": "Lomas, planos altos",
+      "POSIC3": "Lomas, planos altos"
+    },
+    "[\"10161\",\"VIL-000161\"]": {
+      "SIMBC": "VIL-000161",
+      "taxo_ppal": "Ustifluvent típico",
+      "taxo_2rio": "Ustifluvent ácuico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10162\",\"VIL-000162\"]": {
+      "SIMBC": "VIL-000162",
+      "taxo_ppal": "Ustortent típico",
+      "taxo_2rio": "Haplustol éntico",
+      "POSIC1": "Planos bajos",
+      "POSIC2": "Lomas, planos altos"
+    },
+    "[\"10163\",\"VIL-000163\"]": {
+      "SIMBC": "VIL-000163",
+      "taxo_ppal": "Paleustol petrocálcico",
+      "taxo_2rio": "Calciustol típico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Lomas"
+    },
+    "[\"10164\",\"VIL-000164\"]": {
+      "SIMBC": "VIL-000164",
+      "taxo_ppal": "Paleustol petrocálcico",
+      "taxo_2rio": "Calciustol típico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Lomas"
+    },
+    "[\"10165\",\"VIL-000165\"]": {
+      "SIMBC": "VIL-000165",
+      "taxo_ppal": "Ustifluvent típico",
+      "taxo_2rio": "Ustifluvent ácuico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10166\",\"VIL-000166\"]": {
+      "SIMBC": "VIL-000166",
+      "taxo_ppal": "Paleustol petrocálcico",
+      "taxo_2rio": "Ustortent típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10167\",\"VIL-000167\"]": {
+      "SIMBC": "VIL-000167",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Ustortent típico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"10168\",\"VIL-000168\"]": {
+      "SIMBC": "VIL-000168",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Ustortent típico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"10169\",\"VIL-000169\"]": {
+      "SIMBC": "VIL-000169",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Ustortent típico",
+      "taxo_3rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Planos altos"
+    },
+    "[\"10170\",\"VIL-000170\"]": {
+      "SIMBC": "VIL-000170",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10171\",\"VIL-000171\"]": {
+      "SIMBC": "VIL-000171",
+      "taxo_ppal": "Ustortent típico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Haplustol éntico",
+      "POSIC1": "Planos altos, pendientes",
+      "POSIC2": "Bajos",
+      "POSIC3": "Lomas, planos altos"
+    },
+    "[\"10172\",\"VIL-000172\"]": {
+      "SIMBC": "VIL-000172",
+      "taxo_ppal": "Ustortent típico",
+      "taxo_2rio": "Ustortent típico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Planoa altos, pendientes"
+    },
+    "[\"10173\",\"VIL-000173\"]": {
+      "SIMBC": "VIL-000173"
+    },
+    "[\"10174\",\"VIL-000174\"]": {
+      "SIMBC": "VIL-000174"
+    },
+    "[\"10175\",\"VIL-000175\"]": {
+      "SIMBC": "VIL-000175"
+    },
+    "[\"10176\",\"VIL-000176\"]": {
+      "SIMBC": "VIL-000176"
+    },
+    "[\"10177\",\"VIL-000177\"]": {
+      "SIMBC": "VIL-000177"
+    },
+    "[\"10178\",\"VIL-000178\"]": {
+      "SIMBC": "VIL-000178"
+    },
+    "[\"10179\",\"VIL-000179\"]": {
+      "SIMBC": "VIL-000179"
+    },
+    "[\"10180\",\"VIL-000180\"]": {
+      "SIMBC": "VIL-000180"
+    },
+    "[\"10181\",\"VIL-000181\"]": {
+      "SIMBC": "VIL-000181"
+    },
+    "[\"10182\",\"VIL-000182\"]": {
+      "SIMBC": "VIL-000182"
+    },
+    "[\"10183\",\"VIL-000183\"]": {
+      "SIMBC": "VIL-000183"
+    },
+    "[\"10184\",\"VIL-000184\"]": {
+      "SIMBC": "VIL-000184"
+    },
+    "[\"10185\",\"VIL-000185\"]": {
+      "SIMBC": "VIL-000185"
+    },
+    "[\"10186\",\"VIL-000186\"]": {
+      "SIMBC": "VIL-000186"
+    },
+    "[\"10187\",\"VIL-000187\"]": {
+      "SIMBC": "VIL-000187"
+    },
+    "[\"10188\",\"VIL-000188\"]": {
+      "SIMBC": "VIL-000188"
+    },
+    "[\"10189\",\"VIL-000189\"]": {
+      "SIMBC": "VIL-000189"
+    },
+    "[\"10190\",\"VIL-000190\"]": {
+      "SIMBC": "VIL-000190"
+    },
+    "[\"10191\",\"VIL-000191\"]": {
+      "SIMBC": "VIL-000191"
+    },
+    "[\"10192\",\"VIL-000192\"]": {
+      "SIMBC": "VIL-000192"
+    },
+    "[\"10193\",\"VIL-000193\"]": {
+      "SIMBC": "VIL-000193"
+    },
+    "[\"10194\",\"VIL-000194\"]": {
+      "SIMBC": "VIL-000194"
+    },
+    "[\"10195\",\"VIL-000195\"]": {
+      "SIMBC": "VIL-000195"
+    },
+    "[\"10196\",\"VIL-000196\"]": {
+      "SIMBC": "VIL-000196",
+      "taxo_ppal": "Ustortent típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Planos altos"
+    },
+    "[\"10197\",\"VIL-000197\"]": {
+      "SIMBC": "VIL-000197",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Haplustol éntico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Bajos"
+    },
+    "[\"10198\",\"VIL-000198\"]": {
+      "SIMBC": "VIL-000198",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Haplustol éntico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Bajos"
+    },
+    "[\"10199\",\"VIL-000199\"]": {
+      "SIMBC": "VIL-000199"
+    },
+    "[\"10200\",\"VIL-000200\"]": {
+      "SIMBC": "VIL-000200",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10201\",\"VIL-000201\"]": {
+      "SIMBC": "VIL-000201",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Haplustol éntico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Bajos"
+    },
+    "[\"10202\",\"VIL-000202\"]": {
+      "SIMBC": "VIL-000202",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Haplustol éntico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Bajos"
+    },
+    "[\"10203\",\"VIL-000203\"]": {
+      "SIMBC": "VIL-000203"
+    },
+    "[\"10204\",\"VIL-000204\"]": {
+      "SIMBC": "VIL-000204",
+      "taxo_ppal": "Ustortent típico",
+      "taxo_2rio": "Ustortent típico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Planoa altos, pendientes"
+    },
+    "[\"10205\",\"VIL-000205\"]": {
+      "SIMBC": "VIL-000205",
+      "taxo_ppal": "Ustifluvent típico",
+      "taxo_2rio": "Ustifluvent ácuico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10206\",\"VIL-000206\"]": {
+      "SIMBC": "VIL-000206"
+    },
+    "[\"10207\",\"VIL-000207\"]": {
+      "SIMBC": "VIL-000207",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"10208\",\"VIL-000208\"]": {
+      "SIMBC": "VIL-000208",
+      "taxo_ppal": "Epiacuent aérico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Ustipsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"10209\",\"VIL-000209\"]": {
+      "SIMBC": "VIL-000209",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Ustipsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10210\",\"VIL-000210\"]": {
+      "SIMBC": "VIL-000210"
+    },
+    "[\"10211\",\"VIL-000211\"]": {
+      "SIMBC": "VIL-000211"
+    },
+    "[\"10212\",\"VIL-000212\"]": {
+      "SIMBC": "VIL-000212"
+    },
+    "[\"10213\",\"VIL-000213\"]": {
+      "SIMBC": "VIL-000213"
+    },
+    "[\"10214\",\"VIL-000214\"]": {
+      "SIMBC": "VIL-000214"
+    },
+    "[\"10215\",\"VIL-000215\"]": {
+      "SIMBC": "VIL-000215",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10216\",\"VIL-000216\"]": {
+      "SIMBC": "VIL-000216",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10217\",\"VIL-000217\"]": {
+      "SIMBC": "VIL-000217",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10218\",\"VIL-000218\"]": {
+      "SIMBC": "VIL-000218",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10219\",\"VIL-000219\"]": {
+      "SIMBC": "VIL-000219",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10220\",\"VIL-000220\"]": {
+      "SIMBC": "VIL-000220",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10221\",\"VIL-000221\"]": {
+      "SIMBC": "VIL-000221",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10222\",\"VIL-000222\"]": {
+      "SIMBC": "VIL-000222",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10223\",\"VIL-000223\"]": {
+      "SIMBC": "VIL-000223",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10224\",\"VIL-000224\"]": {
+      "SIMBC": "VIL-000224",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10225\",\"VIL-000225\"]": {
+      "SIMBC": "VIL-000225",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10226\",\"VIL-000226\"]": {
+      "SIMBC": "VIL-000226",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10227\",\"VIL-000227\"]": {
+      "SIMBC": "VIL-000227",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10228\",\"VIL-000228\"]": {
+      "SIMBC": "VIL-000228",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10229\",\"VIL-000229\"]": {
+      "SIMBC": "VIL-000229",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10230\",\"VIL-000230\"]": {
+      "SIMBC": "VIL-000230",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10231\",\"VIL-000231\"]": {
+      "SIMBC": "VIL-000231",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10232\",\"VIL-000232\"]": {
+      "SIMBC": "VIL-000232",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10233\",\"VIL-000233\"]": {
+      "SIMBC": "VIL-000233",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10234\",\"VIL-000234\"]": {
+      "SIMBC": "VIL-000234",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10235\",\"VIL-000235\"]": {
+      "SIMBC": "VIL-000235",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10236\",\"VIL-000236\"]": {
+      "SIMBC": "VIL-000236",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10237\",\"VIL-000237\"]": {
+      "SIMBC": "VIL-000237",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10238\",\"VIL-000238\"]": {
+      "SIMBC": "VIL-000238",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10239\",\"VIL-000239\"]": {
+      "SIMBC": "VIL-000239",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10240\",\"VIL-000240\"]": {
+      "SIMBC": "VIL-000240",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10241\",\"VIL-000241\"]": {
+      "SIMBC": "VIL-000241",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10242\",\"VIL-000242\"]": {
+      "SIMBC": "VIL-000242",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10243\",\"VIL-000243\"]": {
+      "SIMBC": "VIL-000243",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Ustifluvent ácuico",
+      "taxo_3rio": "Haplustol ácuico",
+      "POSIC1": "Lomas medanosas",
+      "POSIC2": "Bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"10244\",\"VIL-000244\"]": {
+      "SIMBC": "VIL-000244",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Haplustol ácuico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10245\",\"VIL-000245\"]": {
+      "SIMBC": "VIL-000245",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Haplustol ácuico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10246\",\"VIL-000246\"]": {
+      "SIMBC": "VIL-000246",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10247\",\"VIL-000247\"]": {
+      "SIMBC": "VIL-000247",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10248\",\"VIL-000248\"]": {
+      "SIMBC": "VIL-000248",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10249\",\"VIL-000249\"]": {
+      "SIMBC": "VIL-000249",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10250\",\"VIL-000250\"]": {
+      "SIMBC": "VIL-000250",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10251\",\"VIL-000251\"]": {
+      "SIMBC": "VIL-000251",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10252\",\"VIL-000252\"]": {
+      "SIMBC": "VIL-000252",
+      "taxo_ppal": "Ustifluvent ácuico",
+      "taxo_2rio": "Ustifluvent mólico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10253\",\"VIL-000253\"]": {
+      "SIMBC": "VIL-000253",
+      "taxo_ppal": "Haplustol fluvéntico",
+      "taxo_2rio": "Fluvacuent típico",
+      "taxo_3rio": "Haplustol ácuico",
+      "taxo_4rio": "Cuarzipsament típico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pie de pendientes, bajos",
+      "POSIC4": "Lomas medanosas"
+    },
+    "[\"10254\",\"VIL-000254\"]": {
+      "SIMBC": "VIL-000254",
+      "taxo_ppal": "Haplustol fluvéntico",
+      "taxo_2rio": "Fluvacuent típico",
+      "taxo_3rio": "Haplustol ácuico",
+      "taxo_4rio": "Cuarzipsament típico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pie de pendientes, bajos",
+      "POSIC4": "Lomas medanosas"
+    },
+    "[\"10255\",\"VIL-000255\"]": {
+      "SIMBC": "VIL-000255",
+      "taxo_ppal": "Haplustol fluvéntico",
+      "taxo_2rio": "Fluvacuent típico",
+      "taxo_3rio": "Haplustol ácuico",
+      "taxo_4rio": "Cuarzipsament típico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pie de pendientes, bajos",
+      "POSIC4": "Lomas medanosas"
+    },
+    "[\"10256\",\"VIL-000256\"]": {
+      "SIMBC": "VIL-000256",
+      "taxo_ppal": "Haplustol fluvéntico",
+      "taxo_2rio": "Fluvacuent típico",
+      "taxo_3rio": "Haplustol ácuico",
+      "taxo_4rio": "Cuarzipsament típico",
+      "POSIC1": "Pendientes altas",
+      "POSIC2": "Pendientes medias",
+      "POSIC3": "Pie de pendientes, bajos",
+      "POSIC4": "Lomas medanosas"
+    },
+    "[\"10257\",\"VIL-000257\"]": {
+      "SIMBC": "VIL-000257",
+      "taxo_ppal": "Endoacuol típico",
+      "taxo_2rio": "Epiacuent aérico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Bajos"
+    },
+    "[\"10258\",\"VIL-000258\"]": {
+      "SIMBC": "VIL-000258"
+    },
+    "[\"10259\",\"VIL-000259\"]": {
+      "SIMBC": "VIL-000259",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Ustortent típico",
+      "taxo_3rio": "Haplustol éntico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Lomas, planos altos"
+    },
+    "[\"10260\",\"VIL-000260\"]": {
+      "SIMBC": "VIL-000260",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Ustortent típico",
+      "taxo_3rio": "Haplustol éntico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Lomas, planos altos"
+    },
+    "[\"10261\",\"VIL-000261\"]": {
+      "SIMBC": "VIL-000261"
+    },
+    "[\"10262\",\"VIL-000262\"]": {
+      "SIMBC": "VIL-000262"
+    },
+    "[\"10263\",\"VIL-000263\"]": {
+      "SIMBC": "VIL-000263"
+    },
+    "[\"10264\",\"VIL-000264\"]": {
+      "SIMBC": "VIL-000264"
+    },
+    "[\"10265\",\"VIL-000265\"]": {
+      "SIMBC": "VIL-000265"
+    },
+    "[\"10266\",\"VIL-000266\"]": {
+      "SIMBC": "VIL-000266"
+    },
+    "[\"10267\",\"VIL-000267\"]": {
+      "SIMBC": "VIL-000267"
+    },
+    "[\"10268\",\"VIL-000268\"]": {
+      "SIMBC": "VIL-000268",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Ustortent típico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"10269\",\"VIL-000269\"]": {
+      "SIMBC": "VIL-000269",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Ustortent típico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"10270\",\"VIL-000270\"]": {
+      "SIMBC": "VIL-000270",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Ustortent típico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"10271\",\"VIL-000271\"]": {
+      "SIMBC": "VIL-000271"
+    },
+    "[\"10272\",\"VIL-000272\"]": {
+      "SIMBC": "VIL-000272",
+      "taxo_ppal": "Ustifluvent típico",
+      "taxo_2rio": "Ustifluvent ácuico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10273\",\"VIL-000273\"]": {
+      "SIMBC": "VIL-000273",
+      "taxo_ppal": "Paleustol petrocálcico",
+      "taxo_2rio": "Ustortent típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"10274\",\"VIL-000274\"]": {
+      "SIMBC": "VIL-000274",
+      "POSIC1": "Planos bajos y bajos"
+    },
+    "[\"10275\",\"VIL-000275\"]": {
+      "SIMBC": "VIL-000275",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10276\",\"VIL-000276\"]": {
+      "SIMBC": "VIL-000276",
+      "taxo_ppal": "Ustortent típico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Haplustol éntico",
+      "POSIC1": "Planos altos, pendientes",
+      "POSIC2": "Bajos",
+      "POSIC3": "Lomas, planos altos"
+    },
+    "[\"10277\",\"VIL-000277\"]": {
+      "SIMBC": "VIL-000277",
+      "taxo_ppal": "Haplustol éntico",
+      "POSIC1": "Bajos"
+    },
+    "[\"10278\",\"VIL-000278\"]": {
+      "SIMBC": "VIL-000278",
+      "taxo_ppal": "Ustortent típico",
+      "taxo_2rio": "Haplustol éntico",
+      "POSIC1": "Planos altos, pendientes",
+      "POSIC2": "Bajos"
+    },
+    "[\"10279\",\"VIL-000279\"]": {
+      "SIMBC": "VIL-000279"
+    },
+    "[\"10280\",\"VIL-000280\"]": {
+      "SIMBC": "VIL-000280"
+    },
+    "[\"10281\",\"VIL-000281\"]": {
+      "SIMBC": "VIL-000281"
+    },
+    "[\"10282\",\"VIL-000282\"]": {
+      "SIMBC": "VIL-000282"
+    },
+    "[\"10283\",\"VIL-000283\"]": {
+      "SIMBC": "VIL-000283"
+    },
+    "[\"10284\",\"VIL-000284\"]": {
+      "SIMBC": "VIL-000284"
+    },
+    "[\"20001\",\"PAT-000001\"]": {
+      "SIMBC": "PAT-000001",
+      "taxo_ppal": "Cuarzipsament típico"
+    },
+    "[\"20002\",\"PAT-000002\"]": {
+      "SIMBC": "PAT-000002",
+      "taxo_ppal": "Cuarzipsament típico"
+    },
+    "[\"20003\",\"PAT-000003\"]": {
+      "SIMBC": "PAT-000003"
+    },
+    "[\"20004\",\"PAT-000004\"]": {
+      "SIMBC": "PAT-000004",
+      "taxo_ppal": "Cuarzipsament típico"
+    },
+    "[\"20005\",\"PAT-000005\"]": {
+      "SIMBC": "PAT-000005",
+      "taxo_ppal": "Cuarzipsament típico",
+      "taxo_2rio": "Torrifluvent típico",
+      "taxo_3rio": "Natrargid típico",
+      "POSIC1": "Médanos",
+      "POSIC2": "Planos",
+      "POSIC3": "Depresiones"
+    },
+    "[\"20006\",\"PAT-000006\"]": {
+      "SIMBC": "PAT-000006",
+      "taxo_ppal": "Cuarzipsament típico"
+    },
+    "[\"20007\",\"PAT-000007\"]": {
+      "SIMBC": "PAT-000007",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20008\",\"PAT-000008\"]": {
+      "SIMBC": "PAT-000008",
+      "taxo_ppal": "Cuarzipsament típico"
+    },
+    "[\"20009\",\"PAT-000009\"]": {
+      "SIMBC": "PAT-000009"
+    },
+    "[\"20010\",\"PAT-000010\"]": {
+      "SIMBC": "PAT-000010",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20011\",\"PAT-000011\"]": {
+      "SIMBC": "PAT-000011",
+      "taxo_ppal": "Torrifluvent típico",
+      "taxo_2rio": "Cuarzipsament típico",
+      "POSIC1": "Depresiones",
+      "POSIC2": "Médanos"
+    },
+    "[\"20012\",\"PAT-000012\"]": {
+      "SIMBC": "PAT-000012",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20013\",\"PAT-000013\"]": {
+      "SIMBC": "PAT-000013",
+      "taxo_ppal": "Cuarzipsament típico"
+    },
+    "[\"20014\",\"PAT-000014\"]": {
+      "SIMBC": "PAT-000014",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20015\",\"PAT-000015\"]": {
+      "SIMBC": "PAT-000015",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20016\",\"PAT-000016\"]": {
+      "SIMBC": "PAT-000016",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20017\",\"PAT-000017\"]": {
+      "SIMBC": "PAT-000017",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Natrargid típico",
+      "POSIC1": "Lomas, planos",
+      "POSIC2": "Depresiones"
+    },
+    "[\"20018\",\"PAT-000018\"]": {
+      "SIMBC": "PAT-000018"
+    },
+    "[\"20019\",\"PAT-000019\"]": {
+      "SIMBC": "PAT-000019",
+      "POSIC1": "Planos bajos y bajos"
+    },
+    "[\"20020\",\"PAT-000020\"]": {
+      "SIMBC": "PAT-000020"
+    },
+    "[\"20021\",\"PAT-000021\"]": {
+      "SIMBC": "PAT-000021",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Haplustol éntico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Lomas, planos"
+    },
+    "[\"20022\",\"PAT-000022\"]": {
+      "SIMBC": "PAT-000022",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Natrargid típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones"
+    },
+    "[\"20023\",\"PAT-000023\"]": {
+      "SIMBC": "PAT-000023",
+      "POSIC1": "Planos bajos y bajos"
+    },
+    "[\"20024\",\"PAT-000024\"]": {
+      "SIMBC": "PAT-000024",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20025\",\"PAT-000025\"]": {
+      "SIMBC": "PAT-000025",
+      "taxo_ppal": "Torrifluvent típico",
+      "taxo_2rio": "Cuarzipsament típico",
+      "POSIC1": "Depresiones",
+      "POSIC2": "Médanos"
+    },
+    "[\"20026\",\"PAT-000026\"]": {
+      "SIMBC": "PAT-000026",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20027\",\"PAT-000027\"]": {
+      "SIMBC": "PAT-000027",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Natrargid típico",
+      "POSIC1": "Lomas, planos",
+      "POSIC2": "Depresiones"
+    },
+    "[\"20028\",\"PAT-000028\"]": {
+      "SIMBC": "PAT-000028",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20029\",\"PAT-000029\"]": {
+      "SIMBC": "PAT-000029",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20030\",\"PAT-000030\"]": {
+      "SIMBC": "PAT-000030",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20031\",\"PAT-000031\"]": {
+      "SIMBC": "PAT-000031",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20032\",\"PAT-000032\"]": {
+      "SIMBC": "PAT-000032"
+    },
+    "[\"20033\",\"PAT-000033\"]": {
+      "SIMBC": "PAT-000033",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20034\",\"PAT-000034\"]": {
+      "SIMBC": "PAT-000034",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Petroargid nátrico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20035\",\"PAT-000035\"]": {
+      "SIMBC": "PAT-000035",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Natrargid típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Depresiones"
+    },
+    "[\"20036\",\"PAT-000036\"]": {
+      "SIMBC": "PAT-000036",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20037\",\"PAT-000037\"]": {
+      "SIMBC": "PAT-000037",
+      "POSIC1": "Planos bajos y bajos"
+    },
+    "[\"20038\",\"PAT-000038\"]": {
+      "SIMBC": "PAT-000038"
+    },
+    "[\"20039\",\"PAT-000039\"]": {
+      "SIMBC": "PAT-000039",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20040\",\"PAT-000040\"]": {
+      "SIMBC": "PAT-000040",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20041\",\"PAT-000041\"]": {
+      "SIMBC": "PAT-000041",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20042\",\"PAT-000042\"]": {
+      "SIMBC": "PAT-000042"
+    },
+    "[\"20043\",\"PAT-000043\"]": {
+      "SIMBC": "PAT-000043",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20044\",\"PAT-000044\"]": {
+      "SIMBC": "PAT-000044",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20045\",\"PAT-000045\"]": {
+      "SIMBC": "PAT-000045"
+    },
+    "[\"20046\",\"PAT-000046\"]": {
+      "SIMBC": "PAT-000046",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20047\",\"PAT-000047\"]": {
+      "SIMBC": "PAT-000047",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20048\",\"PAT-000048\"]": {
+      "SIMBC": "PAT-000048",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Petroargid nátrico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20049\",\"PAT-000049\"]": {
+      "SIMBC": "PAT-000049",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20050\",\"PAT-000050\"]": {
+      "SIMBC": "PAT-000050",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20051\",\"PAT-000051\"]": {
+      "SIMBC": "PAT-000051",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20052\",\"PAT-000052\"]": {
+      "SIMBC": "PAT-000052",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Lomas"
+    },
+    "[\"20053\",\"PAT-000053\"]": {
+      "SIMBC": "PAT-000053",
+      "taxo_ppal": "Torrifluvent típico",
+      "taxo_2rio": "Cuarzipsament típico",
+      "POSIC1": "Depresiones",
+      "POSIC2": "Médanos"
+    },
+    "[\"20054\",\"PAT-000054\"]": {
+      "SIMBC": "PAT-000054",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes, bajos",
+      "POSIC3": "Lomas"
+    },
+    "[\"20055\",\"PAT-000055\"]": {
+      "SIMBC": "PAT-000055",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Petroargid nátrico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20056\",\"PAT-000056\"]": {
+      "SIMBC": "PAT-000056",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20057\",\"PAT-000057\"]": {
+      "SIMBC": "PAT-000057",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20058\",\"PAT-000058\"]": {
+      "SIMBC": "PAT-000058"
+    },
+    "[\"20059\",\"PAT-000059\"]": {
+      "SIMBC": "PAT-000059",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20060\",\"PAT-000060\"]": {
+      "SIMBC": "PAT-000060",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Petroargid nátrico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20061\",\"PAT-000061\"]": {
+      "SIMBC": "PAT-000061"
+    },
+    "[\"20062\",\"PAT-000062\"]": {
+      "SIMBC": "PAT-000062",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Petroargid nátrico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20063\",\"PAT-000063\"]": {
+      "SIMBC": "PAT-000063",
+      "taxo_ppal": "Torrifluvent típico",
+      "taxo_2rio": "Cuarzipsament típico",
+      "POSIC1": "Depresiones",
+      "POSIC2": "Médanos"
+    },
+    "[\"20064\",\"PAT-000064\"]": {
+      "SIMBC": "PAT-000064",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20065\",\"PAT-000065\"]": {
+      "SIMBC": "PAT-000065"
+    },
+    "[\"20066\",\"PAT-000066\"]": {
+      "SIMBC": "PAT-000066"
+    },
+    "[\"20067\",\"PAT-000067\"]": {
+      "SIMBC": "PAT-000067",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20068\",\"PAT-000068\"]": {
+      "SIMBC": "PAT-000068"
+    },
+    "[\"20069\",\"PAT-000069\"]": {
+      "SIMBC": "PAT-000069",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Natrargid típico",
+      "POSIC1": "Lomas, planos",
+      "POSIC2": "Depresiones"
+    },
+    "[\"20070\",\"PAT-000070\"]": {
+      "SIMBC": "PAT-000070",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Petroargid nátrico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20071\",\"PAT-000071\"]": {
+      "SIMBC": "PAT-000071",
+      "taxo_ppal": "Torrifluvent típico",
+      "taxo_2rio": "Cuarzipsament típico",
+      "POSIC1": "Depresiones",
+      "POSIC2": "Médanos"
+    },
+    "[\"20072\",\"PAT-000072\"]": {
+      "SIMBC": "PAT-000072",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Petroargid nátrico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20073\",\"PAT-000073\"]": {
+      "SIMBC": "PAT-000073",
+      "POSIC1": "Planos bajos y bajos"
+    },
+    "[\"20074\",\"PAT-000074\"]": {
+      "SIMBC": "PAT-000074",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20075\",\"PAT-000075\"]": {
+      "SIMBC": "PAT-000075",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Petroargid nátrico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20076\",\"PAT-000076\"]": {
+      "SIMBC": "PAT-000076",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Natrargid típico",
+      "POSIC1": "Lomas, planos",
+      "POSIC2": "Depresiones"
+    },
+    "[\"20077\",\"PAT-000077\"]": {
+      "SIMBC": "PAT-000077"
+    },
+    "[\"20078\",\"PAT-000078\"]": {
+      "SIMBC": "PAT-000078",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20079\",\"PAT-000079\"]": {
+      "SIMBC": "PAT-000079"
+    },
+    "[\"20080\",\"PAT-000080\"]": {
+      "SIMBC": "PAT-000080",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20081\",\"PAT-000081\"]": {
+      "SIMBC": "PAT-000081",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Petroargid nátrico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20082\",\"PAT-000082\"]": {
+      "SIMBC": "PAT-000082",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20083\",\"PAT-000083\"]": {
+      "SIMBC": "PAT-000083",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Petroargid nátrico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20084\",\"PAT-000084\"]": {
+      "SIMBC": "PAT-000084",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20085\",\"PAT-000085\"]": {
+      "SIMBC": "PAT-000085",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Petroargid nátrico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20086\",\"PAT-000086\"]": {
+      "SIMBC": "PAT-000086"
+    },
+    "[\"20087\",\"PAT-000087\"]": {
+      "SIMBC": "PAT-000087"
+    },
+    "[\"20088\",\"PAT-000088\"]": {
+      "SIMBC": "PAT-000088"
+    },
+    "[\"20089\",\"PAT-000089\"]": {
+      "SIMBC": "PAT-000089"
+    },
+    "[\"20090\",\"PAT-000090\"]": {
+      "SIMBC": "PAT-000090"
+    },
+    "[\"20091\",\"PAT-000091\"]": {
+      "SIMBC": "PAT-000091",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Lomas"
+    },
+    "[\"20092\",\"PAT-000092\"]": {
+      "SIMBC": "PAT-000092",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Petroargid nátrico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20093\",\"PAT-000093\"]": {
+      "SIMBC": "PAT-000093",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20094\",\"PAT-000094\"]": {
+      "SIMBC": "PAT-000094",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Lomas, pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"20095\",\"PAT-000095\"]": {
+      "SIMBC": "PAT-000095"
+    },
+    "[\"20096\",\"PAT-000096\"]": {
+      "SIMBC": "PAT-000096",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20097\",\"PAT-000097\"]": {
+      "SIMBC": "PAT-000097"
+    },
+    "[\"20098\",\"PAT-000098\"]": {
+      "SIMBC": "PAT-000098",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20099\",\"PAT-000099\"]": {
+      "SIMBC": "PAT-000099",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20100\",\"PAT-000100\"]": {
+      "SIMBC": "PAT-000100",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torrifluvent típico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Depresiones",
+      "POSIC2": "Planos",
+      "POSIC3": "Médanos"
+    },
+    "[\"20101\",\"PAT-000101\"]": {
+      "SIMBC": "PAT-000101"
+    },
+    "[\"20102\",\"PAT-000102\"]": {
+      "SIMBC": "PAT-000102",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20103\",\"PAT-000103\"]": {
+      "SIMBC": "PAT-000103"
+    },
+    "[\"20104\",\"PAT-000104\"]": {
+      "SIMBC": "PAT-000104",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20105\",\"PAT-000105\"]": {
+      "SIMBC": "PAT-000105"
+    },
+    "[\"20106\",\"PAT-000106\"]": {
+      "SIMBC": "PAT-000106",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20107\",\"PAT-000107\"]": {
+      "SIMBC": "PAT-000107",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Pendientes"
+    },
+    "[\"20108\",\"PAT-000108\"]": {
+      "SIMBC": "PAT-000108",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Natrargid típico",
+      "POSIC1": "Lomas, planos",
+      "POSIC2": "Depresiones"
+    },
+    "[\"20109\",\"PAT-000109\"]": {
+      "SIMBC": "PAT-000109"
+    },
+    "[\"20110\",\"PAT-000110\"]": {
+      "SIMBC": "PAT-000110",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20111\",\"PAT-000111\"]": {
+      "SIMBC": "PAT-000111",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20112\",\"PAT-000112\"]": {
+      "SIMBC": "PAT-000112"
+    },
+    "[\"20113\",\"PAT-000113\"]": {
+      "SIMBC": "PAT-000113",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Petroargid nátrico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20114\",\"PAT-000114\"]": {
+      "SIMBC": "PAT-000114"
+    },
+    "[\"20115\",\"PAT-000115\"]": {
+      "SIMBC": "PAT-000115"
+    },
+    "[\"20116\",\"PAT-000116\"]": {
+      "SIMBC": "PAT-000116",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20117\",\"PAT-000117\"]": {
+      "SIMBC": "PAT-000117",
+      "taxo_ppal": "Torrifluvent típico",
+      "taxo_2rio": "Cuarzipsament típico",
+      "POSIC1": "Depresiones",
+      "POSIC2": "Médanos"
+    },
+    "[\"20118\",\"PAT-000118\"]": {
+      "SIMBC": "PAT-000118",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torrifluvent típico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Depresiones",
+      "POSIC2": "Planos",
+      "POSIC3": "Médanos"
+    },
+    "[\"20119\",\"PAT-000119\"]": {
+      "SIMBC": "PAT-000119"
+    },
+    "[\"20120\",\"PAT-000120\"]": {
+      "SIMBC": "PAT-000120",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20121\",\"PAT-000121\"]": {
+      "SIMBC": "PAT-000121"
+    },
+    "[\"20122\",\"PAT-000122\"]": {
+      "SIMBC": "PAT-000122"
+    },
+    "[\"20123\",\"PAT-000123\"]": {
+      "SIMBC": "PAT-000123"
+    },
+    "[\"20124\",\"PAT-000124\"]": {
+      "SIMBC": "PAT-000124",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Lomas"
+    },
+    "[\"20125\",\"PAT-000125\"]": {
+      "SIMBC": "PAT-000125"
+    },
+    "[\"20126\",\"PAT-000126\"]": {
+      "SIMBC": "PAT-000126",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Torrifluvent típico",
+      "taxo_3rio": "Cuarzipsament típico",
+      "POSIC1": "Depresiones",
+      "POSIC2": "Planos",
+      "POSIC3": "Médanos"
+    },
+    "[\"20127\",\"PAT-000127\"]": {
+      "SIMBC": "PAT-000127",
+      "taxo_ppal": "Calciustol petrocálcico",
+      "taxo_2rio": "Natrargid típico",
+      "POSIC1": "Lomas, planos",
+      "POSIC2": "Depresiones"
+    },
+    "[\"20128\",\"PAT-000128\"]": {
+      "SIMBC": "PAT-000128",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20129\",\"PAT-000129\"]": {
+      "SIMBC": "PAT-000129",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Haplargid arénico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos, pendientes"
+    },
+    "[\"20130\",\"PAT-000130\"]": {
+      "SIMBC": "PAT-000130"
+    },
+    "[\"20131\",\"PAT-000131\"]": {
+      "SIMBC": "PAT-000131",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Haplargid arénico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos, pendientes"
+    },
+    "[\"20132\",\"PAT-000132\"]": {
+      "SIMBC": "PAT-000132"
+    },
+    "[\"20133\",\"PAT-000133\"]": {
+      "SIMBC": "PAT-000133",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Haplargid arénico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos, pendientes"
+    },
+    "[\"20134\",\"PAT-000134\"]": {
+      "SIMBC": "PAT-000134",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Natrargid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Lomas"
+    },
+    "[\"20135\",\"PAT-000135\"]": {
+      "SIMBC": "PAT-000135",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Torrifluvent típico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Depresiones"
+    },
+    "[\"20136\",\"PAT-000136\"]": {
+      "SIMBC": "PAT-000136",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20137\",\"PAT-000137\"]": {
+      "SIMBC": "PAT-000137",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Haplargid arénico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos, pendientes"
+    },
+    "[\"20138\",\"PAT-000138\"]": {
+      "SIMBC": "PAT-000138",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Haplargid arénico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos, pendientes"
+    },
+    "[\"20139\",\"PAT-000139\"]": {
+      "SIMBC": "PAT-000139"
+    },
+    "[\"20140\",\"PAT-000140\"]": {
+      "SIMBC": "PAT-000140",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Haplargid arénico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos, pendientes"
+    },
+    "[\"20141\",\"PAT-000141\"]": {
+      "SIMBC": "PAT-000141",
+      "taxo_ppal": "Torripsament típico",
+      "POSIC1": "Lomas medanosas y pendientes"
+    },
+    "[\"20142\",\"PAT-000142\"]": {
+      "SIMBC": "PAT-000142",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Haplargid arénico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos, pendientes"
+    },
+    "[\"20143\",\"PAT-000143\"]": {
+      "SIMBC": "PAT-000143",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Lomas"
+    },
+    "[\"20144\",\"PAT-000144\"]": {
+      "SIMBC": "PAT-000144",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Haplargid arénico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos, pendientes"
+    },
+    "[\"20145\",\"PAT-000145\"]": {
+      "SIMBC": "PAT-000145",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Haplocalcid típico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20146\",\"PAT-000146\"]": {
+      "SIMBC": "PAT-000146",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Haplargid arénico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos, pendientes"
+    },
+    "[\"20147\",\"PAT-000147\"]": {
+      "SIMBC": "PAT-000147",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Planos altos"
+    },
+    "[\"20148\",\"PAT-000148\"]": {
+      "SIMBC": "PAT-000148",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Haplargid arénico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos, pendientes"
+    },
+    "[\"20149\",\"PAT-000149\"]": {
+      "SIMBC": "PAT-000149",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Haplargid arénico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos, pendientes"
+    },
+    "[\"20150\",\"PAT-000150\"]": {
+      "SIMBC": "PAT-000150",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Haplargid arénico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos, pendientes"
+    },
+    "[\"20151\",\"PAT-000151\"]": {
+      "SIMBC": "PAT-000151",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Haplargid arénico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos, pendientes"
+    },
+    "[\"20152\",\"PAT-000152\"]": {
+      "SIMBC": "PAT-000152",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20153\",\"PAT-000153\"]": {
+      "SIMBC": "PAT-000153",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Paleargid cálcico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20154\",\"PAT-000154\"]": {
+      "SIMBC": "PAT-000154",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplustol éntico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Lomas, pendientes",
+      "POSIC3": "Lomas medanosas"
+    },
+    "[\"20155\",\"PAT-000155\"]": {
+      "SIMBC": "PAT-000155",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Haplocalcid típico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20156\",\"PAT-000156\"]": {
+      "SIMBC": "PAT-000156",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Haplargid arénico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos, pendientes"
+    },
+    "[\"20157\",\"PAT-000157\"]": {
+      "SIMBC": "PAT-000157"
+    },
+    "[\"20158\",\"PAT-000158\"]": {
+      "SIMBC": "PAT-000158",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20159\",\"PAT-000159\"]": {
+      "SIMBC": "PAT-000159"
+    },
+    "[\"20160\",\"PAT-000160\"]": {
+      "SIMBC": "PAT-000160"
+    },
+    "[\"20161\",\"PAT-000161\"]": {
+      "SIMBC": "PAT-000161",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20162\",\"PAT-000162\"]": {
+      "SIMBC": "PAT-000162",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Haplocalcid típico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20163\",\"PAT-000163\"]": {
+      "SIMBC": "PAT-000163",
+      "taxo_ppal": "Haplustol fluvacuéntico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Lomas"
+    },
+    "[\"20164\",\"PAT-000164\"]": {
+      "SIMBC": "PAT-000164",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20165\",\"PAT-000165\"]": {
+      "SIMBC": "PAT-000165",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20166\",\"PAT-000166\"]": {
+      "SIMBC": "PAT-000166",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20167\",\"PAT-000167\"]": {
+      "SIMBC": "PAT-000167",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20168\",\"PAT-000168\"]": {
+      "SIMBC": "PAT-000168",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Haplocalcid típico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20169\",\"PAT-000169\"]": {
+      "SIMBC": "PAT-000169",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Haplocalcid típico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20170\",\"PAT-000170\"]": {
+      "SIMBC": "PAT-000170",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Haplocalcid típico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20171\",\"PAT-000171\"]": {
+      "SIMBC": "PAT-000171",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20172\",\"PAT-000172\"]": {
+      "SIMBC": "PAT-000172",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Haplocalcid típico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20173\",\"PAT-000173\"]": {
+      "SIMBC": "PAT-000173"
+    },
+    "[\"20174\",\"PAT-000174\"]": {
+      "SIMBC": "PAT-000174",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Haplocalcid típico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20175\",\"PAT-000175\"]": {
+      "SIMBC": "PAT-000175"
+    },
+    "[\"20176\",\"PAT-000176\"]": {
+      "SIMBC": "PAT-000176",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Haplocalcid típico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20177\",\"PAT-000177\"]": {
+      "SIMBC": "PAT-000177",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20178\",\"PAT-000178\"]": {
+      "SIMBC": "PAT-000178",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20179\",\"PAT-000179\"]": {
+      "SIMBC": "PAT-000179",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20180\",\"PAT-000180\"]": {
+      "SIMBC": "PAT-000180"
+    },
+    "[\"20181\",\"PAT-000181\"]": {
+      "SIMBC": "PAT-000181",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20182\",\"PAT-000182\"]": {
+      "SIMBC": "PAT-000182"
+    },
+    "[\"20183\",\"PAT-000183\"]": {
+      "SIMBC": "PAT-000183",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Haplocalcid típico",
+      "POSIC1": "Lomas, pendientes",
+      "POSIC2": "Planos"
+    },
+    "[\"20184\",\"PAT-000184\"]": {
+      "SIMBC": "PAT-000184",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20185\",\"PAT-000185\"]": {
+      "SIMBC": "PAT-000185",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20186\",\"PAT-000186\"]": {
+      "SIMBC": "PAT-000186",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20187\",\"PAT-000187\"]": {
+      "SIMBC": "PAT-000187",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20188\",\"PAT-000188\"]": {
+      "SIMBC": "PAT-000188",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20189\",\"PAT-000189\"]": {
+      "SIMBC": "PAT-000189",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20190\",\"PAT-000190\"]": {
+      "SIMBC": "PAT-000190",
+      "taxo_ppal": "Torrifluvent típico",
+      "taxo_2rio": "Cuarzipsament típico",
+      "POSIC1": "Depresiones",
+      "POSIC2": "Médanos"
+    },
+    "[\"20191\",\"PAT-000191\"]": {
+      "SIMBC": "PAT-000191",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas y pendientes"
+    },
+    "[\"20192\",\"PAT-000192\"]": {
+      "SIMBC": "PAT-000192",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20193\",\"PAT-000193\"]": {
+      "SIMBC": "PAT-000193",
+      "taxo_ppal": "Haplocalcid típico",
+      "taxo_2rio": "Natrargid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Pendientes"
+    },
+    "[\"20194\",\"PAT-000194\"]": {
+      "SIMBC": "PAT-000194"
+    },
+    "[\"20195\",\"PAT-000195\"]": {
+      "SIMBC": "PAT-000195",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20196\",\"PAT-000196\"]": {
+      "SIMBC": "PAT-000196"
+    },
+    "[\"20197\",\"PAT-000197\"]": {
+      "SIMBC": "PAT-000197",
+      "taxo_ppal": "Haplocalcid típico",
+      "taxo_2rio": "Torripsament típico",
+      "taxo_3rio": "Acuisalid típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Depresiones"
+    },
+    "[\"20198\",\"PAT-000198\"]": {
+      "SIMBC": "PAT-000198"
+    },
+    "[\"20199\",\"PAT-000199\"]": {
+      "SIMBC": "PAT-000199",
+      "taxo_ppal": "Haplustol fluvacuéntico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Lomas"
+    },
+    "[\"20200\",\"PAT-000200\"]": {
+      "SIMBC": "PAT-000200",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20201\",\"PAT-000201\"]": {
+      "SIMBC": "PAT-000201",
+      "taxo_ppal": "Haplustol fluvacuéntico",
+      "taxo_2rio": "Acuisalid típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Bajos"
+    },
+    "[\"20202\",\"PAT-000202\"]": {
+      "SIMBC": "PAT-000202",
+      "taxo_ppal": "Haplocalcid típico",
+      "taxo_2rio": "Torripsament típico",
+      "taxo_3rio": "Acuisalid típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Depresiones"
+    },
+    "[\"20203\",\"PAT-000203\"]": {
+      "SIMBC": "PAT-000203",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20204\",\"PAT-000204\"]": {
+      "SIMBC": "PAT-000204"
+    },
+    "[\"20205\",\"PAT-000205\"]": {
+      "SIMBC": "PAT-000205",
+      "taxo_ppal": "Haplustol fluvacuéntico",
+      "taxo_2rio": "Acuisalid típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Bajos"
+    },
+    "[\"20206\",\"PAT-000206\"]": {
+      "SIMBC": "PAT-000206",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20207\",\"PAT-000207\"]": {
+      "SIMBC": "PAT-000207",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas y pendientes"
+    },
+    "[\"20208\",\"PAT-000208\"]": {
+      "SIMBC": "PAT-000208",
+      "taxo_ppal": "Haplocalcid típico",
+      "taxo_2rio": "Torripsament típico",
+      "taxo_3rio": "Acuisalid típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Depresiones"
+    },
+    "[\"20209\",\"PAT-000209\"]": {
+      "SIMBC": "PAT-000209",
+      "taxo_ppal": "Torripsament típico",
+      "POSIC1": "Lomas medanosas y pendientes"
+    },
+    "[\"20210\",\"PAT-000210\"]": {
+      "SIMBC": "PAT-000210",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20211\",\"PAT-000211\"]": {
+      "SIMBC": "PAT-000211"
+    },
+    "[\"20212\",\"PAT-000212\"]": {
+      "SIMBC": "PAT-000212",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20213\",\"PAT-000213\"]": {
+      "SIMBC": "PAT-000213",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20214\",\"PAT-000214\"]": {
+      "SIMBC": "PAT-000214",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20215\",\"PAT-000215\"]": {
+      "SIMBC": "PAT-000215",
+      "taxo_ppal": "Torripsament típico",
+      "POSIC1": "Lomas medanosas y pendientes"
+    },
+    "[\"20216\",\"PAT-000216\"]": {
+      "SIMBC": "PAT-000216",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas y pendientes"
+    },
+    "[\"20217\",\"PAT-000217\"]": {
+      "SIMBC": "PAT-000217",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20218\",\"PAT-000218\"]": {
+      "SIMBC": "PAT-000218",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas y pendientes"
+    },
+    "[\"20219\",\"PAT-000219\"]": {
+      "SIMBC": "PAT-000219",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20220\",\"PAT-000220\"]": {
+      "SIMBC": "PAT-000220"
+    },
+    "[\"20221\",\"PAT-000221\"]": {
+      "SIMBC": "PAT-000221",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"20222\",\"PAT-000222\"]": {
+      "SIMBC": "PAT-000222",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas y pendientes"
+    },
+    "[\"20223\",\"PAT-000223\"]": {
+      "SIMBC": "PAT-000223",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas y pendientes"
+    },
+    "[\"20224\",\"PAT-000224\"]": {
+      "SIMBC": "PAT-000224",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20225\",\"PAT-000225\"]": {
+      "SIMBC": "PAT-000225",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20226\",\"PAT-000226\"]": {
+      "SIMBC": "PAT-000226",
+      "taxo_ppal": "Torripsament típico",
+      "POSIC1": "Lomas medanosas y pendientes"
+    },
+    "[\"20227\",\"PAT-000227\"]": {
+      "SIMBC": "PAT-000227",
+      "taxo_ppal": "Torripsament típico",
+      "POSIC1": "Lomas medanosas y pendientes"
+    },
+    "[\"20228\",\"PAT-000228\"]": {
+      "SIMBC": "PAT-000228",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas y pendientes"
+    },
+    "[\"20229\",\"PAT-000229\"]": {
+      "SIMBC": "PAT-000229",
+      "taxo_ppal": "Torripsament típico",
+      "POSIC1": "Lomas medanosas y pendientes"
+    },
+    "[\"20230\",\"PAT-000230\"]": {
+      "SIMBC": "PAT-000230",
+      "taxo_ppal": "Torripsament típico",
+      "POSIC1": "Lomas medanosas y pendientes"
+    },
+    "[\"20231\",\"PAT-000231\"]": {
+      "SIMBC": "PAT-000231",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"20232\",\"PAT-000232\"]": {
+      "SIMBC": "PAT-000232",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas y pendientes"
+    },
+    "[\"20233\",\"PAT-000233\"]": {
+      "SIMBC": "PAT-000233",
+      "taxo_ppal": "Haplustol fluvacuéntico",
+      "taxo_2rio": "Torripsament típico",
+      "taxo_3rio": "Calciustol típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Lomas, planos altos"
+    },
+    "[\"20234\",\"PAT-000234\"]": {
+      "SIMBC": "PAT-000234",
+      "taxo_ppal": "Haplustol fluvacuéntico",
+      "taxo_2rio": "Torripsament típico",
+      "taxo_3rio": "Calciustol típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Lomas, planos altos"
+    },
+    "[\"20235\",\"PAT-000235\"]": {
+      "SIMBC": "PAT-000235",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas y pendientes"
+    },
+    "[\"20236\",\"PAT-000236\"]": {
+      "SIMBC": "PAT-000236",
+      "taxo_ppal": "Haplustol fluvacuéntico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Bajos",
+      "POSIC3": "Lomas"
+    },
+    "[\"20237\",\"PAT-000237\"]": {
+      "SIMBC": "PAT-000237"
+    },
+    "[\"20238\",\"PAT-000238\"]": {
+      "SIMBC": "PAT-000238",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"20239\",\"PAT-000239\"]": {
+      "SIMBC": "PAT-000239",
+      "taxo_ppal": "Haplustol éntico",
+      "taxo_2rio": "Ustortent típico",
+      "taxo_3rio": "Haplustol éntico",
+      "POSIC1": "Bajos",
+      "POSIC2": "Planos bajos",
+      "POSIC3": "Lomas, planos altos"
+    },
+    "[\"20240\",\"PAT-000240\"]": {
+      "SIMBC": "PAT-000240",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas y pendientes"
+    },
+    "[\"20241\",\"PAT-000241\"]": {
+      "SIMBC": "PAT-000241",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas y pendientes"
+    },
+    "[\"20242\",\"PAT-000242\"]": {
+      "SIMBC": "PAT-000242",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"20243\",\"PAT-000243\"]": {
+      "SIMBC": "PAT-000243",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas y pendientes"
+    },
+    "[\"20244\",\"PAT-000244\"]": {
+      "SIMBC": "PAT-000244",
+      "taxo_ppal": "Natrargid típico",
+      "taxo_2rio": "Acuisalid típico",
+      "taxo_3rio": "Torripsament típico",
+      "POSIC1": "Planos",
+      "POSIC2": "Depresiones",
+      "POSIC3": "Pie de pendientes"
+    },
+    "[\"20245\",\"PAT-000245\"]": {
+      "SIMBC": "PAT-000245",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Lomas, planos altos",
+      "POSIC2": "Planos altos"
+    },
+    "[\"20246\",\"PAT-000246\"]": {
+      "SIMBC": "PAT-000246",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas y pendientes"
+    },
+    "[\"20247\",\"PAT-000247\"]": {
+      "SIMBC": "PAT-000247",
+      "taxo_ppal": "Torripsament típico",
+      "taxo_2rio": "Paleustol petrocálcico",
+      "POSIC1": "Pendientes",
+      "POSIC2": "Planos altos"
+    },
+    "[\"20248\",\"PAT-000248\"]": {
+      "SIMBC": "PAT-000248",
+      "taxo_ppal": "Calciustol típico",
+      "taxo_2rio": "Torripsament típico",
+      "POSIC1": "Planos altos",
+      "POSIC2": "Lomas medanosas y pendientes"
+    },
+    "[\"20249\",\"PAT-000249\"]": {
+      "SIMBC": "PAT-000249"
+    },
+    "[\"20250\",\"PAT-000250\"]": {
+      "SIMBC": "PAT-000250",
+      "taxo_ppal": "Torrifluvent típico",
+      "taxo_2rio": "Cuarzipsament típico",
+      "POSIC1": "Depresiones",
+      "POSIC2": "Médanos"
+    },
+    "[\"20251\",\"PAT-000251\"]": {
+      "SIMBC": "PAT-000251",
+      "taxo_ppal": "Haplargid arénico",
+      "taxo_2rio": "Haplocalcid típico",
+      "taxo_3rio": "Calciustol petrocálcico",
+      "POSIC1": "Planos",
+      "POSIC2": "Pendientes",
+      "POSIC3": "Lomas"
+    },
+    "[\"20252\",\"PAT-000252\"]": {
+      "SIMBC": "PAT-000252"
+    },
+    "[\"20253\",\"PAT-000253\"]": {
+      "SIMBC": "PAT-000253"
+    },
+    "[\"20254\",\"PAT-000254\"]": {
+      "SIMBC": "PAT-000254"
+    },
+    "[\"20255\",\"PAT-000255\"]": {
+      "SIMBC": "PAT-000255"
+    },
+    "[\"20256\",\"PAT-000256\"]": {
+      "SIMBC": "PAT-000256"
+    },
+    "[\"20257\",\"PAT-000257\"]": {
+      "SIMBC": "PAT-000257"
+    },
+    "[\"20258\",\"PAT-000258\"]": {
+      "SIMBC": "PAT-000258"
     }
   }
 }

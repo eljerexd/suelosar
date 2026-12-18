@@ -112,6 +112,7 @@ Future<void> _pumpCatalog(WidgetTester tester) async {
         ],
         santaFeCardsLoader: () async => const <SoilCard>[],
         cordobaCardsLoader: () async => const <SoilCard>[],
+        sanLuisCardsLoader: () async => const <SoilCard>[],
       ),
     ),
   );

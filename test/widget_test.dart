@@ -2251,7 +2251,9 @@ void main() {
     await tester.enterText(find.byType(TextField).last, 'ju18');
     await tester.pumpAndSettle();
 
-    expect(find.text('Complejo Junín 18'), findsOneWidget);
+    // Unit results show the internal code next to the name so units that
+    // print the same symbol can be told apart.
+    expect(find.text('Complejo Junín 18 · Ju18'), findsOneWidget);
     expect(find.text('Ju18'), findsOneWidget);
     expect(
       tester.getTopLeft(find.text('Ju18')).dy,
@@ -2796,6 +2798,7 @@ void main() {
           ],
           santaFeCardsLoader: () async => const <SoilCard>[],
           cordobaCardsLoader: () async => const <SoilCard>[],
+          sanLuisCardsLoader: () async => const <SoilCard>[],
         ),
       ),
     );

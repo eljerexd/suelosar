@@ -6,10 +6,14 @@ class ParcelSoilComposition {
     required this.capabilityClass,
     required this.areaSquareMeters,
     required this.percentage,
+    this.unitIdentity = '',
   });
 
   final String featureId;
+  /// Símbolo visible; no sirve para agrupar unidades distintas.
   final String unitSymbol;
+  /// Identidad interna (`OBJECTID|SIMBC`) usada para agregar por unidad.
+  final String unitIdentity;
   final String dominantSoilSeries;
   final String capabilityClass;
   final double areaSquareMeters;
@@ -46,10 +50,12 @@ class ParcelSoilIntersection {
     required this.capabilityClass,
     required this.geometry,
     required this.areaSquareMeters,
+    this.unitIdentity = '',
   });
 
   final String featureId;
   final String unitSymbol;
+  final String unitIdentity;
   final String dominantSoilSeries;
   final String capabilityClass;
   final ParcelIntersectionGeometry geometry;

@@ -4,15 +4,49 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:math' as math;
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pmtiles/pmtiles.dart';
 import 'package:vector_tile/vector_tile.dart' as vector_tile;
 
+import '../constants/asset_paths.dart';
 import 'gis_feature.dart';
 import 'gis_layer.dart';
 import 'native_map_source.dart';
+
+/// PMTiles empaquetados como assets que se verifican con SHA-256 antes de
+/// considerarse válidos. Mapea el asset a su archivo de hash (sidecar).
+///
+/// Solo los archivos de esta lista cambian de comportamiento. Buenos Aires,
+/// Córdoba y Santa Fe no aparecen aquí y conservan la reutilización por
+/// tamaño de siempre, sin rehashear archivos grandes en cada arranque.
+const Map<String, String> integrityVerifiedAssets = {
+  AssetPaths.sanLuisGisPmTiles: AssetPaths.sanLuisGisPmTilesVersion,
+};
+
+/// Materializa un PMTiles empaquetado en el almacenamiento local y devuelve su
+/// ruta. Reutiliza la copia existente solo si es válida (ver
+/// [PmTilesGisRepository._prepareAssetArchive]).
+Future<File> materializeBundledPmtilesAsset({
+  required AssetBundle assetBundle,
+  required String assetPath,
+  required String versionAssetPath,
+  required Future<Directory> Function() supportDirectoryProvider,
+}) {
+  return PmTilesGisRepository._prepareAssetArchive(
+    assetBundle: assetBundle,
+    assetPath: assetPath,
+    versionAssetPath: versionAssetPath,
+    supportDirectoryProvider: supportDirectoryProvider,
+  );
+}
+
+Future<String> _fileSha256(File file) async {
+  final digest = await sha256.bind(file.openRead()).first;
+  return digest.toString();
+}
 
 /// Storage-independent access to spatial map tiles.
 abstract interface class GisRepository {
@@ -49,6 +83,7 @@ class PmTilesGisRepository
     required this._archiveFileResolver,
     required this.layerName,
     required this.maxCacheEntries,
+    this.validatesHitGeometry = false,
   });
 
   static const int defaultMaxCacheEntries = 128;
@@ -79,6 +114,7 @@ class PmTilesGisRepository
     AssetBundle? assetBundle,
     Future<Directory> Function()? supportDirectoryProvider,
     int maxCacheEntries = defaultMaxCacheEntries,
+    bool validatesHitGeometry = false,
   }) {
     if (maxCacheEntries <= 0) {
       throw ArgumentError.value(
@@ -100,12 +136,18 @@ class PmTilesGisRepository
       ),
       layerName: layerName,
       maxCacheEntries: maxCacheEntries,
+      validatesHitGeometry: validatesHitGeometry,
     );
   }
 
   final Future<File> Function() _archiveFileResolver;
   final String layerName;
   final int maxCacheEntries;
+
+  /// Whether MapLibre hit tests from this archive must be confirmed against
+  /// the feature geometry (see [GisNativeMapSource.validatesHitGeometry]).
+  /// Propagated unchanged by [getNativeMapSources]; false unless opted in.
+  final bool validatesHitGeometry;
 
   final LinkedHashMap<GisTileCoordinates, GisLayer> _tileCache =
       LinkedHashMap<GisTileCoordinates, GisLayer>();
@@ -237,6 +279,7 @@ class PmTilesGisRepository
         coverageId: '',
         layerName: layerName,
         archivePath: archiveFile.path,
+        validatesHitGeometry: validatesHitGeometry,
       ),
     ];
   }
@@ -319,10 +362,17 @@ class PmTilesGisRepository
       '${mapDirectory.path}${Platform.pathSeparator}'
       '$assetStem-$version.pmtiles',
     );
+    // Assets listed in [integrityVerifiedAssets] are verified against their
+    // SHA-256; others keep the original size-only reuse rule.
+    final verifyIntegrity = integrityVerifiedAssets.containsKey(assetPath);
+
     if (await target.exists()) {
-      if (await target.length() > 127) {
+      final sizeOk = await target.length() > 127;
+      if (sizeOk &&
+          (!verifyIntegrity || await _fileSha256(target) == version)) {
         return target;
       }
+      // A wrong-content or truncated copy under the right name is not valid.
       await target.delete();
     }
 
@@ -336,17 +386,40 @@ class PmTilesGisRepository
       data.offsetInBytes,
       data.lengthInBytes,
     );
-    final output = await temporary.open(mode: FileMode.write);
+    if (verifyIntegrity) {
+      // Refuse to materialize bytes that don't match the expected hash.
+      final actual = sha256.convert(bytes).toString();
+      if (actual != version) {
+        throw FormatException(
+          'Bundled PMTiles hash mismatch for $assetPath: '
+          'expected $version, got $actual.',
+        );
+      }
+    }
 
     try {
-      const chunkSize = 4 * 1024 * 1024;
-      for (var offset = 0; offset < bytes.length; offset += chunkSize) {
-        final end = math.min(offset + chunkSize, bytes.length);
-        await output.writeFrom(bytes, offset, end);
+      final output = await temporary.open(mode: FileMode.write);
+      try {
+        const chunkSize = 4 * 1024 * 1024;
+        for (var offset = 0; offset < bytes.length; offset += chunkSize) {
+          final end = math.min(offset + chunkSize, bytes.length);
+          await output.writeFrom(bytes, offset, end);
+        }
+        await output.flush();
+      } finally {
+        await output.close();
       }
-      await output.flush();
-    } finally {
-      await output.close();
+      if (verifyIntegrity && await _fileSha256(temporary) != version) {
+        throw const FileSystemException(
+          'Written PMTiles copy does not match its SHA-256.',
+        );
+      }
+    } catch (_) {
+      // Never leave a partial or corrupt temporary behind.
+      if (await temporary.exists()) {
+        await temporary.delete();
+      }
+      rethrow;
     }
 
     await temporary.rename(target.path);
@@ -397,9 +470,30 @@ class PmTilesGisRepository
 Future<bool> pmtilesAssetIsCachedLocally({
   required String assetPath,
   Future<Directory> Function()? supportDirectoryProvider,
+  AssetBundle? assetBundle,
 }) async {
   final directoryProvider =
       supportDirectoryProvider ?? getApplicationSupportDirectory;
+
+  // Bundled, integrity-verified assets are available only once they have
+  // really been materialized and verified on disk. Materializing here is what
+  // lets the coverage load: a bare "file exists" answer would never extract it.
+  final versionAssetPath = integrityVerifiedAssets[assetPath];
+  if (versionAssetPath != null) {
+    try {
+      await materializeBundledPmtilesAsset(
+        assetBundle: assetBundle ?? rootBundle,
+        assetPath: assetPath,
+        versionAssetPath: versionAssetPath,
+        supportDirectoryProvider: directoryProvider,
+      );
+      return true;
+    } catch (error) {
+      debugPrint('Bundled PMTiles not available ($assetPath): $error');
+      return false;
+    }
+  }
+
   final supportDirectory = await directoryProvider();
   final mapDirectory = Directory(
     '${supportDirectory.path}${Platform.pathSeparator}suelosar_maps',

@@ -16,15 +16,25 @@ class PdfSeriesRepository {
   }
 
   /// Finds the first indexed PDF matching [seriesName].
+  ///
+  /// Prefer [findPdfsForSeries] when the caller can show a choice: this
+  /// method hides ambiguity by returning only the first match.
   Future<String?> findPdfForSeries(String seriesName) async {
+    final matches = await findPdfsForSeries(seriesName);
+    return matches.isEmpty ? null : matches.first;
+  }
+
+  /// Every indexed PDF matching [seriesName], in sorted asset-path order.
+  /// Returns more than one entry when the bundle holds several documents
+  /// for the same series (e.g. `Cañada Seca.pdf` and `Cañada_Seca.pdf`).
+  Future<List<String>> findPdfsForSeries(String seriesName) async {
     final key = normalizeName(seriesName);
     if (key.isEmpty) {
-      return null;
+      return const [];
     }
 
     final index = await loadIndex();
-    final matches = index[key];
-    return matches == null || matches.isEmpty ? null : matches.first;
+    return index[key] ?? const [];
   }
 
   Future<Map<String, List<String>>> _buildIndex() async {
@@ -70,7 +80,9 @@ class PdfSeriesRepository {
       buffer.write(_accentReplacements[character] ?? character);
     }
 
-    return buffer.toString().replaceAll(RegExp(r'[\s_]+'), '_');
+    // Hyphens count as separators too: the profile PDFs are named with
+    // underscores (C_115_RP.pdf) while the series name is "C-115 RP".
+    return buffer.toString().replaceAll(RegExp(r'[\s_\-]+'), '_');
   }
 
   static const Map<String, String> _accentReplacements = {

@@ -58,6 +58,7 @@ Future<void> _pumpCatalog(
         soilMapsLoader: () async => _buenosAiresFixture(),
         santaFeCardsLoader: () async => _santaFeFixture(),
         cordobaCardsLoader: cordobaCardsLoader ?? () async => const [],
+        sanLuisCardsLoader: () async => const [],
       ),
     ),
   );
@@ -439,6 +440,7 @@ void main() {
             soilMapsLoader: () async => _buenosAiresFixture(),
             santaFeCardsLoader: () async => _santaFeFixture(),
             cordobaCardsLoader: () async => const [],
+            sanLuisCardsLoader: () async => const [],
           ),
         ),
       );

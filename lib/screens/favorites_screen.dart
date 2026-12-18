@@ -7,6 +7,7 @@ import '../models/soil_card.dart';
 import '../repositories/pdf_series_repository.dart';
 import '../repositories/santa_fe_series_repository.dart';
 import '../repositories/cordoba_series_repository.dart';
+import '../repositories/san_luis_sheets_repository.dart';
 import '../services/pdf_soil_sheet_favorites_service.dart';
 import 'pdf_viewer_screen.dart';
 import '../widgets/app_notification.dart';
@@ -26,6 +27,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       SantaFeSeriesRepository();
   final CordobaSeriesRepository _cordobaSeriesRepository =
       CordobaSeriesRepository();
+  final SanLuisSheetsRepository _sanLuisSheetsRepository =
+      SanLuisSheetsRepository();
   final PdfSoilSheetFavoritesService _favoritesService =
       PdfSoilSheetFavoritesService();
   List<PdfSoilSheetFavorite>? _favorites;
@@ -160,6 +163,34 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       return;
     }
 
+    if (savedIdentifier.startsWith(SoilCard.sanLuisFavoriteIdentifierPrefix)) {
+      final name = savedIdentifier.substring(
+        SoilCard.sanLuisFavoriteIdentifierPrefix.length,
+      );
+      final sheets = await _sanLuisSheetsRepository.loadAllSheets();
+      final pdfAsset = await _sanLuisSheetsRepository.pdfAsset;
+      final matches = sheets.where((sheet) => sheet.name == name);
+      final entry = matches.isEmpty ? null : matches.first;
+      if (!mounted) return;
+      if (entry == null) {
+        AppNotification.show(
+          context,
+          message: 'Memoria descriptiva no disponible.',
+          type: AppNotificationType.warning,
+        );
+        return;
+      }
+      await openLocalPdfViewer(
+        context,
+        title: favorite.title,
+        assetPath: pdfAsset,
+        unavailableMessage: 'Memoria descriptiva no disponible.',
+        initialPage: entry.startPage,
+        lastPage: entry.endPage,
+      );
+      return;
+    }
+
     if (savedIdentifier.startsWith(SoilCard.cordobaFavoriteIdentifierPrefix)) {
       final name = savedIdentifier.substring(
         SoilCard.cordobaFavoriteIdentifierPrefix.length,
@@ -186,11 +217,29 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       return;
     }
 
-    final assetPath = savedIdentifier.isNotEmpty
-        ? savedIdentifier.startsWith('assets/')
-              ? savedIdentifier
-              : 'assets/pdfs/$savedIdentifier'
-        : await _pdfSeriesRepository.findPdfForSeries(favorite.title);
+    String? assetPath;
+    if (savedIdentifier.isNotEmpty) {
+      assetPath = savedIdentifier.startsWith('assets/')
+          ? savedIdentifier
+          : 'assets/pdfs/$savedIdentifier';
+    } else {
+      // No saved document: the series may have several PDFs. Let the user
+      // pick instead of silently opening the first one.
+      final candidates = await _pdfSeriesRepository.findPdfsForSeries(
+        favorite.title,
+      );
+      if (!mounted) return;
+      if (candidates.length > 1) {
+        assetPath = await chooseSeriesPdf(
+          context,
+          seriesName: favorite.title,
+          assetPaths: candidates,
+        );
+        if (!mounted || assetPath == null) return;
+      } else {
+        assetPath = candidates.isEmpty ? null : candidates.first;
+      }
+    }
     if (!mounted) return;
     if (assetPath == null) {
       AppNotification.show(
@@ -218,6 +267,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
     for (final prefix in const [
       SoilCard.santaFeFavoriteIdentifierPrefix,
       SoilCard.cordobaFavoriteIdentifierPrefix,
+      SoilCard.sanLuisFavoriteIdentifierPrefix,
     ]) {
       if (identifier.startsWith(prefix)) {
         return identifier.substring(prefix.length);

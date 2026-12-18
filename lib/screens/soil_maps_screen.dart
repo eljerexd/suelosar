@@ -10,6 +10,7 @@ import '../models/soil_card.dart';
 import '../models/soil_map.dart';
 import '../repositories/santa_fe_series_repository.dart';
 import '../repositories/cordoba_series_repository.dart';
+import '../repositories/san_luis_sheets_repository.dart';
 import '../repositories/soil_map_repository.dart';
 import '../services/pdf_soil_sheet_favorites_service.dart';
 import '../utils/app_motion.dart';
@@ -23,6 +24,7 @@ class SoilMapsScreen extends StatefulWidget {
     this.soilMapsLoader,
     this.santaFeCardsLoader,
     this.cordobaCardsLoader,
+    this.sanLuisCardsLoader,
     super.key,
   });
 
@@ -35,6 +37,10 @@ class SoilMapsScreen extends StatefulWidget {
   /// Defaults to the real [SantaFeSeriesRepository]-backed catalog.
   final Future<List<SoilCard>> Function()? santaFeCardsLoader;
   final Future<List<SoilCard>> Function()? cordobaCardsLoader;
+
+  /// San Luis catalog loader (one card per hoja). Defaults to the real
+  /// [SanLuisSheetsRepository]-backed catalog; tests inject an empty list.
+  final Future<List<SoilCard>> Function()? sanLuisCardsLoader;
 
   @override
   State<SoilMapsScreen> createState() => _SoilMapsScreenState();
@@ -52,6 +58,7 @@ class _SoilMapsScreenState extends State<SoilMapsScreen> {
   Future<void> _favoriteToggleQueue = Future<void>.value();
   final Map<String, double> _favoriteAnimationStartValues = {};
   final Map<SoilCard, String> _searchNames = Map.identity();
+  final Set<String> _duplicatedTitles = {};
   final ValueNotifier<String> _searchQuery = ValueNotifier('');
   final ValueNotifier<SoilCardProvince?> _provinceFilter = ValueNotifier(null);
 
@@ -71,16 +78,36 @@ class _SoilMapsScreenState extends State<SoilMapsScreen> {
         );
     final santaFeCards = (widget.santaFeCardsLoader ?? _loadSantaFeCards)();
     final cordobaCards = (widget.cordobaCardsLoader ?? _loadCordobaCards)();
+    final sanLuisCards = (widget.sanLuisCardsLoader ?? _loadSanLuisCards)();
     final results = await Future.wait([
       buenosAiresCards,
       santaFeCards,
       cordobaCards,
+      sanLuisCards,
     ]);
-    final cards = [...results[0], ...results[1], ...results[2]]
+    final cards = [
+      ...results[0],
+      ...results[1],
+      ...results[2],
+      ...results[3],
+    ]
       ..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
     for (final card in cards) {
       _searchNames[card] = _normalizeForSearch(card.title);
     }
+    // Cards that share a title (e.g. two Buenos Aires documents for the same
+    // series) are told apart by their file name, so the list never shows two
+    // identical entries that open different PDFs.
+    final titleCounts = <String, int>{};
+    for (final card in cards) {
+      titleCounts.update(card.title, (n) => n + 1, ifAbsent: () => 1);
+    }
+    _duplicatedTitles
+      ..clear()
+      ..addAll({
+        for (final entry in titleCounts.entries)
+          if (entry.value > 1) entry.key,
+      });
     return cards;
   }
 
@@ -90,6 +117,15 @@ class _SoilMapsScreenState extends State<SoilMapsScreen> {
     final pdfAsset = await repository.pdfAsset;
     return [
       for (final entry in entries) SoilCard.santaFe(entry, pdfAsset: pdfAsset),
+    ];
+  }
+
+  static Future<List<SoilCard>> _loadSanLuisCards() async {
+    final repository = SanLuisSheetsRepository();
+    final entries = await repository.loadAllSheets();
+    final pdfAsset = await repository.pdfAsset;
+    return [
+      for (final entry in entries) SoilCard.sanLuis(entry, pdfAsset: pdfAsset),
     ];
   }
 
@@ -346,9 +382,15 @@ class _SoilMapsScreenState extends State<SoilMapsScreen> {
           style: Theme.of(context).textTheme.titleMedium
               ?.copyWith(fontWeight: FontWeight.w600),
         ),
-        subtitle: Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: _ProvinceTag(province: soilCard.province),
+        subtitle: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: _ProvinceTag(province: soilCard.province),
+            ),
+          ],
         ),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
@@ -604,6 +646,8 @@ String _provinceDisplayName(SoilCardProvince province) {
       return 'Santa Fe';
     case SoilCardProvince.cordoba:
       return 'Córdoba';
+    case SoilCardProvince.sanLuis:
+      return 'San Luis';
   }
 }
 
@@ -621,6 +665,8 @@ Color _provinceAccentColor(SoilCardProvince province) {
       return const Color(0xFF9C6B3F);
     case SoilCardProvince.cordoba:
       return const Color(0xFF765D83);
+    case SoilCardProvince.sanLuis:
+      return const Color(0xFF5E7D4E);
   }
 }
 

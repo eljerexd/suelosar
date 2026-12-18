@@ -680,6 +680,7 @@ String _cartographyProvinceDisplayName(String coverageId) {
     'buenos_aires' => 'Buenos Aires',
     'santa_fe' => 'Santa Fe',
     'cordoba' => 'Córdoba',
+    'san_luis' => 'San Luis',
     _ => coverageId,
   };
 }

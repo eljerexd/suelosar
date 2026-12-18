@@ -7,6 +7,7 @@ class GisNativeMapSource {
     required this.layerName,
     required this.archivePath,
     this.defaultCoverage = false,
+    this.validatesHitGeometry = false,
   });
 
   final String id;
@@ -14,6 +15,12 @@ class GisNativeMapSource {
   final String layerName;
   final String archivePath;
   final bool defaultCoverage;
+
+  /// When true, a native feature hit is accepted only if the touched
+  /// coordinate really belongs to the feature geometry, honouring inner rings
+  /// (see `soil_hit_geometry.dart`). Off by default: only sources that opt in
+  /// (currently San Luis) change behaviour.
+  final bool validatesHitGeometry;
 }
 
 /// Optional capability implemented by repositories backed by a local
