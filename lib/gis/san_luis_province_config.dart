@@ -1,10 +1,11 @@
 import 'package:latlong2/latlong.dart';
 
 import '../constants/asset_paths.dart';
+import '../repositories/san_luis_series_repository.dart';
 import 'gis_layer.dart';
-import 'gis_soil_series.dart';
 import 'native_map_source.dart';
 import 'province_config.dart';
+import 'san_luis_unit_composition_repository.dart';
 import 'series_resolver.dart';
 
 /// Configuración aislada de San Luis.
@@ -15,14 +16,13 @@ import 'series_resolver.dart';
 /// listados en el informe 10, sección 15.
 ///
 /// Decisiones de esta etapa:
-/// - Sin composición de series: `SERIE1..6` y `PORC1..6` no existen en la
-///   fuente. [SanLuisNoSeriesResolver] devuelve siempre `null`; no se inventan
-///   series ni porcentajes.
+/// - La composición de series no está en el PMTiles: se lee de un archivo
+///   aparte, por `HOJA` + `SIMBC` (ver [SanLuisUnitCompositionRepository]).
 /// - Atribución: INTA, Gobierno de la Provincia de San Luis. La respuesta
 ///   informal de contacto no constituye autorización institucional definitiva
 ///   sobre todos los documentos e imágenes.
-/// - Descarga bajo demanda: no hay destino de alojamiento definido. Por eso no
-///   se asigna `onDemandDelivery` y el PMTiles sigue siendo local.
+/// - Descarga bajo demanda: en Android el PMTiles va en el módulo
+///   `sanLuisPmtiles` (ver `SanLuisPmtilesDelivery`).
 /// - Validación de selección: [nativeSource] activa `validatesHitGeometry`
 ///   solo para San Luis.
 class SanLuisProvince {
@@ -59,16 +59,19 @@ class SanLuisProvince {
     pmtilesLayerName: AssetPaths.gisLayerName,
     initialCenter: center,
     defaultArchiveInfo: archiveInfo,
-    seriesResolver: const SanLuisNoSeriesResolver(),
+    seriesResolver: SanLuisSeriesResolver(SanLuisSeriesRepository()),
     seriesNameResolver: const IdentitySeriesNameResolver(),
+    preloadSeriesNames: SanLuisUnitCompositionRepository.shared.preload,
     downloadMetadata: ProvinceDownloadMetadata(
-      description: 'Cartografía de suelos y polígonos (sin composición de series)',
+      description: 'Cartografía de suelos y polígonos',
       coverage: 'Cobertura: Provincia de San Luis',
       sourceLines: const [
         'Fuente: INTA, Gobierno de la Provincia de San Luis',
-        'Composición de series: pendiente, la fuente no la incluye',
+        'Composición de series: Cartas de Suelos (INTA)',
       ],
     ),
+    pmtilesDownloadSizeBytes: 13189246,
+    downloadBannerAnchor: const LatLng(-33.75, -66.0),
   );
 
   /// Fuente nativa de MapLibre para el archivo local.
@@ -85,13 +88,4 @@ class SanLuisProvince {
       validatesHitGeometry: true,
     );
   }
-}
-
-/// Resolutor de series sin datos: San Luis no tiene composición de series en
-/// la fuente, así que nunca devuelve un PDF. Equivale a "composición pendiente".
-class SanLuisNoSeriesResolver implements SeriesResolver {
-  const SanLuisNoSeriesResolver();
-
-  @override
-  Future<SeriesPdfLocation?> resolve(GisSoilSeries series) async => null;
 }

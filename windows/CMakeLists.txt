@@ -147,6 +147,12 @@ install(FILES
   DESTINATION "${BUENOS_AIRES_PMTILES_DATA_DIR}"
   COMPONENT Runtime)
 
+set(SAN_LUIS_PMTILES_DATA_DIR "${INSTALL_BUNDLE_DATA_DIR}/san_luis_pmtiles")
+install(FILES
+  "${CMAKE_CURRENT_SOURCE_DIR}/../assets/maps/san_luis_soil_polygons.pmtiles"
+  DESTINATION "${SAN_LUIS_PMTILES_DATA_DIR}"
+  COMPONENT Runtime)
+
 set(CORDOBA_PMTILES_DATA_DIR "${INSTALL_BUNDLE_DATA_DIR}/cordoba_pmtiles")
 install(FILES
   "${CMAKE_CURRENT_SOURCE_DIR}/../assets/maps/cordoba_soil_polygons.pmtiles"

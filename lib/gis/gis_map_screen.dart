@@ -79,6 +79,8 @@ import 'multi_coverage_repository.dart';
 import 'pmtiles_delivery.dart';
 import 'province_config.dart';
 import 'san_luis_province_config.dart';
+import 'san_luis_unit_composition_repository.dart';
+import 'widgets/san_luis_unit_details.dart';
 import 'series_resolver.dart';
 import 'widgets/expandable_tools_fab.dart';
 import 'widgets/province_download_map_overlay.dart';
@@ -1239,7 +1241,7 @@ class _GisMapScreenState extends State<GisMapScreen>
                   : () {
                       final series = _resolveSeriesDisplayNames(
                         feature,
-                        GisSoilSeries.fromProperties(feature.properties),
+                        _seriesOf(feature),
                       );
                       setState(() => _toggleFavorite(feature, series));
                     },
@@ -3882,7 +3884,7 @@ class _GisMapScreenState extends State<GisMapScreen>
           final feature = polygon.feature;
           final series = _resolveSeriesDisplayNames(
             feature,
-            GisSoilSeries.fromProperties(feature.properties),
+            _seriesOf(feature),
           );
           final builder = builders.putIfAbsent(
             feature.id,
@@ -5070,10 +5072,15 @@ class _GisMapScreenState extends State<GisMapScreen>
       );
       // Shown name is the printed symbol; the dedupe key stays on SIMBC.
       final unitSymbol = unitDisplaySymbol(feature.properties);
-      final internalSymbol = feature.properties['SIMBC']?.toString().trim() ?? '';
+      final internalSymbol =
+          feature.properties['SIMBC']?.toString().trim() ?? '';
       final unitName = feature.properties['Nombre_UC']?.toString().trim() ?? '';
       final normalizedUnitSymbol = _normalizeSearchText(unitSymbol);
-      final unitKey = 'unit:${_normalizeSearchText(internalSymbol)}';
+      // San Luis repite códigos entre hojas y distingue mayúsculas.
+      final sheet = feature.properties['HOJA']?.toString().trim() ?? '';
+      final unitKey = sheet.isEmpty
+          ? 'unit:${_normalizeSearchText(internalSymbol)}'
+          : 'unit:$sheet|$internalSymbol';
       if (normalizedUnitSymbol.isNotEmpty &&
           internalSymbol.isNotEmpty &&
           !_soilSeriesSearchIndex.containsKey(unitKey)) {
@@ -5082,14 +5089,18 @@ class _GisMapScreenState extends State<GisMapScreen>
           normalizedName: normalizedUnitSymbol,
           // The internal code is shown too, so units that print the same
           // symbol (e.g. several "L" lagoons) can be told apart.
-          subtitle: [unitName, internalSymbol]
-                  .where((part) => part.isNotEmpty)
-                  .join(' · ')
-                  .isEmpty
+          subtitle:
+              [
+                unitName,
+                internalSymbol,
+                sheet,
+              ].where((part) => part.isNotEmpty).join(' · ').isEmpty
               ? 'Unidad de suelo'
-              : [unitName, internalSymbol]
-                  .where((part) => part.isNotEmpty)
-                  .join(' · '),
+              : [
+                  unitName,
+                  internalSymbol,
+                  sheet,
+                ].where((part) => part.isNotEmpty).join(' · '),
           type: _MapSearchEntryType.unitSymbol,
           feature: searchFeature,
           center: polygon.bounds.center,
@@ -5111,10 +5122,7 @@ class _GisMapScreenState extends State<GisMapScreen>
         );
       }
 
-      final series = _resolveSeriesDisplayNames(
-        feature,
-        GisSoilSeries.fromProperties(feature.properties),
-      );
+      final series = _resolveSeriesDisplayNames(feature, _seriesOf(feature));
       for (final soilSeries in series) {
         final normalizedName = _normalizeSearchText(soilSeries.name);
         final seriesKey = 'series:$normalizedName';
@@ -5945,11 +5953,16 @@ class _GisMapScreenState extends State<GisMapScreen>
     GisFeature selectedFeature,
   ) async {
     var feature = selectedFeature;
+    if (_coverageForFeature(feature).id == SanLuisProvince.id) {
+      await SanLuisUnitCompositionRepository.shared.preload();
+      if (!mounted) return;
+    }
+    final sanLuisUnit = SanLuisUnitCompositionRepository.shared.unitFor(
+      feature.properties,
+    );
     final isCordoba =
         _coverageForFeature(feature).id == ProvinceConfig.cordoba.id;
-    var seriesComposition = CordobaSeriesCompositionResult(
-      GisSoilSeries.fromProperties(feature.properties),
-    );
+    var seriesComposition = CordobaSeriesCompositionResult(_seriesOf(feature));
     final isBuenosAires =
         _coverageForFeature(feature).id == ProvinceConfig.buenosAires.id;
     if (isBuenosAires) {
@@ -5972,7 +5985,7 @@ class _GisMapScreenState extends State<GisMapScreen>
       }
       if (!mounted) return;
 
-      final sourceSeries = GisSoilSeries.fromProperties(feature.properties);
+      final sourceSeries = _seriesOf(feature);
       if (_cordobaSeriesPercentageRepository.mayHaveSupplement(feature)) {
         try {
           seriesComposition = await _cordobaSeriesPercentageRepository
@@ -5995,7 +6008,7 @@ class _GisMapScreenState extends State<GisMapScreen>
     // and `series` stay the same length/order (one maps onto the other
     // element-by-element), so `matches[index]` still lines up with
     // `series[index]` wherever they're both used below.
-    final rawSeries = GisSoilSeries.fromProperties(feature.properties);
+    final rawSeries = _seriesOf(feature);
     final series = _resolveSeriesDisplayNames(
       feature,
       seriesComposition.applyTo(rawSeries),
@@ -6067,13 +6080,15 @@ class _GisMapScreenState extends State<GisMapScreen>
                 _BottomSheetSection(
                   title: 'Información general',
                   children: [
-                    _InfoRow(
-                      label: 'Símbolo',
-                      value: _readUnitSymbol(feature),
-                    ),
+                    if (sanLuisUnit != null)
+                      _InfoRow(label: 'Hoja', value: sanLuisUnit.sheet),
+                    _InfoRow(label: 'Símbolo', value: _readUnitSymbol(feature)),
                     _InfoRow(
                       label: 'Tipo',
-                      value: _readAttribute(feature, 'TIPO'),
+                      value:
+                          sanLuisUnit != null && sanLuisUnit.unitType.isNotEmpty
+                          ? sanLuisUnit.unitType
+                          : _readAttribute(feature, 'TIPO'),
                     ),
                     _InfoRow(
                       label: 'Capacidad de uso',
@@ -6131,18 +6146,25 @@ class _GisMapScreenState extends State<GisMapScreen>
                       ],
                     ],
                   ),
-                _BottomSheetSection(
-                  title: 'Paisaje',
-                  children: [
-                    _LandscapeDescription(
-                      value: _readAttribute(feature, 'PAISAJE'),
-                    ),
-                  ],
-                ),
+                // San Luis muestra el paisaje del libro, y lo oculta en las
+                // unidades cuya descripción todavía no fue cargada.
+                if (sanLuisUnit == null || sanLuisUnit.landscape.isNotEmpty)
+                  _BottomSheetSection(
+                    title: 'Paisaje',
+                    children: [
+                      _LandscapeDescription(
+                        value:
+                            sanLuisUnit?.landscape ??
+                            _readAttribute(feature, 'PAISAJE'),
+                      ),
+                    ],
+                  ),
                 _BottomSheetSection(
                   title: 'Series de suelo',
                   children: [
-                    if (series.isEmpty)
+                    if (sanLuisUnit != null)
+                      SanLuisUnitDetails(unit: sanLuisUnit),
+                    if (series.isEmpty && sanLuisUnit == null)
                       const Padding(
                         padding: EdgeInsets.symmetric(vertical: 8),
                         child: Text('No hay series disponibles.'),
@@ -6165,9 +6187,14 @@ class _GisMapScreenState extends State<GisMapScreen>
                   title: 'Memorias descriptivas',
                   children: [
                     if (series.isEmpty)
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 8),
-                        child: Text('No hay series disponibles.'),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        child: Text(
+                          sanLuisUnit == null
+                              ? 'No hay series disponibles.'
+                              : 'No hay una ficha individual de serie para '
+                                    'esta unidad.',
+                        ),
                       ),
                     if (series.isNotEmpty)
                       FutureBuilder<List<SeriesPdfLocation?>>(
@@ -8581,6 +8608,14 @@ class _DesktopContextPanel extends StatelessWidget {
   }
 }
 
+/// Las series de un polígono. San Luis no las trae en sus atributos: salen de
+/// su archivo de composición. El resto lee `SERIE1..6` como siempre.
+List<GisSoilSeries> _seriesOf(GisFeature feature) =>
+    SanLuisUnitCompositionRepository.shared
+        .unitFor(feature.properties)
+        ?.series ??
+    GisSoilSeries.fromProperties(feature.properties);
+
 /// Top-level twin of `_GisMapScreenState._resolveSeriesDisplayNames` — for
 /// the standalone widget classes below that receive a resolver directly
 /// (via a `seriesNameResolverForFeature` callback) instead of reading
@@ -8598,6 +8633,7 @@ List<GisSoilSeries> _applySeriesNameResolver(
           percentage: soilSeries.percentage,
           phase: soilSeries.phase,
           position: soilSeries.position,
+          seriesId: soilSeries.seriesId,
         ),
       )
       .toList(growable: false);
@@ -8712,7 +8748,7 @@ class _DesktopMapInformationPanel extends StatelessWidget {
     final title = switch ((feature, measurement, marker)) {
       (final GisFeature value, _, _) =>
         _applySeriesNameResolver(
-              GisSoilSeries.fromProperties(value.properties),
+              _seriesOf(value),
               seriesNameResolverForFeature(value),
             ).firstOrNull?.name ??
             _featureValue(value, 'Nombre_UC'),
@@ -10840,7 +10876,7 @@ class _SelectionPreviewCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final series = _applySeriesNameResolver(
-      GisSoilSeries.fromProperties(feature.properties),
+      _seriesOf(feature),
       seriesNameResolverForFeature(feature),
     );
     final seriesName = series.isEmpty ? 'Serie sin datos' : series.first.name;
@@ -11274,6 +11310,7 @@ String _provinceDisplayName(String coverageId) {
     'santa_fe' => 'Santa Fe',
     'buenos_aires' => 'Buenos Aires',
     'cordoba' => 'Córdoba',
+    'san_luis' => 'San Luis',
     _ => coverageId,
   };
 }

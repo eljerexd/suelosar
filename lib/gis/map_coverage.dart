@@ -1,5 +1,6 @@
 import 'buenos_aires_pmtiles_delivery.dart';
 import 'cordoba_pmtiles_delivery.dart';
+import 'san_luis_pmtiles_delivery.dart';
 import 'pmtiles_delivery.dart';
 import 'province_config.dart';
 import 'santa_fe_pmtiles_delivery.dart';
@@ -114,8 +115,8 @@ class MapCoverage {
   /// Every coverage registered so far. Buenos Aires stays first — several
   /// call sites treat the first entry as the default/initial coverage
   /// (Fase 6 Parte 8: the app must keep opening on Buenos Aires).
-  /// San Luis: archivo PMTiles incluido en los assets (sin entrega bajo
-  /// demanda todavía). Límites leídos del encabezado PMTiles.
+  /// San Luis: entrega bajo demanda en Android, como las demás provincias.
+  /// Límites leídos del encabezado PMTiles.
   static final MapCoverage sanLuis = MapCoverage(
     config: SanLuisProvince.config,
     bounds: const GeoBounds(
@@ -124,6 +125,7 @@ class MapCoverage {
       minLongitude: SanLuisProvince.minLongitude,
       maxLongitude: SanLuisProvince.maxLongitude,
     ),
+    onDemandDelivery: SanLuisPmtilesDelivery.instance,
   );
 
   /// Orden: Buenos Aires va primero y es la cobertura predeterminada

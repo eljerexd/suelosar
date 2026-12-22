@@ -1,5 +1,6 @@
 import '../repositories/pdf_series_repository.dart';
 import '../repositories/cordoba_series_repository.dart';
+import '../repositories/san_luis_series_repository.dart';
 import '../repositories/santa_fe_series_repository.dart';
 import 'gis_soil_series.dart';
 
@@ -149,6 +150,26 @@ class CordobaSeriesResolver implements SeriesResolver {
   Future<SeriesPdfLocation?> resolve(GisSoilSeries series) async {
     final entry = await _repository.findByName(series.name);
     if (entry == null) return null;
+    return SeriesPdfLocation(
+      assetPath: await _repository.pdfAsset,
+      startPage: entry.startPage,
+      endPage: entry.endPage,
+    );
+  }
+}
+
+/// San Luis resuelve por ID interno (nunca por nombre ni por símbolo, que se
+/// repiten). Sin PDF en la aplicación no ofrece ninguna ficha.
+class SanLuisSeriesResolver implements SeriesResolver {
+  SanLuisSeriesResolver(this._repository);
+
+  final SanLuisSeriesRepository _repository;
+
+  @override
+  Future<SeriesPdfLocation?> resolve(GisSoilSeries series) async {
+    if (series.seriesId.isEmpty) return null;
+    final entry = await _repository.findById(series.seriesId);
+    if (entry == null || !await _repository.isPdfBundled()) return null;
     return SeriesPdfLocation(
       assetPath: await _repository.pdfAsset,
       startPage: entry.startPage,

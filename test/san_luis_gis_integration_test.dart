@@ -9,6 +9,8 @@ import 'package:suelosar/gis/gis_soil_series.dart';
 import 'package:suelosar/gis/map_coverage.dart';
 import 'package:suelosar/gis/multi_coverage_repository.dart';
 import 'package:suelosar/gis/san_luis_province_config.dart';
+import 'package:suelosar/gis/series_resolver.dart';
+import 'package:suelosar/repositories/san_luis_series_repository.dart';
 
 /// Integración de San Luis con el flujo GIS usando el asset real de
 /// `rootBundle`. Ninguna prueba compila binarios ni ejecuta el mapa nativo:
@@ -156,8 +158,8 @@ void main() {
       expect(series, isEmpty);
     });
 
-    test('8b. el resolutor de San Luis no encuentra PDF para ninguna serie', () async {
-      const resolver = SanLuisNoSeriesResolver();
+    test('8b. sin ID interno el resolutor de San Luis no ofrece PDF', () async {
+      final resolver = SanLuisSeriesResolver(SanLuisSeriesRepository());
       final location = await resolver.resolve(
         GisSoilSeries.fromProperties({'SERIE1': 'Cualquiera'}).single,
       );

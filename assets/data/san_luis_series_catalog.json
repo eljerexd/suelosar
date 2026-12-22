@@ -1,0 +1,429 @@
+{
+ "version": 1,
+ "province": "san_luis",
+ "pdfAsset": "assets/pdfs_san_luis/san_luis_series.pdf",
+ "pdfStatus": "review",
+ "totalPages": 144,
+ "series": {
+  "SL-01": {
+   "name": "Alto Negro",
+   "symbol": "AN",
+   "startPage": 1,
+   "endPage": 2
+  },
+  "SL-02": {
+   "name": "Alto Tavira",
+   "symbol": "AT",
+   "startPage": 3,
+   "endPage": 4
+  },
+  "SL-03": {
+   "name": "Anchorena",
+   "symbol": "An",
+   "startPage": 5,
+   "endPage": 6
+  },
+  "SL-04": {
+   "name": "Arizona",
+   "symbol": "Az (y AZ var. petrocálcica)/Az",
+   "startPage": 7,
+   "endPage": 9
+  },
+  "SL-05": {
+   "name": "Balde de Azcurra",
+   "symbol": "BA",
+   "startPage": 10,
+   "endPage": 11
+  },
+  "SL-06": {
+   "name": "Balde de Escudero",
+   "symbol": "BEs",
+   "startPage": 12,
+   "endPage": 13
+  },
+  "SL-07": {
+   "name": "Balde Nuevo",
+   "symbol": "BN",
+   "startPage": 14,
+   "endPage": 15
+  },
+  "SL-08": {
+   "name": "Balzora",
+   "symbol": "Baz",
+   "startPage": 16,
+   "endPage": 17
+  },
+  "SL-09": {
+   "name": "Batavia",
+   "symbol": "Ba",
+   "startPage": 18,
+   "endPage": 19
+  },
+  "SL-10": {
+   "name": "Bella Vista",
+   "symbol": "BV",
+   "startPage": 20,
+   "endPage": 21
+  },
+  "SL-11": {
+   "name": "Buena Esperanza",
+   "symbol": "BE",
+   "startPage": 22,
+   "endPage": 23
+  },
+  "SL-12": {
+   "name": "Candelaria",
+   "symbol": "Cd",
+   "startPage": 24,
+   "endPage": 25
+  },
+  "SL-13": {
+   "name": "Comandante Granville",
+   "symbol": "CG",
+   "startPage": 26,
+   "endPage": 27
+  },
+  "SL-14": {
+   "name": "Cortaderas",
+   "symbol": "Ct",
+   "startPage": 28,
+   "endPage": 29
+  },
+  "SL-15": {
+   "name": "Cramer",
+   "symbol": "Cr",
+   "startPage": 30,
+   "endPage": 31
+  },
+  "SL-16": {
+   "name": "El Espinillo",
+   "symbol": "EE",
+   "startPage": 32,
+   "endPage": 33
+  },
+  "SL-17": {
+   "name": "El Medanito",
+   "symbol": "EM",
+   "startPage": 34,
+   "endPage": 35
+  },
+  "SL-18": {
+   "name": "El Portezuelo",
+   "symbol": "EP",
+   "startPage": 36,
+   "endPage": 37
+  },
+  "SL-19": {
+   "name": "El Ramblón",
+   "symbol": "ER",
+   "startPage": 38,
+   "endPage": 39
+  },
+  "SL-20": {
+   "name": "Estación Balde",
+   "symbol": "EB",
+   "startPage": 40,
+   "endPage": 41
+  },
+  "SL-21": {
+   "name": "Estación Chosmes",
+   "symbol": "Cho",
+   "startPage": 42,
+   "endPage": 43
+  },
+  "SL-22": {
+   "name": "Estancia el Quebrachal",
+   "symbol": "EQ",
+   "startPage": 44,
+   "endPage": 45
+  },
+  "SL-23": {
+   "name": "Estancia la Felicidad",
+   "symbol": "LF",
+   "startPage": 46,
+   "endPage": 47
+  },
+  "SL-24": {
+   "name": "Estancia la Guardia",
+   "symbol": "LG",
+   "startPage": 48,
+   "endPage": 49
+  },
+  "SL-25": {
+   "name": "Estancia la Petra",
+   "symbol": "LP",
+   "startPage": 50,
+   "endPage": 51
+  },
+  "SL-26": {
+   "name": "Estancia la Unión",
+   "symbol": "LU",
+   "startPage": 52,
+   "endPage": 53
+  },
+  "SL-27": {
+   "name": "Estancia los Puquios",
+   "symbol": "LPu",
+   "startPage": 54,
+   "endPage": 55
+  },
+  "SL-28": {
+   "name": "Estancia Santo Domingo",
+   "symbol": "SD",
+   "startPage": 56,
+   "endPage": 57
+  },
+  "SL-29": {
+   "name": "Fraga",
+   "symbol": "Fg",
+   "startPage": 58,
+   "endPage": 59
+  },
+  "SL-30": {
+   "name": "Guanaco Pampa",
+   "symbol": "GP",
+   "startPage": 60,
+   "endPage": 61
+  },
+  "SL-31": {
+   "name": "Hualtarán",
+   "symbol": "Hua",
+   "startPage": 62,
+   "endPage": 63
+  },
+  "SL-32": {
+   "name": "Ingeniero Foster",
+   "symbol": "IF",
+   "startPage": 64,
+   "endPage": 65
+  },
+  "SL-33": {
+   "name": "La Bajada",
+   "symbol": "LB",
+   "startPage": 66,
+   "endPage": 67
+  },
+  "SL-34": {
+   "name": "La Botija",
+   "symbol": "Lbo",
+   "startPage": 68,
+   "endPage": 69
+  },
+  "SL-35": {
+   "name": "La Florida",
+   "symbol": "LFd",
+   "startPage": 70,
+   "endPage": 71
+  },
+  "SL-36": {
+   "name": "La Toma",
+   "symbol": "LT",
+   "startPage": 72,
+   "endPage": 73
+  },
+  "SL-37": {
+   "name": "La Verde",
+   "symbol": "LV",
+   "startPage": 74,
+   "endPage": 76
+  },
+  "SL-38": {
+   "name": "Las Cañadas",
+   "symbol": "LC",
+   "startPage": 77,
+   "endPage": 78
+  },
+  "SL-39": {
+   "name": "Las Liebres",
+   "symbol": "LLb",
+   "startPage": 79,
+   "endPage": 80
+  },
+  "SL-40": {
+   "name": "Lomas Blancas",
+   "symbol": "LBS",
+   "startPage": 81,
+   "endPage": 82
+  },
+  "SL-41": {
+   "name": "Lomita Turnasta",
+   "symbol": "LTu",
+   "startPage": 83,
+   "endPage": 84
+  },
+  "SL-42": {
+   "name": "Los Morteritos",
+   "symbol": "LM",
+   "startPage": 85,
+   "endPage": 86
+  },
+  "SL-43": {
+   "name": "Monte Verde",
+   "symbol": "MV",
+   "startPage": 87,
+   "endPage": 88
+  },
+  "SL-44": {
+   "name": "Nahuel Mapa",
+   "symbol": "Na",
+   "startPage": 89,
+   "endPage": 91
+  },
+  "SL-45": {
+   "name": "Naschel",
+   "symbol": "Ns",
+   "startPage": 92,
+   "endPage": 93
+  },
+  "SL-46": {
+   "name": "Nogolí",
+   "symbol": "Ng",
+   "startPage": 94,
+   "endPage": 95
+  },
+  "SL-47": {
+   "name": "Pampa de Contreras",
+   "symbol": "PC",
+   "startPage": 96,
+   "endPage": 97
+  },
+  "SL-48": {
+   "name": "Pampa de San Martin",
+   "symbol": "PSM",
+   "startPage": 98,
+   "endPage": 99
+  },
+  "SL-49": {
+   "name": "Paradero las Vizcacheras",
+   "symbol": "PV",
+   "startPage": 100,
+   "endPage": 101
+  },
+  "SL-50": {
+   "name": "Piedra del Agua",
+   "symbol": "PA",
+   "startPage": 102,
+   "endPage": 103
+  },
+  "SL-51": {
+   "name": "Pozo Cavado",
+   "symbol": "PCv",
+   "startPage": 104,
+   "endPage": 105
+  },
+  "SL-52": {
+   "name": "Quines",
+   "symbol": "Qn",
+   "startPage": 106,
+   "endPage": 107
+  },
+  "SL-53": {
+   "name": "Río Salado",
+   "symbol": "RS",
+   "startPage": 108,
+   "endPage": 109
+  },
+  "SL-54": {
+   "name": "San Felipe",
+   "symbol": "SF",
+   "startPage": 110,
+   "endPage": 111
+  },
+  "SL-55": {
+   "name": "San Luis",
+   "symbol": "SL",
+   "startPage": 112,
+   "endPage": 113
+  },
+  "SL-56": {
+   "name": "San Pedro",
+   "symbol": "SP",
+   "startPage": 114,
+   "endPage": 115
+  },
+  "SL-57": {
+   "name": "Santa Martina",
+   "symbol": "SM",
+   "startPage": 116,
+   "endPage": 117
+  },
+  "SL-58": {
+   "name": "Santa Rosa de Cantantal",
+   "symbol": "SRC",
+   "startPage": 118,
+   "endPage": 119
+  },
+  "SL-59": {
+   "name": "Santa Rosa del Conlara",
+   "symbol": "SRC",
+   "startPage": 120,
+   "endPage": 121
+  },
+  "SL-60": {
+   "name": "Soven",
+   "symbol": "Me",
+   "startPage": 122,
+   "endPage": 123
+  },
+  "SL-61": {
+   "name": "Taruca Pampa",
+   "symbol": "TP",
+   "startPage": 124,
+   "endPage": 125
+  },
+  "SL-62": {
+   "name": "Varela",
+   "symbol": "Va",
+   "startPage": 126,
+   "endPage": 127
+  },
+  "SL-63": {
+   "name": "Villa Larca",
+   "symbol": "VL",
+   "startPage": 128,
+   "endPage": 129
+  },
+  "SL-64": {
+   "name": "Villa Mercedes",
+   "symbol": "VM",
+   "startPage": 130,
+   "endPage": 131
+  },
+  "SL-65": {
+   "name": "Villa Reynolds",
+   "symbol": "VR",
+   "startPage": 132,
+   "endPage": 134
+  },
+  "SL-66": {
+   "name": "Beazley",
+   "symbol": "Bz",
+   "startPage": 135,
+   "endPage": 136
+  },
+  "SL-67": {
+   "name": "Donado",
+   "symbol": "Do",
+   "startPage": 137,
+   "endPage": 138
+  },
+  "SL-68": {
+   "name": "El Chorrillo",
+   "symbol": "ECh",
+   "startPage": 139,
+   "endPage": 140
+  },
+  "SL-69": {
+   "name": "Estación Jarilla",
+   "symbol": "EJ",
+   "startPage": 141,
+   "endPage": 142
+  },
+  "SL-70": {
+   "name": "Estación Mosmota",
+   "symbol": "Mo",
+   "startPage": 143,
+   "endPage": 144
+  }
+ }
+}

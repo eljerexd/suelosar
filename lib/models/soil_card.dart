@@ -1,7 +1,7 @@
 import '../gis/series_resolver.dart' show SeriesPdfLocation;
 import '../repositories/santa_fe_series_repository.dart';
 import '../repositories/cordoba_series_repository.dart';
-import '../repositories/san_luis_sheets_repository.dart';
+import '../repositories/san_luis_series_repository.dart';
 import 'soil_map.dart';
 
 /// Which province a [SoilCard] belongs to. Purely a catalog label for the
@@ -49,6 +49,7 @@ class SoilCard {
   static const String santaFeFavoriteIdentifierPrefix = 'santa_fe:';
   static const String cordobaFavoriteIdentifierPrefix = 'cordoba:';
   static const String sanLuisFavoriteIdentifierPrefix = 'san_luis:';
+  static const String sanLuisSeriesFavoriteIdentifierPrefix = 'san_luis_serie:';
 
   factory SoilCard.buenosAires(SoilMap soilMap) => SoilCard(
     title: soilMap.name,
@@ -71,15 +72,14 @@ class SoilCard {
     ),
   );
 
-  /// San Luis catalog card: one per hoja, pointing at its page range inside
-  /// the consolidated San Luis PDF. Title is the hoja name from the index.
-  factory SoilCard.sanLuis(
-    SanLuisSheetEntry entry, {
+  /// Ficha de una serie de San Luis, identificada por su ID interno.
+  factory SoilCard.sanLuisSeries(
+    SanLuisSeriesEntry entry, {
     required String pdfAsset,
   }) => SoilCard(
     title: entry.name,
     province: SoilCardProvince.sanLuis,
-    favoriteIdentifier: '$sanLuisFavoriteIdentifierPrefix${entry.name}',
+    favoriteIdentifier: '$sanLuisSeriesFavoriteIdentifierPrefix${entry.id}',
     location: SeriesPdfLocation(
       assetPath: pdfAsset,
       startPage: entry.startPage,

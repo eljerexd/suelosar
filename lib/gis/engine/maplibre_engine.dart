@@ -93,6 +93,7 @@ class MapLibreEngine implements SoilMapEngine {
     'buenos_aires': 'suelosar-administrative-boundaries-buenos-aires',
     'santa_fe': 'suelosar-administrative-boundaries-santa-fe',
     'cordoba': 'suelosar-administrative-boundaries-cordoba',
+    'san_luis': 'suelosar-administrative-boundaries-san-luis',
   };
   static const String _personalMarkerSourceId =
       'suelosar-personal-marker-source';

@@ -6,8 +6,8 @@ import '../models/pdf_soil_sheet_favorite.dart';
 import '../models/soil_card.dart';
 import '../repositories/pdf_series_repository.dart';
 import '../repositories/santa_fe_series_repository.dart';
+import '../repositories/san_luis_series_repository.dart';
 import '../repositories/cordoba_series_repository.dart';
-import '../repositories/san_luis_sheets_repository.dart';
 import '../services/pdf_soil_sheet_favorites_service.dart';
 import 'pdf_viewer_screen.dart';
 import '../widgets/app_notification.dart';
@@ -27,8 +27,6 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       SantaFeSeriesRepository();
   final CordobaSeriesRepository _cordobaSeriesRepository =
       CordobaSeriesRepository();
-  final SanLuisSheetsRepository _sanLuisSheetsRepository =
-      SanLuisSheetsRepository();
   final PdfSoilSheetFavoritesService _favoritesService =
       PdfSoilSheetFavoritesService();
   List<PdfSoilSheetFavorite>? _favorites;
@@ -163,16 +161,19 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       return;
     }
 
-    if (savedIdentifier.startsWith(SoilCard.sanLuisFavoriteIdentifierPrefix)) {
-      final name = savedIdentifier.substring(
-        SoilCard.sanLuisFavoriteIdentifierPrefix.length,
+    if (savedIdentifier.startsWith(
+      SoilCard.sanLuisSeriesFavoriteIdentifierPrefix,
+    )) {
+      final repository = SanLuisSeriesRepository();
+      final entry = await repository.findById(
+        savedIdentifier.substring(
+          SoilCard.sanLuisSeriesFavoriteIdentifierPrefix.length,
+        ),
       );
-      final sheets = await _sanLuisSheetsRepository.loadAllSheets();
-      final pdfAsset = await _sanLuisSheetsRepository.pdfAsset;
-      final matches = sheets.where((sheet) => sheet.name == name);
-      final entry = matches.isEmpty ? null : matches.first;
+      final available = entry != null && await repository.isPdfBundled();
+      final pdfAsset = await repository.pdfAsset;
       if (!mounted) return;
-      if (entry == null) {
+      if (!available) {
         AppNotification.show(
           context,
           message: 'Memoria descriptiva no disponible.',
@@ -187,6 +188,16 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         unavailableMessage: 'Memoria descriptiva no disponible.',
         initialPage: entry.startPage,
         lastPage: entry.endPage,
+      );
+      return;
+    }
+
+    // Favoritos de las cartas completas por hoja, que ya no se distribuyen.
+    if (savedIdentifier.startsWith(SoilCard.sanLuisFavoriteIdentifierPrefix)) {
+      AppNotification.show(
+        context,
+        message: 'Memoria descriptiva no disponible.',
+        type: AppNotificationType.warning,
       );
       return;
     }
@@ -268,6 +279,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       SoilCard.santaFeFavoriteIdentifierPrefix,
       SoilCard.cordobaFavoriteIdentifierPrefix,
       SoilCard.sanLuisFavoriteIdentifierPrefix,
+      SoilCard.sanLuisSeriesFavoriteIdentifierPrefix,
     ]) {
       if (identifier.startsWith(prefix)) {
         return identifier.substring(prefix.length);

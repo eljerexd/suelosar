@@ -5,12 +5,16 @@ class GisSoilSeries {
     required this.percentage,
     this.phase = '',
     this.position = 0,
+    this.seriesId = '',
   });
 
   final String name;
   final String percentage;
   final String phase;
   final int position;
+
+  /// ID interno de la serie. Solo San Luis lo informa.
+  final String seriesId;
 
   String get displayLabel {
     if (percentage.isEmpty) {

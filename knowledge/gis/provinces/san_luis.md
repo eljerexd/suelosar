@@ -11,7 +11,7 @@
 | Archivo | `assets/maps/san_luis_soil_polygons.pmtiles`, capa `soil_polygons`. |
 | Clave estable | `hoja\|ogc_fid` (comentario de `asset_paths.dart`). |
 | Atributos de serie en el PMTiles | `SERIE1–6` y `PORC1–6` declarados; vacíos en las estadísticas revisadas. |
-| Distribución | Asset base; sin entrega bajo demanda. |
+| Distribución | Módulo bajo demanda `sanLuisPmtiles` en el AAB (los APK lo llevan dentro, como las demás); Windows, `data/san_luis_pmtiles/`. |
 | Mapa de referencia | `tool/build_san_luis_reference_map.dart` (IGN WFS y GeoRef). |
 | Selección | Validada contra la geometría (`validatesHitGeometry`). |
 | Tests | `test/san_luis_*_test.dart`, `test/map_coverage_san_luis_test.dart`. |

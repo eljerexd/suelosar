@@ -44,10 +44,10 @@ class AssetPaths {
   static const String santaFeAgronomicReferenceMap =
       'assets/maps/agronomic_reference_map_santa_fe.json';
 
-  static const String sanLuisSheetsIndex =
-      'assets/data/san_luis_series_index.json';
-  static const String sanLuisSheetsPdf =
-      'assets/pdfs_san_luis/san_luis_soil_sheets.pdf';
+  static const String sanLuisUnitComposition =
+      'assets/data/san_luis_unit_composition.json';
+  static const String sanLuisSeriesCatalog =
+      'assets/data/san_luis_series_catalog.json';
 
   static const String cordobaSeriesIndex =
       'assets/data/cordoba_series_index.json';

@@ -6,6 +6,8 @@ import 'package:suelosar/constants/asset_paths.dart';
 import 'package:suelosar/gis/gis_soil_series.dart';
 import 'package:suelosar/gis/native_map_source.dart';
 import 'package:suelosar/gis/san_luis_province_config.dart';
+import 'package:suelosar/gis/series_resolver.dart';
+import 'package:suelosar/repositories/san_luis_series_repository.dart';
 
 void main() {
   group('Configuración aislada de San Luis (sin registrar)', () {
@@ -57,22 +59,22 @@ void main() {
       }
     });
 
-    test('la configuración no tiene entrega bajo demanda ni destino de descarga', () {
-      expect(SanLuisProvince.config.pmtilesDownloadSizeBytes, isNull);
+    test('la configuración declara el tamaño de la descarga bajo demanda', () {
+      expect(SanLuisProvince.config.pmtilesDownloadSizeBytes, 13189246);
       expect(SanLuisProvince.config.id, 'san_luis');
     });
 
-    test('la atribución cita INTA y deja la composición de series pendiente', () {
+    test('la atribución cita INTA y las Cartas de Suelos', () {
       final lines = SanLuisProvince.config.downloadMetadata.sourceLines;
       expect(
         lines.any((line) => line.contains('INTA') && line.contains('San Luis')),
         isTrue,
       );
-      expect(lines.any((line) => line.contains('pendiente')), isTrue);
+      expect(lines.any((line) => line.contains('Cartas de Suelos')), isTrue);
     });
 
-    test('el resolutor de series nunca inventa un PDF', () async {
-      const resolver = SanLuisNoSeriesResolver();
+    test('sin ID interno el resolutor nunca ofrece un PDF', () async {
+      final resolver = SanLuisSeriesResolver(SanLuisSeriesRepository());
       for (final name in ['Cañada Seca', 'Bz2', '']) {
         final location = await resolver.resolve(
           GisSoilSeries(name: name, percentage: ''),

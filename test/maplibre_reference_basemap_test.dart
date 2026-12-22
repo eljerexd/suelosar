@@ -164,7 +164,8 @@ void main() {
                 )
                 .length,
         },
-        {'buenos_aires': 182, 'santa_fe': 19, 'cordoba': 26},
+        // San Luis no está entre los assets de esta prueba.
+        {'buenos_aires': 182, 'santa_fe': 19, 'cordoba': 26, 'san_luis': 0},
       );
     },
   );

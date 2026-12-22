@@ -145,6 +145,7 @@ android {
         ":santaFePmtiles",
         ":buenosAiresPmtiles",
         ":cordobaPmtiles",
+        ":sanLuisPmtiles",
     )
 }
 

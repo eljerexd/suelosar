@@ -9,8 +9,8 @@ import '../models/pdf_soil_sheet_favorite.dart';
 import '../models/soil_card.dart';
 import '../models/soil_map.dart';
 import '../repositories/santa_fe_series_repository.dart';
+import '../repositories/san_luis_series_repository.dart';
 import '../repositories/cordoba_series_repository.dart';
-import '../repositories/san_luis_sheets_repository.dart';
 import '../repositories/soil_map_repository.dart';
 import '../services/pdf_soil_sheet_favorites_service.dart';
 import '../utils/app_motion.dart';
@@ -38,8 +38,8 @@ class SoilMapsScreen extends StatefulWidget {
   final Future<List<SoilCard>> Function()? santaFeCardsLoader;
   final Future<List<SoilCard>> Function()? cordobaCardsLoader;
 
-  /// San Luis catalog loader (one card per hoja). Defaults to the real
-  /// [SanLuisSheetsRepository]-backed catalog; tests inject an empty list.
+  /// San Luis catalog loader (one card per series; the hoja cartas are not
+  /// listed). Tests inject an empty list.
   final Future<List<SoilCard>> Function()? sanLuisCardsLoader;
 
   @override
@@ -85,12 +85,7 @@ class _SoilMapsScreenState extends State<SoilMapsScreen> {
       cordobaCards,
       sanLuisCards,
     ]);
-    final cards = [
-      ...results[0],
-      ...results[1],
-      ...results[2],
-      ...results[3],
-    ]
+    final cards = [...results[0], ...results[1], ...results[2], ...results[3]]
       ..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
     for (final card in cards) {
       _searchNames[card] = _normalizeForSearch(card.title);
@@ -120,12 +115,14 @@ class _SoilMapsScreenState extends State<SoilMapsScreen> {
     ];
   }
 
+  /// Las fichas por serie aparecen solo cuando su PDF está en la aplicación.
   static Future<List<SoilCard>> _loadSanLuisCards() async {
-    final repository = SanLuisSheetsRepository();
-    final entries = await repository.loadAllSheets();
+    final repository = SanLuisSeriesRepository();
+    if (!await repository.isPdfBundled()) return const [];
     final pdfAsset = await repository.pdfAsset;
     return [
-      for (final entry in entries) SoilCard.sanLuis(entry, pdfAsset: pdfAsset),
+      for (final entry in await repository.loadAllSeries())
+        SoilCard.sanLuisSeries(entry, pdfAsset: pdfAsset),
     ];
   }
 
@@ -666,7 +663,7 @@ Color _provinceAccentColor(SoilCardProvince province) {
     case SoilCardProvince.cordoba:
       return const Color(0xFF765D83);
     case SoilCardProvince.sanLuis:
-      return const Color(0xFF5E7D4E);
+      return const Color(0xFFA4534F);
   }
 }
 
@@ -683,7 +680,7 @@ class _ProvinceTag extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = _provinceAccentColor(province);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+      padding: const EdgeInsets.fromLTRB(8, 2.5, 8, 3.5),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(999),
@@ -693,8 +690,13 @@ class _ProvinceTag extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         softWrap: false,
-        style: Theme.of(context).textTheme.labelSmall
-            ?.copyWith(color: color, fontWeight: FontWeight.w600, height: 1.1),
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: color,
+          fontWeight: FontWeight.w600,
+          height: 1.2,
+          // Reparte el interlineado por igual arriba y abajo del texto.
+          leadingDistribution: TextLeadingDistribution.even,
+        ),
       ),
     );
   }

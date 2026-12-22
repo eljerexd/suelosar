@@ -28,7 +28,7 @@ Hay tres formas de empaquetado Android que no deben confundirse.
 | Buenos Aires | Módulo bajo demanda `buenosAiresPmtiles` | **Dentro del APK** | Dentro del APK | `data/buenos_aires_pmtiles` (ver anomalía) |
 | Santa Fe | Módulo bajo demanda `santaFePmtiles` | **Dentro del APK** | Dentro del APK | `data/santa_fe_pmtiles` (ver anomalía) |
 | Córdoba | Módulo bajo demanda `cordobaPmtiles` | **Dentro del APK** | Dentro del APK | `data/cordoba_pmtiles` (ver anomalía) |
-| San Luis | Asset base | Dentro del APK | Dentro del APK | `data/flutter_assets` |
+| San Luis | Módulo bajo demanda `sanLuisPmtiles` | Dentro del APK | Dentro del APK | `data/san_luis_pmtiles` |
 
 - **AAB:** el reparto en módulos sale de la configuración (`pubspec.yaml` `deferred-components`,
   `dynamicFeatures`, `<dist:on-demand />` en cada manifiesto). No hay ningún AAB local: **no se

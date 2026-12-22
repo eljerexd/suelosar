@@ -19,7 +19,12 @@ class MapLibreReferenceBasemapData {
     'provincialRoads',
   ];
 
-  static const provinceIds = <String>['buenos_aires', 'santa_fe', 'cordoba'];
+  static const provinceIds = <String>[
+    'buenos_aires',
+    'santa_fe',
+    'cordoba',
+    'san_luis',
+  ];
 
   // Keep source IDs independent of the generic line-style list: jurisdiction
   // boundaries have their own foreground layers and are not part of that list.
@@ -62,6 +67,7 @@ class MapLibreReferenceBasemapData {
     AssetPaths.agronomicReferenceMap: 'buenos_aires',
     AssetPaths.santaFeAgronomicReferenceMap: 'santa_fe',
     AssetPaths.cordobaAgronomicReferenceMap: 'cordoba',
+    AssetPaths.sanLuisAgronomicReferenceMap: 'san_luis',
   };
 
   final Map<String, String> featureCollections;

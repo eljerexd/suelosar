@@ -81,10 +81,11 @@ Future<void> main() async {
       for (final polygon in _polygons(feature['geometry'] as Map))
         ...polygon,
     ];
-    for (final ring in rings) {
-      final clipped = _clipLine(_closedAsLine(ring), provinceRings);
-      departmentBoundaries.addAll([for (final line in clipped) _rounded(line)]);
-    }
+    // Anillos completos y cerrados, como en las demás provincias: recortarlos
+    // contra el borde provincial los parte en tramos sueltos.
+    departmentBoundaries.addAll([
+      for (final ring in rings) _rounded(_closedAsLine(ring)),
+    ]);
     final label = _centroid(rings.first);
     departmentLabels.add({
       'name': properties['nam'].toString(),

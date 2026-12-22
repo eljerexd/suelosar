@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:suelosar/constants/asset_paths.dart';
+import 'package:suelosar/gis/engine/maplibre_reference_basemap.dart';
 import 'package:suelosar/gis/san_luis_province_config.dart';
 
 Map<String, dynamic> _load(String path) =>
@@ -31,7 +32,10 @@ void main() {
 
   group('Mapa de referencia de San Luis', () {
     test('el asset existe y está registrado en la configuración', () {
-      expect(File(AssetPaths.sanLuisAgronomicReferenceMap).existsSync(), isTrue);
+      expect(
+        File(AssetPaths.sanLuisAgronomicReferenceMap).existsSync(),
+        isTrue,
+      );
       expect(
         SanLuisProvince.config.referenceMapAsset,
         AssetPaths.sanLuisAgronomicReferenceMap,
@@ -72,6 +76,32 @@ void main() {
       expect((layers['majorCities'] as List), hasLength(91));
     });
 
+    test('cada límite departamental es un anillo cerrado', () {
+      final rings = layers['departmentBoundaries'] as List;
+      for (final ring in rings.cast<List<dynamic>>()) {
+        expect(ring.length, greaterThan(3));
+        expect(ring.first, ring.last);
+      }
+    });
+
+    test('el motor nativo asigna los límites a San Luis', () {
+      final converted = MapLibreReferenceBasemapData.fromAssetJson([
+        MapEntry(AssetPaths.sanLuisAgronomicReferenceMap, jsonEncode(san)),
+      ]);
+      final features =
+          (jsonDecode(converted.featureCollections['departmentBoundaries']!)
+                  as Map)['features']
+              as List;
+      expect(features, isNotEmpty);
+      for (final feature in features) {
+        expect(feature['properties']['provinceId'], 'san_luis');
+      }
+      expect(
+        MapLibreReferenceBasemapData.provinceIds,
+        contains(SanLuisProvince.id),
+      );
+    });
+
     test('la visibilidad por zoom de las localidades coincide con Córdoba', () {
       final cities = (layers['majorCities'] as List)
           .cast<Map<String, dynamic>>();
@@ -87,10 +117,7 @@ void main() {
         expect(city['minZoom'], 11.5);
         expect(city['fadeInEndZoom'], 12.3);
       }
-      expect(
-        cities.where((c) => c['importance'] == 'secondary'),
-        isEmpty,
-      );
+      expect(cities.where((c) => c['importance'] == 'secondary'), isEmpty);
       final cordobaTertiary = (cordoba['layers']['majorCities'] as List)
           .cast<Map<String, dynamic>>()
           .firstWhere((c) => c['importance'] == 'tertiary');

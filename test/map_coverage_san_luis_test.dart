@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:suelosar/gis/map_coverage.dart';
+import 'package:suelosar/gis/san_luis_pmtiles_delivery.dart';
 import 'package:suelosar/gis/san_luis_province_config.dart';
 
 void main() {
@@ -24,13 +25,25 @@ void main() {
       expect(MapCoverage.buenosAires.bounds.maxLongitude, -56.656494);
     });
 
-    test('San Luis usa los límites del encabezado PMTiles y su configuración', () {
-      expect(MapCoverage.sanLuis.bounds.minLatitude, SanLuisProvince.minLatitude);
-      expect(MapCoverage.sanLuis.bounds.maxLongitude, SanLuisProvince.maxLongitude);
-      expect(MapCoverage.sanLuis.config, same(SanLuisProvince.config));
-      // Sin entrega bajo demanda: se empaqueta como asset.
-      expect(MapCoverage.sanLuis.onDemandDelivery, isNull);
-    });
+    test(
+      'San Luis usa los límites del encabezado PMTiles y su configuración',
+      () {
+        expect(
+          MapCoverage.sanLuis.bounds.minLatitude,
+          SanLuisProvince.minLatitude,
+        );
+        expect(
+          MapCoverage.sanLuis.bounds.maxLongitude,
+          SanLuisProvince.maxLongitude,
+        );
+        expect(MapCoverage.sanLuis.config, same(SanLuisProvince.config));
+        // Sin entrega bajo demanda: se empaqueta como asset.
+        expect(
+          MapCoverage.sanLuis.onDemandDelivery,
+          same(SanLuisPmtilesDelivery.instance),
+        );
+      },
+    );
 
     test('las demás coberturas mantienen su orden y sus datos', () {
       expect(MapCoverage.all.map((c) => c.id).toList(), [

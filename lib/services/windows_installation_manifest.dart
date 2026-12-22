@@ -289,7 +289,7 @@ class WindowsInstallationManifestService {
       if (normalized.endsWith('.pdf')) return 'pdf';
       return 'application-resource';
     }
-    if (RegExp(r'^data/(buenos_aires|cordoba|santa_fe)_pmtiles/')
+    if (RegExp(r'^data/(buenos_aires|cordoba|san_luis|santa_fe)_pmtiles/')
         .hasMatch(normalized)) {
       return normalized.endsWith('.pmtiles')
           ? 'pmtiles'

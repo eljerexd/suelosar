@@ -27,8 +27,7 @@ Solo decisiones con evidencia de adopción. Las recomendaciones no van aquí.
 - **Fuentes:** `CLAUDE.md`, `AGENTS.md`.
 
 ## DEC-005 — PMTiles provinciales on-demand en Android
-- **Estado:** vigente para Buenos Aires, Santa Fe y Córdoba en el AAB (el APK los incluye, ver [pmtiles](../gis/pmtiles.md)); San Luis queda como asset base
-  hasta definir alojamiento.
+- **Estado:** vigente para Buenos Aires, Santa Fe y Córdoba y San Luis (desde el 21/12) en el AAB (el APK los incluye, ver [pmtiles](../gis/pmtiles.md)).
 - **Fuentes:** `pubspec.yaml`, `lib/gis/san_luis_province_config.dart`.
 
 ## DEC-006 — Actualizador con diferencial y Setup de recuperación
