@@ -52,6 +52,15 @@ add_subdirectory(${FLUTTER_MANAGED_DIR})
 # Application build; see runner/CMakeLists.txt.
 add_subdirectory("runner")
 
+# Release exige SUelosAR_MAPLIBRE_NATIVE=true (ver check_maplibre_define.cmake).
+add_custom_target(check_maplibre_define
+  COMMAND ${CMAKE_COMMAND}
+    "-DGENERATED_CONFIG=${CMAKE_CURRENT_SOURCE_DIR}/flutter/ephemeral/generated_config.cmake"
+    "-DCONFIG=$<CONFIG>"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/check_maplibre_define.cmake"
+  VERBATIM)
+add_dependencies(flutter_assemble check_maplibre_define)
+
 
 # Generated plugin build rules, which manage building the plugins and adding
 # them to the application.

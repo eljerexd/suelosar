@@ -1,0 +1,616 @@
+# Catalogo de documentos. Formato restringido: ver knowledge/README.md
+schema_version: 1
+documents:
+  - id: kb-index
+    path: knowledge/INDEX.md
+    title: "Índice de conocimiento de SuelosAR"
+    category: general
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Punto de entrada y mapa de navegacion."
+    tags: [indice]
+    sources: [knowledge/catalog.yaml]
+  - id: kb-readme
+    path: knowledge/README.md
+    title: "Base de conocimiento de SuelosAR"
+    category: general
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Como buscar, validar y mantener la base."
+    tags: [busqueda, mantenimiento]
+    sources: [knowledge/tools/knowledge.ps1]
+  - id: kb-rules
+    path: knowledge/KNOWLEDGE_RULES.md
+    title: "Reglas de conocimiento"
+    category: general
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Estados de verificacion, trazabilidad y contradicciones."
+    tags: [reglas, estados]
+    sources: [knowledge/tools/knowledge.ps1]
+  - id: kb-overview
+    path: knowledge/PROJECT_OVERVIEW.md
+    title: "SuelosAR: visión general"
+    category: arquitectura
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Que es SuelosAR, capacidades y tecnologias."
+    tags: [vision, plataformas]
+    sources: [pubspec.yaml, lib/gis/map_coverage.dart]
+  - id: kb-module-map
+    path: knowledge/audit/MODULE_MAP.md
+    title: "Mapa de módulos"
+    category: arquitectura
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Modulos, rutas, dependencias y pruebas."
+    tags: [modulos, tests]
+    sources: [lib/, test/]
+  - id: kb-inventory
+    path: knowledge/audit/DOCUMENT_INVENTORY.md
+    title: "Inventario de documentos"
+    category: auditoria
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Inventario clasificado de documentos."
+    tags: [inventario]
+    sources: [docs/]
+  - id: kb-open-questions
+    path: knowledge/audit/OPEN_QUESTIONS.md
+    title: "Contradicciones, duplicaciones y vacíos"
+    category: auditoria
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Contradicciones, duplicados y vacios."
+    tags: [contradicciones, vacios]
+    sources: [pubspec.yaml, lib/gis/map_coverage.dart]
+  - id: kb-final-report
+    path: knowledge/audit/FINAL_REPORT.md
+    title: "Informe final del sistema de conocimiento"
+    category: auditoria
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Informe de implementacion, pruebas y estado de Git."
+    tags: [informe, pruebas]
+    sources: [knowledge/tools/test-knowledge.ps1]
+  - id: kb-gis-overview
+    path: knowledge/gis/overview.md
+    title: "GIS: motor y visor"
+    category: gis
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Motor, renderers, seleccion, referencia y GPS."
+    tags: [gis, mapas, maplibre, fluttermap, arquitectura]
+    sources: [lib/gis/engine/gis_renderer_selection.dart, lib/gis/gis_map_screen.dart]
+  - id: kb-gis-pmtiles
+    path: knowledge/gis/pmtiles.md
+    title: "PMTiles: archivos, distribución y pipeline"
+    category: gis
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Archivos PMTiles, distribucion por plataforma y pipeline."
+    tags: [pmtiles, android, windows, distribucion, pipeline]
+    sources: [pubspec.yaml, windows/CMakeLists.txt, lib/gis/pmtiles_delivery.dart, lib/gis/gis_map_screen.dart, build_android.bat, build_googleplay.bat]
+  - id: kb-gis-data
+    path: knowledge/gis/data_models.md
+    title: "Modelos de datos por provincia"
+    category: gis
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Modelos de datos por provincia y vinculo con PDF."
+    tags: [series, pdf, metadatos, provincias]
+    sources: [lib/gis/gis_soil_series.dart, lib/gis/series_resolver.dart, assets/data/soil_maps.json, assets/data/santa_fe_series_index.json, assets/data/cordoba_series_index.json, assets/data/san_luis_series_catalog.json]
+  - id: kb-prov-ba
+    path: knowledge/gis/provinces/buenos_aires.md
+    title: "Buenos Aires"
+    category: provincia
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Ficha de Buenos Aires."
+    tags: [buenos-aires, pmtiles, series]
+    sources: [lib/gis/province_config.dart, assets/data/buenos_aires_feature_metadata.json]
+  - id: kb-prov-sf
+    path: knowledge/gis/provinces/santa_fe.md
+    title: "Santa Fe"
+    category: provincia
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Ficha de Santa Fe."
+    tags: [santa-fe, series, pdf]
+    sources: [lib/gis/province_config.dart, assets/data/santa_fe_series_index.json, lib/repositories/santa_fe_series_repository.dart]
+  - id: kb-prov-cba
+    path: knowledge/gis/provinces/cordoba.md
+    title: "Córdoba"
+    category: provincia
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Ficha de Cordoba."
+    tags: [cordoba, series, pdf]
+    sources: [lib/gis/province_config.dart, assets/data/cordoba_series_index.json]
+  - id: kb-prov-sl
+    path: knowledge/gis/provinces/san_luis.md
+    title: "San Luis"
+    category: provincia
+    status: PENDING
+    last_verified: "2026-12-21"
+    summary: "Ficha de San Luis (integracion parcial)."
+    tags: [san-luis, hojas, pdf]
+    sources: [lib/gis/san_luis_province_config.dart, assets/data/san_luis_unit_composition.json, assets/data/san_luis_series_catalog.json, pubspec.yaml]
+  - id: kb-android
+    path: knowledge/platforms/android.md
+    title: "Android"
+    category: plataforma
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Flavors, modulos on-demand y builds Android."
+    tags: [android, flavors, aab, apk, play]
+    sources: [android/app/build.gradle.kts, build_googleplay.bat]
+  - id: kb-windows
+    path: knowledge/platforms/windows.md
+    title: "Windows"
+    category: plataforma
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Build, instalador Inno y actualizador."
+    tags: [windows, instalador, actualizador, rollback]
+    sources: [SetupSuelosAR.iss, lib/services/windows_update_service_io.dart, lib/services/windows_differential_update.dart]
+  - id: kb-web
+    path: knowledge/platforms/web.md
+    title: "Web"
+    category: plataforma
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Que significa web en este repositorio."
+    tags: [web]
+    sources: [web/index.html, android/app/build.gradle.kts]
+  - id: kb-sync
+    path: knowledge/integrations/sync.md
+    title: "Sincronización (Supabase)"
+    category: integraciones
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Sincronizacion y vinculacion con Supabase."
+    tags: [sync, supabase, vinculacion]
+    sources: [lib/sync/supabase_sync_backend_adapter.dart, supabase/migrations/]
+  - id: kb-analytics
+    path: knowledge/integrations/analytics.md
+    title: "Analítica y telemetría"
+    category: integraciones
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Analitica y telemetria."
+    tags: [analitica, firebase]
+    sources: [lib/analytics/]
+  - id: kb-before-changes
+    path: knowledge/procedures/before_changes.md
+    title: "Antes de modificar, compilar o publicar"
+    category: procedimientos
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Verificaciones y autorizaciones antes de tocar el mapa, compilar o publicar."
+    tags: [autorizaciones, release, build, mapa, restricciones, versiones]
+    sources: [pubspec.yaml, CLAUDE.md, README.md, knowledge/decisions/DECISIONS.md]
+  - id: kb-gis-architecture
+    path: knowledge/architecture/gis_architecture.md
+    title: "Arquitectura GIS vigente: Flutter con dos motores"
+    category: gis
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "MapLibre es el motor de produccion dentro de Flutter; FlutterMap compatibilidad; main y beta."
+    tags: [arquitectura, flutter, maplibre, fluttermap, renderer]
+    sources: [lib/gis/engine/soil_map_engine.dart, lib/gis/engine/maplibre_engine.dart, lib/gis/engine/gis_renderer_selection.dart, lib/gis/gis_map_screen.dart, pubspec.yaml]
+  - id: kb-acceptance
+    path: knowledge/procedures/acceptance_test.md
+    title: "Prueba de aceptación en Claude Code"
+    category: procedimientos
+    status: PENDING
+    last_verified: "2026-12-21"
+    summary: "Prueba de la base desde una sesion nueva de Claude Code."
+    tags: [prueba, aceptacion, claude-code]
+    sources: [CLAUDE.md]
+  - id: kb-decisions
+    path: knowledge/decisions/DECISIONS.md
+    title: "Decisiones técnicas"
+    category: decisiones
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Decisiones tecnicas adoptadas."
+    tags: [decisiones]
+    sources: [lib/gis/engine/gis_renderer_selection.dart, pubspec.yaml]
+  - id: kb-known-issues
+    path: knowledge/known_issues/KNOWN_ISSUES.md
+    title: "Problemas conocidos y riesgos"
+    category: problemas
+    status: PENDING
+    last_verified: "2026-12-21"
+    summary: "Fallos y riesgos abiertos."
+    tags: [bugs, riesgos, localidades, rollback]
+    sources: [knowledge/audit/OPEN_QUESTIONS.md]
+  - id: agents
+    path: AGENTS.md
+    title: "AGENTS.md"
+    category: instrucciones
+    status: CONFLICT
+    last_verified: "2026-12-21"
+    summary: "Reglas compartidas para agentes (local)."
+    tags: [agentes, reglas]
+    local_only: true
+  - id: claude
+    path: CLAUDE.md
+    title: "CLAUDE.md"
+    category: instrucciones
+    status: CONFLICT
+    last_verified: "2026-12-21"
+    summary: "Reglas especificas de Claude Code (local)."
+    tags: [claude, reglas, migracion]
+    local_only: true
+  - id: readme
+    path: README.md
+    title: "SuelosAR"
+    category: general
+    status: CONFLICT
+    last_verified: "2026-12-21"
+    summary: "Presentacion y comandos; version y provincias desactualizadas."
+    tags: [presentacion, comandos]
+  - id: project
+    path: PROJECT.md
+    title: "SuelosAR"
+    category: arquitectura
+    status: CONFLICT
+    last_verified: "2026-12-21"
+    summary: "Vision y reglas de desarrollo."
+    tags: [vision, reglas]
+  - id: readme-security
+    path: README-SECURITY.md
+    title: "Seguridad local"
+    category: seguridad
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Manejo de claves y configuracion local."
+    tags: [claves, firma]
+    sources: [android/app/build.gradle.kts]
+  - id: keys-readme
+    path: keys/README.md
+    title: "Claves de firma locales"
+    category: seguridad
+    status: VERIFIED
+    last_verified: "2026-12-21"
+    summary: "Ubicacion del keystore."
+    tags: [claves, keystore]
+    sources: [.gitignore]
+  - id: docker-readme
+    path: docker/README.md
+    title: "SuelosAR GIS pipeline"
+    category: datos
+    status: UNVERIFIED
+    summary: "Reconstruccion del PMTiles desde shapefile."
+    tags: [pipeline, pmtiles, docker]
+  - id: docker-performance
+    path: docker/PERFORMANCE.md
+    title: "PMTiles LOD performance profile"
+    category: datos
+    status: HISTORICAL
+    summary: "Medicion de niveles de detalle del 29/06."
+    tags: [pipeline, rendimiento]
+  - id: docker-input
+    path: docker/input/README.md
+    title: "Original shapefile"
+    category: datos
+    status: UNVERIFIED
+    summary: "Archivos de entrada del pipeline."
+    tags: [shapefile]
+  - id: func-inventory
+    path: docs/INVENTARIO_FUNCIONAMIENTO_SUELOSAR.md
+    title: "Inventario de funcionamiento de SuelosAR"
+    category: arquitectura
+    status: HISTORICAL
+    summary: "Funcionamiento de la app al 15/12."
+    tags: [funcionamiento, pantallas]
+  - id: arch-gis-18
+    path: docs/ARQUITECTURA_GIS_MAPLIBRE_1_8_ES.md
+    title: "Arquitectura GIS de SuelosAR 1.8.0+22"
+    category: gis
+    status: HISTORICAL
+    summary: "Arquitectura GIS 1.8.0."
+    tags: [maplibre, arquitectura]
+  - id: android-18
+    path: docs/ANDROID_RELEASE_MAP_DATA_1_8_ES.md
+    title: "Android, distribución y datos provinciales — SuelosAR 1.8.0+22"
+    category: plataforma
+    status: HISTORICAL
+    summary: "Android y datos provinciales 1.8.0."
+    tags: [android, aab, distribucion]
+  - id: dev-tests-18
+    path: docs/DESARROLLO_Y_PRUEBAS_1_8_ES.md
+    title: "Desarrollo y pruebas — SuelosAR 1.8.0+22"
+    category: desarrollo
+    status: HISTORICAL
+    summary: "Desarrollo y pruebas 1.8.0."
+    tags: [pruebas, entorno]
+  - id: audit-20261108
+    path: docs/AUDITORIA_DOCUMENTACION_1_8_20261108_ES.md
+    title: "Auditoría de documentación — SuelosAR 1.8.0+22"
+    category: auditoria
+    status: HISTORICAL
+    summary: "Auditoria documental del 08/11."
+    tags: [auditoria]
+  - id: gis-optimization
+    path: docs/GIS_RENDER_OPTIMIZATION_20261103_ES.md
+    title: "Optimización incremental del render GIS"
+    category: gis
+    status: HISTORICAL
+    summary: "Optimizacion de render del 03/11."
+    tags: [rendimiento, fluttermap]
+  - id: gis-benchmark
+    path: docs/LOCAL_GIS_RELEASE_BENCHMARK.md
+    title: "Local GIS Release Benchmark"
+    category: gis
+    status: UNVERIFIED
+    summary: "Entry point de benchmark local."
+    tags: [benchmark]
+  - id: maplibre-alpha
+    path: docs/maplibre_native_alpha_acceptance_20261104.md
+    title: "MapLibre Native Alpha: Acceptance Status (2026-11-04)"
+    category: gis
+    status: HISTORICAL
+    summary: "Dictamen de la alpha previa a 1.8.0."
+    tags: [maplibre, aceptacion]
+  - id: analytics-doc
+    path: docs/analytics_and_crashlytics.md
+    title: "Analytics and Crashlytics"
+    category: integraciones
+    status: UNVERIFIED
+    summary: "Eventos y privacidad."
+    tags: [analitica, crashlytics]
+  - id: sync-phase3
+    path: docs/synchronization_phase3.md
+    title: "SuelosAR synchronization: Phase 3"
+    category: integraciones
+    status: HISTORICAL
+    summary: "Cola conectada a Supabase."
+    tags: [sync]
+  - id: sync-phase5
+    path: docs/synchronization_phase5.md
+    title: "SuelosAR synchronization: Phase 5"
+    category: integraciones
+    status: HISTORICAL
+    summary: "Vinculacion de dispositivos."
+    tags: [sync, vinculacion]
+  - id: sync-phase6
+    path: docs/synchronization_phase6.md
+    title: "Phase 6: Initial history synchronization"
+    category: integraciones
+    status: HISTORICAL
+    summary: "Sincronizacion inicial del historial."
+    tags: [sync]
+  - id: sync-e2e
+    path: docs/SUPABASE_SYNC_E2E_AND_PAIRING_DIAGNOSTICS.md
+    title: "Diagnóstico de vinculación y E2E de Supabase"
+    category: integraciones
+    status: HISTORICAL
+    summary: "Diagnostico E2E y vinculacion."
+    tags: [sync, e2e]
+  - id: sync-sql-qa
+    path: docs/SUPABASE_LOCAL_PAIRING_SQL_QA_20261126.md
+    title: "Pairing SQL QA — 2026-11-26"
+    category: integraciones
+    status: HISTORICAL
+    summary: "QA SQL de vinculacion."
+    tags: [sync, sql]
+  - id: sync-hosted-qa
+    path: docs/SUPABASE_HOSTED_QA_XIAOMI.md
+    title: "SuelosAR Hosted Supabase QA APK"
+    category: integraciones
+    status: UNVERIFIED
+    summary: "APK QA de solo lectura."
+    tags: [sync, qa, android]
+  - id: sync-hosted-qa-sync
+    path: docs/SUPABASE_HOSTED_QA_SYNC_XIAOMI.md
+    title: "Hosted Sync QA para Xiaomi"
+    category: integraciones
+    status: UNVERIFIED
+    summary: "Variante QA de sincronizacion aislada."
+    tags: [sync, qa, android]
+  - id: supabase-diag
+    path: supabase/diagnostics/README.md
+    title: "Hosted Supabase Read-Only Diagnostics"
+    category: integraciones
+    status: UNVERIFIED
+    summary: "Diagnosticos SQL de solo lectura."
+    tags: [supabase, sql]
+  - id: suelosar-1-8-1-final-publication-readiness-es
+    path: docs/SUELOSAR_1_8_1_FINAL_PUBLICATION_READINESS_ES.md
+    title: "SuelosAR 1.8.1 — estado final de publicación"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [release, qa, windows]
+  - id: suelosar-1-8-1-manual-release-qa-es
+    path: docs/SUELOSAR_1_8_1_MANUAL_RELEASE_QA_ES.md
+    title: "SuelosAR 1.8.1 — Preparación de QA manual de release"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [release, qa, windows]
+  - id: suelosar-1-8-1-release-readiness-es
+    path: docs/SUELOSAR_1_8_1_RELEASE_READINESS_ES.md
+    title: "SuelosAR 1.8.1 — Preparación final de release (QA 2026-11-16)"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [release, qa, windows]
+  - id: windows-build-aware-updates-20261114-es
+    path: docs/WINDOWS_BUILD_AWARE_UPDATES_20261114_ES.md
+    title: "Actualizaciones de Windows con comparación por build"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-differential-baseline-mismatch-fix-es
+    path: docs/WINDOWS_DIFFERENTIAL_BASELINE_MISMATCH_FIX_ES.md
+    title: "Auditoría del rechazo del baseline diferencial"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-differential-update-transition-1-8-1-20261114-es
+    path: docs/WINDOWS_DIFFERENTIAL_UPDATE_TRANSITION_1_8_1_20261114_ES.md
+    title: "Transición del updater diferencial de Windows — 1.8.1"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-differential-updater-autonomous-qa-final-es
+    path: docs/WINDOWS_DIFFERENTIAL_UPDATER_AUTONOMOUS_QA_FINAL_ES.md
+    title: "SuelosAR — Diagnóstico y preparación del actualizador diferencial"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-differential-updater-final-qa-20261115-es
+    path: docs/WINDOWS_DIFFERENTIAL_UPDATER_FINAL_QA_20261115_ES.md
+    title: "QA final del actualizador diferencial de Windows — 15/11/2026"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-differential-updater-final-release-qa-es
+    path: docs/WINDOWS_DIFFERENTIAL_UPDATER_FINAL_RELEASE_QA_ES.md
+    title: "QA final de SuelosAR 1.8.2+27 — actualización diferencial"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-differential-updater-final-verification-es
+    path: docs/WINDOWS_DIFFERENTIAL_UPDATER_FINAL_VERIFICATION_ES.md
+    title: "Verificación final del actualizador diferencial SuelosAR 1.8.2+27"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-differential-updater-hyperv-migration-20261115-es
+    path: docs/WINDOWS_DIFFERENTIAL_UPDATER_HYPERV_MIGRATION_20261115_ES.md
+    title: "QA Hyper-V por PowerShell Direct — migración 1.8.0 a 1.8.1+26"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-differential-updater-hyperv-qa-20261115-es
+    path: docs/WINDOWS_DIFFERENTIAL_UPDATER_HYPERV_QA_20261115_ES.md
+    title: "Actualizador diferencial de Windows — implementación y QA Hyper-V"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-differential-updater-manual-qa-prep-es
+    path: docs/WINDOWS_DIFFERENTIAL_UPDATER_MANUAL_QA_PREP_ES.md
+    title: "Preparación de QA manual del actualizador diferencial — 16/11/2026"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-differential-updater-manual-qa-result-es
+    path: docs/WINDOWS_DIFFERENTIAL_UPDATER_MANUAL_QA_RESULT_ES.md
+    title: "Auditoría de la prueba manual del actualizador diferencial — 16/11/2026"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-differential-updater-qa-continuation-20261115-es
+    path: docs/WINDOWS_DIFFERENTIAL_UPDATER_QA_CONTINUATION_20261115_ES.md
+    title: "Continuación QA del actualizador diferencial de Windows — 15/11/2026"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-differential-updater-qa-status-20261115-es
+    path: docs/WINDOWS_DIFFERENTIAL_UPDATER_QA_STATUS_20261115_ES.md
+    title: "Estado del actualizador diferencial de Windows — 15/11/2026"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-differential-updater-release-readiness-20261115-es
+    path: docs/WINDOWS_DIFFERENTIAL_UPDATER_RELEASE_READINESS_20261115_ES.md
+    title: "Estado de publicación — actualizador diferencial de Windows (1.8.2+27)"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-differential-vmconnect-retry-20261115-es
+    path: docs/WINDOWS_DIFFERENTIAL_VMCONNECT_RETRY_20261115_ES.md
+    title: "Reintento de acceso al invitado Hyper-V — 2026-11-15"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-gis-maplibre-hyperv-diagnosis-es
+    path: docs/WINDOWS_GIS_MAPLIBRE_HYPERV_DIAGNOSIS_ES.md
+    title: "Diagnóstico del GIS MapLibre en Hyper-V tras la actualización diferencial"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, gis, vulkan]
+  - id: windows-gis-maplibre-runtime-error-es
+    path: docs/WINDOWS_GIS_MAPLIBRE_RUNTIME_ERROR_ES.md
+    title: "Captura del error runtime de GIS en Hyper-V"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, gis, vulkan]
+  - id: windows-gis-renderer-compatibility-fix-es
+    path: docs/WINDOWS_GIS_RENDERER_COMPATIBILITY_FIX_ES.md
+    title: "Corrección de compatibilidad del renderer GIS en Windows"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, gis, vulkan]
+  - id: windows-update-phase1
+    path: docs/WINDOWS_UPDATE_PHASE1.md
+    title: "Windows update infrastructure (Phase 1)"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-update-phase2a
+    path: docs/WINDOWS_UPDATE_PHASE2A.md
+    title: "Windows Update Indicator and Download Popup (Phase 2A)"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-updater-hide-version-ui-es
+    path: docs/WINDOWS_UPDATER_HIDE_VERSION_UI_ES.md
+    title: "Ocultar versiones y builds en la interfaz del actualizador"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-updater-qa-staging-detection-fix-es
+    path: docs/WINDOWS_UPDATER_QA_STAGING_DETECTION_FIX_ES.md
+    title: "Diagnóstico: la build QA 1.8.1 no detecta 1.8.2+27"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-updater-qa-staging-rebuild-es
+    path: docs/WINDOWS_UPDATER_QA_STAGING_REBUILD_ES.md
+    title: "SuelosAR — Build QA con corrección de staging"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, actualizador, qa]
+  - id: windows-vulkan-compatibility-notice-es
+    path: docs/WINDOWS_VULKAN_COMPATIBILITY_NOTICE_ES.md
+    title: "Aviso de compatibilidad Vulkan en Windows"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, gis, vulkan]
+  - id: windows-vulkan-notice-redesign-20261116-es
+    path: docs/WINDOWS_VULKAN_NOTICE_REDESIGN_20261116_ES.md
+    title: "Rediseño del aviso de compatibilidad gráfica"
+    category: windows-qa
+    status: HISTORICAL
+    summary: "Informe fechado de Windows; ver titulo y veredicto."
+    tags: [windows, gis, vulkan]

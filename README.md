@@ -75,9 +75,11 @@ flutter build apk --release --flavor web `
   --dart-define-from-file=.vscode/supabase.env.json
 ```
 
-Antes de cada build que genere un binario hay que incrementar el número de build
-en `pubspec.yaml` (ver `CLAUDE.md` local). Los artefactos generados (APK, AAB,
-instaladores, símbolos) se guardan fuera del repositorio.
+No modificar `versionName` ni `versionCode` sin autorización explícita. Los builds
+de desarrollo y pruebas no incrementan la versión; para un build de release se
+propone la numeración y se espera la autorización. No publicar ni distribuir sin
+autorización. Los artefactos generados (APK, AAB, instaladores, símbolos) se
+guardan fuera del repositorio.
 
 ## Flavors Android
 

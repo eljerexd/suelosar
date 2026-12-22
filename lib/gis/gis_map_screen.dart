@@ -133,7 +133,7 @@ class GisMapScreen extends StatefulWidget {
   /// (Fase 4B/5's pattern) without dragging in every registered province.
   final List<MapCoverage>? coverages;
 
-  /// Overrides the default [SoilMapEngine] ([FlutterMapEngine]). Used by
+  /// Overrides the engine chosen by [GisRendererSelector]. Used by
   /// tests to inject a fake engine — production code never passes this.
   final SoilMapEngine? engine;
 

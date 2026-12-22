@@ -90,9 +90,8 @@ try {
     $buildStart = Get-Date
 
     $flutterArguments = @("build", "apk", "--release", "--flavor", $Flavor)
-    if ($Flavor -eq "prod") {
-        $flutterArguments += "--dart-define=SUelosAR_MAPLIBRE_NATIVE=true"
-    }
+    # prod y beta usan MapLibre. android/app/build.gradle.kts lo vuelve a exigir.
+    $flutterArguments += "--dart-define=SUelosAR_MAPLIBRE_NATIVE=true"
     $flutterArguments += "--dart-define-from-file=.vscode/supabase.env.json"
     flutter @flutterArguments
     if ($LASTEXITCODE -ne 0) {

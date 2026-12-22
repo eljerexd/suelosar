@@ -1,4 +1,5 @@
 import java.io.FileInputStream
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -176,4 +177,48 @@ afterEvaluate {
     }.configureEach {
         enabled = false
     }
+}
+
+// Los flavors que muestran el mapa (prod, beta, web) deben declarar MapLibre.
+// Sin el dart-define la app usa FlutterMap sin avisar (así salieron los APK del
+// 15/12/2026). Release exige "true"; Debug y Profile admiten además "false",
+// para probar FlutterMap a propósito.
+fun registerMapLibreCheck(taskName: String, allowFalse: Boolean) =
+    tasks.register(taskName) {
+        val encodedDefines = providers.gradleProperty("dart-defines")
+        doLast {
+            val value = encodedDefines.orNull.orEmpty()
+                .split(",")
+                .filter { it.isNotBlank() }
+                .map { String(Base64.getDecoder().decode(it), Charsets.UTF_8) }
+                .lastOrNull { it.startsWith("SUelosAR_MAPLIBRE_NATIVE=") }
+                ?.substringAfter("=")
+            if (value != "true" && !(allowFalse && value == "false")) {
+                throw GradleException(
+                    "Falta --dart-define=SUelosAR_MAPLIBRE_NATIVE=true. Release " +
+                        "exige true; Debug y Profile admiten false. Para producir, " +
+                        "usar build_android.bat, build_googleplay.bat o " +
+                        "scripts/build_android_release.ps1.",
+                )
+            }
+            if (value == "false") {
+                logger.warn("AVISO: compilando con FlutterMap (MapLibre desactivado a propósito).")
+            }
+        }
+    }
+
+val checkMapLibreDefine = registerMapLibreCheck("checkMapLibreDefine", allowFalse = true)
+val checkMapLibreDefineRelease =
+    registerMapLibreCheck("checkMapLibreDefineRelease", allowFalse = false)
+
+tasks.matching {
+    it.name.matches(Regex("pre(Prod|Beta|Web)(Debug|Profile)Build"))
+}.configureEach {
+    dependsOn(checkMapLibreDefine)
+}
+
+tasks.matching {
+    it.name.matches(Regex("pre(Prod|Beta|Web)ReleaseBuild"))
+}.configureEach {
+    dependsOn(checkMapLibreDefineRelease)
 }

@@ -10,9 +10,12 @@ import 'soil_map_engine.dart';
 
 /// [SoilMapEngine] implementation backed by `flutter_map`.
 ///
-/// This is the default, active engine implementation on every platform
-/// (Windows, and Android/iOS unless a [SoilMapEngine] override is injected
-/// for evaluation — see [MapLibreEngine]). It owns the `flutter_map`
+/// This is the compatibility renderer: `GisMapScreen` uses it when the build
+/// does not define `SUelosAR_MAPLIBRE_NATIVE=true`, when the Windows Vulkan
+/// probe fails (see `GisRendererSelector`), or when MapLibre fails: while
+/// loading the map layers, on a later `maplibre_native` error on Windows, or
+/// when a startup retry finds the map not ready. Otherwise [MapLibreEngine] is
+/// used. It owns the `flutter_map`
 /// [MapController] and encapsulates the direct construction of
 /// [FlutterMap]/[MapOptions] so the rest of the GIS screen no longer needs to
 /// import or reference `flutter_map` types for camera/navigation purposes.
