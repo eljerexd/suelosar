@@ -118,6 +118,10 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw "Inno Setup failed with exit code $LASTEXITCODE."
     }
+    # Upload this marker with the release: it tells the app the build number
+    # while the tag and the installer name stay without it.
+    Set-Content -LiteralPath (Join-Path $OutputDir "SuelosAR-Build-$completeVersion.txt") `
+        -Value $completeVersion -Encoding ascii
 }
 finally {
     Pop-Location

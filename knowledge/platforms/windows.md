@@ -17,10 +17,10 @@ Todos los PMTiles van incluidos en la instalación. **Anomalía pendiente:** la 
 - Consulta `releases/latest` del repositorio de **distribución** `eljerexd/Web-SuelosAR`,
   distinto del de código (`lib/services/windows_update_service_io.dart`).
 - Compara SemVer y build; muestra solo SemVer.
-- **Tag de release sin `+build`** (`v1.8.3`, Setup `SuelosAR-Setup-1.8.3.exe`): GitHub escribe
-  `+` como `%2B` y los clientes hasta `1.8.2+36` rechazan ese release. Desde la corrección del
-  2026-12-22 el build del diferencial sale del nombre del manifiesto
-  (`SuelosAR-Differential-Manifest-1.8.3+N-…json`); los clientes anteriores bajan el Setup completo.
+- **Tag, Setup y pantallas sin `+build`** (`v1.8.3`, `SuelosAR-Setup-1.8.3.exe`): GitHub escribe
+  `+` como `%2B` y los clientes anteriores a la corrección del 2026-12-22 rechazan ese release.
+  El build viaja en el asset `SuelosAR-Build-1.8.3+N.txt` (lo genera
+  `tool/build_windows_installer.ps1`) o en el nombre del manifiesto diferencial.
 - Diferencial: manifiesto y ZIP verificados por SHA-256, baseline, renderer, esquema e
   identidad de compatibilidad. El Setup completo es la recuperación.
 - Destino diferencial mínimo en el código actual: estable, con build, `1.8.1` o posterior y

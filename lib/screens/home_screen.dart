@@ -181,7 +181,7 @@ class _HomeScreenState extends State<HomeScreen> {
       if (result == WindowsUpdateDialogAction.later &&
           !controller.isDevelopmentPreview) {
         await controller.markUpdateDismissedForLater(
-          release.version.toString(),
+          release.updateVersion.toString(),
         );
       } else if (result == WindowsUpdateDialogAction.download) {
         unawaited(controller.startDownload(check: preview ? null : check));

@@ -212,7 +212,12 @@ class WindowsUpdateService {
       }
 
       final installers = release.assets
-          .where((asset) => _isInstaller(asset, release.updateVersion))
+          .where(
+            (asset) => _isInstaller(
+              asset,
+              UpdateVersion.tryParse(release.version.toString())!,
+            ),
+          )
           .toList();
       if (installers.isEmpty) {
         return WindowsUpdateCheckResult(
@@ -590,24 +595,15 @@ class WindowsUpdateService {
         await file.resolveSymbolicLinks(),
       );
       final isDifferential = file.path.toLowerCase().endsWith('.zip');
-      // A partial package names its build even when the release tag does not.
-      final build = isDifferential && parsedVersion.buildNumber == null
-          ? r'\+\d+'
-          : '';
-      final expectedName = isDifferential
-          ? RegExp(
-              '^suelosar-differential-'
-              '${RegExp.escape(parsedVersion.assetVersion)}$build'
-              '-win-x64-${RegExp.escape(_renderer)}'
-              r'\.zip$',
-            )
-          : RegExp(
-              '^suelosar-setup-'
-              '${RegExp.escape(parsedVersion.assetVersion)}'
-              r'\.exe$',
-            );
+      // The Setup name may omit the build that the version carries.
+      final expectedNames = isDifferential
+          ? {'suelosar-differential-${parsedVersion.assetVersion}-win-x64-$_renderer.zip'}
+          : {
+              'suelosar-setup-${parsedVersion.assetVersion}.exe',
+              'suelosar-setup-${parsedVersion.semanticVersion.toDisplayString()}.exe',
+            };
       if (!normalizedPath.startsWith('$normalizedRoot\\') ||
-          !expectedName.hasMatch(file.uri.pathSegments.last.toLowerCase()) ||
+          !expectedNames.contains(file.uri.pathSegments.last.toLowerCase()) ||
           !await file.exists()) {
         return false;
       }
@@ -923,34 +919,17 @@ class WindowsUpdateService {
 
   void close() => _client.close();
 
-  static bool _isManifestFor(
-    String name,
-    UpdateVersion release,
-    String renderer,
-  ) {
-    if (release.buildNumber != null) {
-      return name ==
-          WindowsDifferentialManifest.manifestAssetName(release, renderer);
-    }
-    return RegExp(
-      '^SuelosAR-Differential-Manifest-'
-      '${RegExp.escape(release.assetVersion)}'
-      r'\+\d+-win-x64-'
-      '${RegExp.escape(renderer)}'
-      r'\.json$',
-    ).hasMatch(name);
-  }
-
   Future<_DiscoveredDifferential?> _discoverDifferential({
     required WindowsReleaseInfo release,
     required UpdateVersion installed,
   }) async {
     final renderer = _renderer;
+    final manifestName = WindowsDifferentialManifest.manifestAssetName(
+      release.updateVersion,
+      renderer,
+    );
     final manifestAssets = release.assets
-        .where(
-          (asset) =>
-              _isManifestFor(asset.name, release.updateVersion, renderer),
-        )
+        .where((asset) => asset.name == manifestName)
         .toList();
     if (manifestAssets.length != 1) return null;
     final manifestAsset = manifestAssets.single;
@@ -1184,12 +1163,38 @@ class WindowsUpdateService {
     return WindowsReleaseInfo(
       tag: tag,
       version: updateVersion.semanticVersion,
+      build: updateVersion.buildNumber == null
+          ? _buildFromAssets(assets, updateVersion.assetVersion)
+          : null,
       name: json['name'] is String ? json['name'] as String : tag,
       description: json['body'] is String ? json['body'] as String : '',
       publishedAt: publishedAt.toUtc(),
       assets: List.unmodifiable(assets),
       htmlUrl: releaseUri,
     );
+  }
+
+  /// A tag without '+build' keeps the build out of everything users see; a
+  /// marker or differential manifest asset carries it instead.
+  static int? _buildFromAssets(
+    List<WindowsReleaseAsset> assets,
+    String version,
+  ) {
+    final escaped = RegExp.escape(version);
+    final marker = RegExp(
+      '^SuelosAR-(?:Build-$escaped'
+      r'\+(\d{1,5})\.txt|Differential-Manifest-'
+      '$escaped'
+      r'\+(\d{1,5})-win-x64-.+\.json)$',
+    );
+    final builds = <int>{};
+    for (final asset in assets) {
+      final match = marker.firstMatch(asset.name);
+      if (match == null) continue;
+      builds.add(int.parse(match.group(1) ?? match.group(2)!));
+    }
+    if (builds.length != 1 || builds.single > 65535) return null;
+    return builds.single;
   }
 
   bool _isInstaller(WindowsReleaseAsset asset, UpdateVersion version) =>
@@ -1367,22 +1372,9 @@ class WindowsUpdateService {
     }
   }
 
-  /// The helper needs version and build; a release tag may lack the build.
-  static Future<String> _preparedTargetVersion(
-    PreparedWindowsDifferentialUpdate prepared,
-  ) async {
-    final target = await WindowsInstallationManifestService.readManifest(
-      prepared.targetManifest,
-    );
-    if (target == null) {
-      throw const FormatException('El manifiesto target no es válido.');
-    }
-    return '${target['app_version']}+${target['build_number']}';
-  }
-
   Future<void> _startDifferentialLifecycle(
     PreparedWindowsDifferentialUpdate prepared,
-    String _,
+    String version,
     String installationId,
   ) async {
     final currentManifest =
@@ -1467,7 +1459,7 @@ class WindowsUpdateService {
       app.parent.path,
       app.path,
       baseline.toString(),
-      await _preparedTargetVersion(prepared),
+      version,
       installationId,
       pid.toString(),
       helperDirectory.path,

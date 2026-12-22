@@ -6,6 +6,8 @@
 #define MyAppName "SuelosAR"
 #define MyAppVersion GetEnv("SUELOSAR_VERSION")
 #define MyAppVersionInfo GetEnv("SUELOSAR_VERSION_INFO")
+; Users see the version without the build number.
+#define MyAppShortVersion Copy(MyAppVersion, 1, Pos("+", MyAppVersion + "+") - 1)
 #define VCRuntimeRequiredVersion "14.51.36231.0"
 #if MyAppVersion == "" || MyAppVersionInfo == ""
   #error "Compile using tool/build_windows_installer.ps1 so version and build come from pubspec.yaml."
@@ -49,8 +51,8 @@
 AppId={{C7098677-ADDE-4FE4-A0FA-E24AC63B3CD0}
 
 AppName={#MyAppName}
-AppVersion={#MyAppVersion}
-AppVerName={#MyAppName} {#MyAppVersion}
+AppVersion={#MyAppShortVersion}
+AppVerName={#MyAppName} {#MyAppShortVersion}
 
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
@@ -63,15 +65,15 @@ SetupIconFile={#InstallerResourcesDir}\app_icon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 
 OutputDir={#InstallerOutputDir}
-OutputBaseFilename=SuelosAR-Setup-{#MyAppVersion}
+OutputBaseFilename=SuelosAR-Setup-{#MyAppShortVersion}
 
 VersionInfoVersion={#MyAppVersionInfo}
 VersionInfoProductVersion={#MyAppVersionInfo}
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription=SuelosAR Setup
 VersionInfoProductName={#MyAppName}
-VersionInfoTextVersion={#MyAppVersion}
-VersionInfoProductTextVersion={#MyAppVersion}
+VersionInfoTextVersion={#MyAppShortVersion}
+VersionInfoProductTextVersion={#MyAppShortVersion}
 
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible

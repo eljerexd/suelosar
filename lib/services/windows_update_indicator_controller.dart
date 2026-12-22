@@ -687,13 +687,13 @@ class WindowsUpdateIndicatorController extends ChangeNotifier {
     } catch (_) {
       // Retain the persisted prompt if local package metadata is unavailable.
     }
-    if (_dismissedVersion == release.version.toString()) return null;
+    if (_dismissedVersion == release.updateVersion.toString()) return null;
     return release;
   }
 
   /// Records the user's future “Later” choice without clearing the update.
   Future<void> markUpdateDismissedForLater(String version) async {
-    if (_latestAvailableRelease?.version.toString() != version) return;
+    if (_latestAvailableRelease?.updateVersion.toString() != version) return;
     _dismissedVersion = version;
     await _preferencesOrLoad().then(
       (preferences) => preferences.setString(dismissedVersionKey, version),
@@ -705,7 +705,7 @@ class WindowsUpdateIndicatorController extends ChangeNotifier {
     final release = _startupPromptRelease;
     return !_startupPromptTaken &&
         release != null &&
-        _dismissedVersion != release.version.toString();
+        _dismissedVersion != release.updateVersion.toString();
   }
 
   bool _isAutomaticCheckDue() {
@@ -919,6 +919,7 @@ class WindowsUpdateIndicatorController extends ChangeNotifier {
       return WindowsReleaseInfo(
         tag: tag,
         version: version.semanticVersion,
+        build: decoded['build'] as int?,
         name: decoded['name'] as String? ?? '',
         description: decoded['description'] as String? ?? '',
         publishedAt: publishedAt.toUtc(),
@@ -933,6 +934,7 @@ class WindowsUpdateIndicatorController extends ChangeNotifier {
   Map<String, Object?> _encodeRelease(WindowsReleaseInfo release) => {
     'tag': release.tag,
     'version': release.version.toString(),
+    'build': release.build,
     'name': release.name,
     'description': release.description,
     'publishedAt': release.publishedAt.toUtc().toIso8601String(),

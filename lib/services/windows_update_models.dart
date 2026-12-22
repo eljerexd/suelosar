@@ -264,6 +264,7 @@ class WindowsReleaseInfo {
     required this.publishedAt,
     required this.assets,
     required this.htmlUrl,
+    this.build,
   });
 
   final String tag;
@@ -274,8 +275,14 @@ class WindowsReleaseInfo {
   final List<WindowsReleaseAsset> assets;
   final Uri htmlUrl;
 
-  UpdateVersion get updateVersion =>
-      UpdateVersion.tryParse(version.toString())!;
+  /// Build number when the tag does not carry it. Never shown to users.
+  final int? build;
+
+  UpdateVersion get updateVersion {
+    final tagged = UpdateVersion.tryParse(version.toString())!;
+    if (tagged.buildNumber != null || build == null) return tagged;
+    return UpdateVersion(semanticVersion: version, buildNumber: build);
+  }
 }
 
 class WindowsUpdateCheckResult {

@@ -228,13 +228,13 @@ void main() {
         r'^version:\s*((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\+(?:0|[1-9]\d*))\s*$',
         multiLine: true,
       ).firstMatch(pubspec)!.group(1)!;
-      final expectedName = 'SuelosAR-Setup-$version.exe';
+      final expectedName = 'SuelosAR-Setup-${version.split('+').first}.exe';
 
       expect(setup, contains('GetEnv("SUELOSAR_VERSION")'));
       expect(setup, contains('GetEnv("SUELOSAR_VERSION_INFO")'));
       expect(
         setup,
-        contains('OutputBaseFilename=SuelosAR-Setup-{#MyAppVersion}'),
+        contains('OutputBaseFilename=SuelosAR-Setup-{#MyAppShortVersion}'),
       );
       expect(setup, contains('VersionInfoVersion={#MyAppVersionInfo}'));
       expect(setup, contains('VersionInfoProductVersion={#MyAppVersionInfo}'));
@@ -394,8 +394,13 @@ void main() {
       final service = _service(
         installed: '1.6.9',
         release: _releaseJson(
-          tag: 'v$version',
-          assets: [_installerAsset(version: version, digest: 'sha256:$digest')],
+          tag: 'v${version.split('+').first}',
+          assets: [
+            _installerAsset(
+              version: version.split('+').first,
+              digest: 'sha256:$digest',
+            ),
+          ],
         ),
       );
       final result = await service.checkForUpdates();
@@ -678,6 +683,75 @@ void main() {
         service.close();
       },
     );
+
+    // Tag and Setup name stay '1.8.2'; the marker asset carries the build.
+    for (final (installed, marker, updates) in [
+      ('1.8.2+36', true, true),
+      ('1.8.2+37', true, false),
+      ('1.8.1+24', true, true),
+      ('1.8.2+36', false, false),
+    ]) {
+      test('build marker: $installed, marker $marker', () async {
+        final temporary = await Directory.systemTemp.createTemp(
+          'suelosar-build-marker-',
+        );
+        addTearDown(() => temporary.delete(recursive: true));
+        final setupBytes = utf8.encode('MZ setup build 37');
+        final setup = _releaseAsset(
+          name: 'SuelosAR-Setup-1.8.2.exe',
+          tag: 'v1.8.2',
+          bytes: setupBytes,
+        );
+        final build = _releaseAsset(
+          name: 'SuelosAR-Build-1.8.2+37.txt',
+          tag: 'v1.8.2',
+          bytes: utf8.encode('1.8.2+37'),
+        );
+        final service = WindowsUpdateService(
+          isWindows: true,
+          installedVersionReader: () async => installed,
+          temporaryDirectory: temporary,
+          client: MockClient((request) async {
+            if (request.url.toString() ==
+                WindowsUpdateService.latestReleaseUrl) {
+              return http.Response(
+                jsonEncode(
+                  _releaseJson(
+                    tag: 'v1.8.2',
+                    assets: [setup, if (marker) build],
+                  ),
+                ),
+                200,
+              );
+            }
+            return http.Response.bytes(setupBytes, 200);
+          }),
+        );
+        addTearDown(service.close);
+
+        final result = await service.checkForUpdates();
+
+        expect(
+          result.status,
+          updates
+              ? WindowsUpdateStatus.updateAvailable
+              : WindowsUpdateStatus.upToDate,
+        );
+        // Users never see the build.
+        expect(result.release!.version.toString(), '1.8.2');
+        if (!updates) return;
+        final download = await service.downloadUpdate(result);
+        expect(download.error?.message, isNull);
+        expect(
+          await service.restoreDownloadedInstaller(
+            path: download.installerPath!,
+            expectedSha256: download.sha256!,
+            version: result.release!.updateVersion.toString(),
+          ),
+          isTrue,
+        );
+      });
+    }
 
     // Older clients can only read a tag without '+build'; both must work.
     for (final tag in ['v1.8.2+27', 'v1.8.2']) {
