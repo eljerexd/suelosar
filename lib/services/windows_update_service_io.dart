@@ -590,11 +590,24 @@ class WindowsUpdateService {
         await file.resolveSymbolicLinks(),
       );
       final isDifferential = file.path.toLowerCase().endsWith('.zip');
+      // A partial package names its build even when the release tag does not.
+      final build = isDifferential && parsedVersion.buildNumber == null
+          ? r'\+\d+'
+          : '';
       final expectedName = isDifferential
-          ? 'suelosar-differential-${parsedVersion.assetVersion}-win-x64-$_renderer.zip'
-          : 'suelosar-setup-${parsedVersion.assetVersion}.exe';
+          ? RegExp(
+              '^suelosar-differential-'
+              '${RegExp.escape(parsedVersion.assetVersion)}$build'
+              '-win-x64-${RegExp.escape(_renderer)}'
+              r'\.zip$',
+            )
+          : RegExp(
+              '^suelosar-setup-'
+              '${RegExp.escape(parsedVersion.assetVersion)}'
+              r'\.exe$',
+            );
       if (!normalizedPath.startsWith('$normalizedRoot\\') ||
-          file.uri.pathSegments.last.toLowerCase() != expectedName ||
+          !expectedName.hasMatch(file.uri.pathSegments.last.toLowerCase()) ||
           !await file.exists()) {
         return false;
       }
@@ -910,17 +923,34 @@ class WindowsUpdateService {
 
   void close() => _client.close();
 
+  static bool _isManifestFor(
+    String name,
+    UpdateVersion release,
+    String renderer,
+  ) {
+    if (release.buildNumber != null) {
+      return name ==
+          WindowsDifferentialManifest.manifestAssetName(release, renderer);
+    }
+    return RegExp(
+      '^SuelosAR-Differential-Manifest-'
+      '${RegExp.escape(release.assetVersion)}'
+      r'\+\d+-win-x64-'
+      '${RegExp.escape(renderer)}'
+      r'\.json$',
+    ).hasMatch(name);
+  }
+
   Future<_DiscoveredDifferential?> _discoverDifferential({
     required WindowsReleaseInfo release,
     required UpdateVersion installed,
   }) async {
     final renderer = _renderer;
-    final manifestName = WindowsDifferentialManifest.manifestAssetName(
-      release.updateVersion,
-      renderer,
-    );
     final manifestAssets = release.assets
-        .where((asset) => asset.name == manifestName)
+        .where(
+          (asset) =>
+              _isManifestFor(asset.name, release.updateVersion, renderer),
+        )
         .toList();
     if (manifestAssets.length != 1) return null;
     final manifestAsset = manifestAssets.single;
@@ -1114,14 +1144,13 @@ class WindowsUpdateService {
     final releaseUri = htmlUrl is String ? Uri.tryParse(htmlUrl) : null;
     final expectedReleasePath =
         '/$repositoryOwner/$repositoryName/releases/tag/$tag';
-    final isGitHubReleasePage =
+    // GitHub writes the '+' of a build number as %2B; compare decoded.
+    final isExpectedPath =
         releaseUri != null &&
-        _isGitHubOrigin(releaseUri) &&
-        releaseUri.path == expectedReleasePath;
+        '/${releaseUri.pathSegments.join('/')}' == expectedReleasePath;
+    final isGitHubReleasePage = isExpectedPath && _isGitHubOrigin(releaseUri);
     final isStagingReleasePage =
-        releaseUri != null &&
-        _isConfiguredStagingOrigin(releaseUri) &&
-        releaseUri.path == expectedReleasePath;
+        isExpectedPath && _isConfiguredStagingOrigin(releaseUri);
     if (tag is! String ||
         updateVersion == null ||
         publishedAt == null ||
@@ -1338,9 +1367,22 @@ class WindowsUpdateService {
     }
   }
 
+  /// The helper needs version and build; a release tag may lack the build.
+  static Future<String> _preparedTargetVersion(
+    PreparedWindowsDifferentialUpdate prepared,
+  ) async {
+    final target = await WindowsInstallationManifestService.readManifest(
+      prepared.targetManifest,
+    );
+    if (target == null) {
+      throw const FormatException('El manifiesto target no es válido.');
+    }
+    return '${target['app_version']}+${target['build_number']}';
+  }
+
   Future<void> _startDifferentialLifecycle(
     PreparedWindowsDifferentialUpdate prepared,
-    String version,
+    String _,
     String installationId,
   ) async {
     final currentManifest =
@@ -1425,7 +1467,7 @@ class WindowsUpdateService {
       app.parent.path,
       app.path,
       baseline.toString(),
-      version,
+      await _preparedTargetVersion(prepared),
       installationId,
       pid.toString(),
       helperDirectory.path,

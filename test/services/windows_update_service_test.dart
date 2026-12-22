@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:suelosar/services/windows_differential_update.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -678,108 +679,143 @@ void main() {
       },
     );
 
-    test('prefers a verified compatible differential package', () async {
-      final temporary = await Directory.systemTemp.createTemp(
-        'suelosar-differential-discovery-',
-      );
-      addTearDown(() => temporary.delete(recursive: true));
-      final oldBytes = utf8.encode('old executable');
-      final newBytes = utf8.encode('new executable');
-      final oldHelperBytes = utf8.encode('old helper');
-      final newHelperBytes = utf8.encode('new helper');
-      final localFile = File('${temporary.path}/installation-manifest.json');
-      final local = _localUpdateManifest(oldBytes, oldHelperBytes);
-      await localFile.writeAsString(jsonEncode(local));
-      final packageBytes = utf8.encode('controlled package bytes');
-      final packageSha = sha256.convert(packageBytes).toString();
-      final targetEntry = _manifestEntry('suelosar.exe', newBytes);
-      final targetHelperEntry = _manifestEntry(
-        'suelosar_update_helper.exe',
-        newHelperBytes,
-      );
-      final remote = <String, Object?>{
-        'schema_version': 1,
-        'version': '1.8.2+27',
-        'app_version': '1.8.2',
-        'build_number': 27,
-        'required_installation_schema': 1,
-        'minimum_supported_baseline': '1.8.1+26',
-        'platform': 'windows-x64',
-        'architecture': 'x64',
-        'renderer': 'flutter-map-fallback',
-        'compatibility_id': 'suelosar-windows-x64-v1',
-        'package': {
-          'name': WindowsDifferentialManifest.packageAssetName(
+    // Older clients can only read a tag without '+build'; both must work.
+    for (final tag in ['v1.8.2+27', 'v1.8.2']) {
+      test('prefers a verified compatible differential package ()', () async {
+        final temporary = await Directory.systemTemp.createTemp(
+          'suelosar-differential-discovery-',
+        );
+        addTearDown(() => temporary.delete(recursive: true));
+        final oldBytes = utf8.encode('old executable');
+        final newBytes = utf8.encode('new executable');
+        final oldHelperBytes = utf8.encode('old helper');
+        final newHelperBytes = utf8.encode('new helper');
+        final localFile = File('${temporary.path}/installation-manifest.json');
+        final local = _localUpdateManifest(oldBytes, oldHelperBytes);
+        await localFile.writeAsString(jsonEncode(local));
+        final install = Directory('${temporary.path}/install');
+        await install.create();
+        await File('${install.path}/suelosar.exe').writeAsBytes(oldBytes);
+        await File('${install.path}/suelosar_update_helper.exe')
+            .writeAsBytes(oldHelperBytes);
+        final archive = Archive()
+          ..add(ArchiveFile.bytes('suelosar.exe', newBytes))
+          ..add(
+            ArchiveFile.bytes('suelosar_update_helper.exe', newHelperBytes),
+          );
+        final packageBytes = ZipEncoder().encodeBytes(archive);
+        final packageSha = sha256.convert(packageBytes).toString();
+        final targetEntry = _manifestEntry('suelosar.exe', newBytes);
+        final targetHelperEntry = _manifestEntry(
+          'suelosar_update_helper.exe',
+          newHelperBytes,
+        );
+        final remote = <String, Object?>{
+          'schema_version': 1,
+          'version': '1.8.2+27',
+          'app_version': '1.8.2',
+          'build_number': 27,
+          'required_installation_schema': 1,
+          'minimum_supported_baseline': '1.8.1+26',
+          'platform': 'windows-x64',
+          'architecture': 'x64',
+          'renderer': 'flutter-map-fallback',
+          'compatibility_id': 'suelosar-windows-x64-v1',
+          'package': {
+            'name': WindowsDifferentialManifest.packageAssetName(
+              UpdateVersion.tryParse('1.8.2+27')!,
+              'flutter-map-fallback',
+            ),
+            'size': packageBytes.length,
+            'sha256': packageSha,
+            'files': [
+              {...targetEntry, 'change_type': 'modified'},
+              {...targetHelperEntry, 'change_type': 'modified'},
+            ],
+          },
+          'files': [targetEntry, targetHelperEntry],
+          'added_files': <String>[],
+          'modified_files': ['suelosar.exe', 'suelosar_update_helper.exe'],
+          'removed_files': <String>[],
+        };
+        final manifestBytes = utf8.encode(jsonEncode(remote));
+        final manifestName = WindowsDifferentialManifest.manifestAssetName(
+          UpdateVersion.tryParse('1.8.2+27')!,
+          'flutter-map-fallback',
+        );
+        final manifestAsset = _releaseAsset(
+          name: manifestName,
+          tag: tag,
+          bytes: manifestBytes,
+        );
+        final packageAsset = _releaseAsset(
+          name: WindowsDifferentialManifest.packageAssetName(
             UpdateVersion.tryParse('1.8.2+27')!,
             'flutter-map-fallback',
           ),
-          'size': packageBytes.length,
-          'sha256': packageSha,
-          'files': [
-            {...targetEntry, 'change_type': 'modified'},
-            {...targetHelperEntry, 'change_type': 'modified'},
-          ],
-        },
-        'files': [targetEntry, targetHelperEntry],
-        'added_files': <String>[],
-        'modified_files': ['suelosar.exe', 'suelosar_update_helper.exe'],
-        'removed_files': <String>[],
-      };
-      final manifestBytes = utf8.encode(jsonEncode(remote));
-      final manifestName = WindowsDifferentialManifest.manifestAssetName(
-        UpdateVersion.tryParse('1.8.2+27')!,
-        'flutter-map-fallback',
-      );
-      final manifestAsset = _releaseAsset(
-        name: manifestName,
-        tag: 'v1.8.2+27',
-        bytes: manifestBytes,
-      );
-      final packageAsset = _releaseAsset(
-        name: WindowsDifferentialManifest.packageAssetName(
-          UpdateVersion.tryParse('1.8.2+27')!,
-          'flutter-map-fallback',
-        ),
-        tag: 'v1.8.2+27',
-        bytes: packageBytes,
-        digest: packageSha,
-      );
-      final setup = _installerAsset(
-        version: '1.8.2+27',
-        digest: 'sha256:${List.filled(64, 'c').join()}',
-      );
-      final service = WindowsUpdateService(
-        isWindows: true,
-        installedVersionReader: () async => '1.8.1+26',
-        installationManifestResolver: () => localFile,
-        client: MockClient((request) async {
-          if (request.url.toString() == WindowsUpdateService.latestReleaseUrl) {
-            return http.Response(
-              jsonEncode(
-                _releaseJson(
-                  tag: 'v1.8.2+27',
-                  assets: [setup, manifestAsset, packageAsset],
+          tag: tag,
+          bytes: packageBytes,
+          digest: packageSha,
+        );
+        final setup = _installerAsset(
+          version: tag.substring(1),
+          digest: 'sha256:${List.filled(64, 'c').join()}',
+        );
+        final service = WindowsUpdateService(
+          isWindows: true,
+          installedVersionReader: () async => '1.8.1+26',
+          applicationExecutableResolver: () =>
+              File('${install.path}/suelosar.exe'),
+          temporaryDirectory: Directory('${temporary.path}/updates'),
+          installationManifestResolver: () => localFile,
+          client: MockClient((request) async {
+            if (request.url.toString() ==
+                WindowsUpdateService.latestReleaseUrl) {
+              return http.Response(
+                jsonEncode(
+                  _releaseJson(
+                    tag: tag,
+                    assets: [setup, manifestAsset, packageAsset],
+                  ),
                 ),
-              ),
-              200,
-            );
-          }
-          if (request.url.toString() == manifestAsset['browser_download_url']) {
-            return http.Response.bytes(manifestBytes, 200);
-          }
-          return http.Response('unexpected request', 404);
-        }),
-      );
+                200,
+              );
+            }
+            if (request.url.toString() ==
+                manifestAsset['browser_download_url']) {
+              return http.Response.bytes(manifestBytes, 200);
+            }
+            if (request.url.toString() ==
+                packageAsset['browser_download_url']) {
+              return http.Response.bytes(packageBytes, 200);
+            }
+            return http.Response('unexpected request', 404);
+          }),
+        );
 
-      final result = await service.checkForUpdates();
+        final result = await service.checkForUpdates();
 
-      expect(result.status, WindowsUpdateStatus.updateAvailable);
-      expect(result.usesDifferentialPackage, isTrue);
-      expect(result.downloadAsset?.name, packageAsset['name']);
-      expect(result.downloadSha256, packageSha);
-      expect(result.canDownload, isTrue);
-      service.close();
-    });
+        expect(result.status, WindowsUpdateStatus.updateAvailable);
+        expect(result.usesDifferentialPackage, isTrue);
+        expect(result.downloadAsset?.name, packageAsset['name']);
+        expect(result.downloadSha256, packageSha);
+        expect(result.canDownload, isTrue);
+
+        final download = await service.downloadUpdate(result);
+        expect(download.error?.message, isNull);
+        expect(download.differential, isTrue);
+        // The prepared package is still accepted after reopening the app.
+        expect(
+          await service.restoreDownloadedInstaller(
+            path: download.installerPath!,
+            expectedSha256: packageSha,
+            version: result.release!.updateVersion.toString(),
+          ),
+          isTrue,
+        );
+        service.close();
+      });
+    }
 
     test(
       'accepts a baseline helper already matching the target inventory',
@@ -1575,6 +1611,9 @@ WindowsUpdateService _service({
   installedVersionReader: () async => installed,
 );
 
+/// GitHub writes the '+' of a build number as %2B in release URLs.
+String _likeGitHub(String value) => value.replaceAll('+', '%2B');
+
 Map<String, Object?> _releaseJson({
   required String tag,
   required List<Map<String, Object?>> assets,
@@ -1589,7 +1628,8 @@ Map<String, Object?> _releaseJson({
   'published_at': '2026-11-01T12:00:00Z',
   'html_url':
       releaseUrl ??
-      'https://github.com/eljerexd/Web-SuelosAR/releases/tag/$tag',
+      'https://github.com/eljerexd/Web-SuelosAR/releases/tag/'
+          '${_likeGitHub(tag)}',
   'assets': assets,
 };
 
@@ -1644,7 +1684,8 @@ Map<String, Object?> _releaseAsset({
   'size': bytes.length,
   'digest': 'sha256:${digest ?? sha256.convert(bytes)}',
   'browser_download_url':
-      'https://github.com/eljerexd/Web-SuelosAR/releases/download/$tag/$name',
+      'https://github.com/eljerexd/Web-SuelosAR/releases/download/'
+      '${_likeGitHub(tag)}/${_likeGitHub(name)}',
 };
 
 WindowsReleaseInfo _releaseInfo() => WindowsReleaseInfo(

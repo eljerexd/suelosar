@@ -184,7 +184,12 @@ class WindowsDifferentialManifest {
         version.buildNumber == null ||
         versionText != version.toString() ||
         expected == null ||
-        version.toString() != expected.toString() ||
+        // A release tagged without '+build' (the only form older clients can
+        // read) takes the build from the manifest.
+        version.semanticVersion.toDisplayString() !=
+            expected.semanticVersion.toDisplayString() ||
+        (expected.buildNumber != null &&
+            version.buildNumber != expected.buildNumber) ||
         !targetIsNewerThanBaseline ||
         !WindowsDifferentialManifest.supportsDifferentialTarget(version) ||
         !baseline.isStable ||
