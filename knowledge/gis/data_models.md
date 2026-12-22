@@ -16,7 +16,7 @@
 | Resolución a nombre | Identidad | Código → nombre por índice | Identidad | Identidad (nombre ya en el JSON) |
 | PDF | Un archivo por serie | Un PDF consolidado, rango de páginas por **código** | Un PDF consolidado, rango de páginas por **nombre** | Un PDF consolidado de 70 fichas por serie, estado `review` |
 | Carpeta | `assets/pdfs/` | `assets/pdfs_santa_fe/` | `assets/pdfs_cordoba/` | `assets/pdfs_san_luis/` |
-| Índice | `assets/data/soil_maps.json` (386 entradas) y nombres de archivo | `santa_fe_series_index.json` (213 series) | `cordoba_series_index.json` (409 series, 833 páginas) | `san_luis_series_catalog.json` (70 series, 144 páginas) |
+| Índice | `assets/data/soil_maps.json` (403 entradas) y nombres de archivo | `santa_fe_series_index.json` (213 series) | `cordoba_series_index.json` (409 series, 833 páginas) | `san_luis_series_catalog.json` (70 series, 144 páginas) |
 | Resolver | `BuenosAiresSeriesResolver` | `SantaFeSeriesResolver` | `CordobaSeriesResolver` | `SanLuisSeriesResolver` (por ID de serie) |
 | Metadatos extra | `buenos_aires_feature_metadata.json` (2.815 entradas, clave `[OBJECTID, SIMBC]`) | — | `cordoba_feature_metadata.json` (1.423, clave `OBJECTID`, verifica `SIMBC`) y suplemento de porcentajes (3 unidades) | — |
 

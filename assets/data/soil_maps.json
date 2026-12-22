@@ -4244,5 +4244,192 @@
         "memory":  null,
         "map":  null,
         "notes":  ""
+    },
+    {
+        "id":  386,
+        "name":  "Barga",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "Barga.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  387,
+        "name":  "C-101 RP",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "C-101_RP.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  388,
+        "name":  "C-104 RP",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "C-104_RP.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  389,
+        "name":  "C-105 RP",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "C-105_RP.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  390,
+        "name":  "C-107 RP",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "C-107_RP.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  391,
+        "name":  "C-109 RP",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "C-109_RP.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  392,
+        "name":  "C-111 RP",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "C-111_RP.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  393,
+        "name":  "C-114 RP",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "C-114_RP.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  394,
+        "name":  "Cardenal Cagliero",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "Cardenal_Cagliero.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  395,
+        "name":  "Complejo de suelos aluviales del arroyo Chasicó",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "Complejo_de_suelos_aluviales_del_arroyo_Chasicó.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  396,
+        "name":  "Emilio Lamarca",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "Emilio_Lamarca.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  397,
+        "name":  "La Erita",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "La_Erita.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  398,
+        "name":  "Los Cuatro Hermanos",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "Los_Cuatro_Hermanos.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  399,
+        "name":  "Miguel Ángel",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "Miguel_Angel.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  400,
+        "name":  "Pradere",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "Pradere.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  401,
+        "name":  "Rancho Alegre",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "Rancho_Alegre.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
+    },
+    {
+        "id":  402,
+        "name":  "Stroeder",
+        "province":  "",
+        "department":  "",
+        "scale":  "",
+        "pdf":  "Stroeder.pdf",
+        "memory":  null,
+        "map":  null,
+        "notes":  ""
     }
 ]
