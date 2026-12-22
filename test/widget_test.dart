@@ -1412,7 +1412,7 @@ void main() {
         .widgetList<PolygonLayer>(find.byType(PolygonLayer))
         .expand((layer) => layer.polygons)
         .firstWhere((polygon) => polygon.points.length == 3);
-    expect(hoveredArea.borderStrokeWidth, 4.5);
+    expect(hoveredArea.borderStrokeWidth, 3);
     await tester.tap(
       find.byKey(const ValueKey('select-saved-measurement-saved-area')),
     );
@@ -2759,10 +2759,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(
-      find.text('Cartografía de Suelos de la Provincia de Buenos Aires'),
-      findsOneWidget,
-    );
+    expect(find.text('Cartografía de suelos de Argentina'), findsOneWidget);
     expect(find.text('Mapa de Suelos'), findsOneWidget);
     expect(find.text('Cartas de Suelo'), findsOneWidget);
     expect(find.byKey(const ValueKey('module-favorites')), findsNothing);

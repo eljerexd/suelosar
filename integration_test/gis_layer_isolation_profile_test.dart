@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io' show Platform;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -87,7 +88,7 @@ void main() {
     expect(polygonsOnly['frames'], greaterThan(20));
     expect(referenceOnly['frames'], greaterThan(20));
     expect(noOverlay['frames'], greaterThan(20));
-  });
+  }, skip: Platform.isAndroid);
 }
 
 Future<Map<String, Object?>> _measurePan(

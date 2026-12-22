@@ -80,6 +80,7 @@ import 'pmtiles_delivery.dart';
 import 'province_config.dart';
 import 'san_luis_province_config.dart';
 import 'san_luis_unit_composition_repository.dart';
+import 'widgets/measurement_drag_overlay.dart';
 import 'widgets/san_luis_unit_details.dart';
 import 'series_resolver.dart';
 import 'widgets/expandable_tools_fab.dart';
@@ -299,6 +300,9 @@ class _GisMapScreenState extends State<GisMapScreen>
   // whenever a new transient hint starts.
   bool _transientMapHintLinkPressed = false;
   int? _draggedAreaVertexIndex;
+  // Mantiene el dibujo de Flutter mientras el motor vuelve a pintar el suyo.
+  Timer? _dragOverlayLinger;
+  List<SoilMapMeasurementMarker> _measurementMarkers = const [];
   bool _suppressNextMapTap = false;
   MeasurementColorOption _measurementColor = MeasurementColorOption.blue;
   GisFeature? _currentLocationFeature;
@@ -690,6 +694,7 @@ class _GisMapScreenState extends State<GisMapScreen>
 
   @override
   void dispose() {
+    _dragOverlayLinger?.cancel();
     final handler = _mapLibreFlutterErrorHandler;
     if (handler != null && identical(FlutterError.onError, handler)) {
       FlutterError.onError = _previousFlutterErrorHandler;
@@ -936,7 +941,7 @@ class _GisMapScreenState extends State<GisMapScreen>
                         ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                   Text(
-                    'Provincia de Buenos Aires',
+                    'Argentina',
                     style: Theme.of(context).textTheme.labelMedium
                         ?.copyWith(color: colorScheme.onSurfaceVariant),
                   ),
@@ -1973,9 +1978,11 @@ class _GisMapScreenState extends State<GisMapScreen>
         ),
       );
     }
+    _measurementMarkers = markers;
     _mapEngine.setMeasurementGeometry(
       distancePoints: showsMeasurement ? _distanceMeasurementPoints : const [],
       areaPoints: showsMeasurement ? _areaMeasurementPoints : const [],
+      geometryDrawnByCaller: _draggedAreaVertexIndex != null,
       color: _measurementColor.color,
       markers: markers,
     );
@@ -2280,7 +2287,31 @@ class _GisMapScreenState extends State<GisMapScreen>
             if (!_disableGisTilePipelineForDiagnostic &&
                 !_mapVisualsPaused &&
                 renderedMeasurementMode != null &&
-                _hasMeasurementPoints)
+                _hasMeasurementPoints) ...[
+              if (_mapEngine.rendersSoilPolygonsInternally &&
+                  (_draggedAreaVertexIndex != null ||
+                      _dragOverlayLinger != null))
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: ValueListenableBuilder<_MapViewportState>(
+                      valueListenable: _mapViewportState,
+                      builder: (context, _, _) => CustomPaint(
+                        key: const ValueKey('measurement-drag-overlay'),
+                        painter: MeasurementDragOverlay(
+                          points:
+                              renderedMeasurementMode == _MeasurementMode.area
+                              ? _areaMeasurementPoints
+                              : _distanceMeasurementPoints,
+                          isArea:
+                              renderedMeasurementMode == _MeasurementMode.area,
+                          color: _measurementColor.color,
+                          markers: _measurementMarkers,
+                          project: _mapEngine.latLngToScreenOffset,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               _MeasurementLayer(
                 mode: renderedMeasurementMode,
                 isEditing: measurementMode != null,
@@ -2308,6 +2339,7 @@ class _GisMapScreenState extends State<GisMapScreen>
                 renderFlutterGeometry:
                     !_mapEngine.rendersSoilPolygonsInternally,
               ),
+            ],
           ],
         ),
         if (!_mapVisualsPaused) _buildGisStartupOverlay(),
@@ -3143,7 +3175,7 @@ class _GisMapScreenState extends State<GisMapScreen>
         context,
         message: 'Medición guardada.',
         type: AppNotificationType.success,
-        bottomOffset: 180,
+        bottomOffset: 208,
       ),
     );
   }
@@ -3264,7 +3296,7 @@ class _GisMapScreenState extends State<GisMapScreen>
           context,
           message: 'No se pudo exportar la medición.',
           type: AppNotificationType.error,
-          bottomOffset: 120,
+          bottomOffset: 208,
         ),
       );
     }
@@ -3379,6 +3411,8 @@ class _GisMapScreenState extends State<GisMapScreen>
   }
 
   void _startAreaVertexDrag(int index, Offset globalPosition) {
+    _dragOverlayLinger?.cancel();
+    _dragOverlayLinger = null;
     setState(() {
       _draggedAreaVertexIndex = index;
       _suppressNextMapTap = true;
@@ -3483,6 +3517,11 @@ class _GisMapScreenState extends State<GisMapScreen>
     }
     setState(() {
       _draggedAreaVertexIndex = null;
+    });
+    if (!_mapEngine.rendersSoilPolygonsInternally) return;
+    _dragOverlayLinger?.cancel();
+    _dragOverlayLinger = Timer(const Duration(milliseconds: 200), () {
+      if (mounted) setState(() => _dragOverlayLinger = null);
     });
   }
 
@@ -3631,7 +3670,7 @@ class _GisMapScreenState extends State<GisMapScreen>
       context,
       message: 'El polígono no puede cruzarse.',
       type: AppNotificationType.warning,
-      bottomOffset: 180,
+      bottomOffset: 208,
     ).whenComplete(() {
       _isInvalidMeasurementWarningVisible = false;
     });

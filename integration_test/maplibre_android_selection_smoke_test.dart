@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -104,7 +105,7 @@ void main() {
     expect(selected.single.id, expected.id);
     expect(engine.debugVisibleSelectionLayerIds, hasLength(1));
     expect(tester.takeException(), isNull);
-  });
+  }, skip: !Platform.isAndroid);
 }
 
 LatLng _interiorPoint(GisFeature feature) {

@@ -6,8 +6,10 @@ Future<bool> confirmDestructiveAction(
   BuildContext context, {
   required String title,
   required String message,
+  // Para borrados que no se pueden deshacer sin volver a descargar.
+  bool alwaysConfirm = false,
 }) async {
-  if (!SettingsService.instance.confirmBeforeDeleting) {
+  if (!alwaysConfirm && !SettingsService.instance.confirmBeforeDeleting) {
     return true;
   }
 

@@ -137,3 +137,7 @@ Describen momentos anteriores; no usarlos como estado actual.
 
 Commits de la incorporación: `2fa0161` (19/08, motor paralelo), `ae16b75` (08/09, se quitó el
 experimental), `6860fda` (06/11, reintegrado).
+
+## Arrastre de mediciones (2026-12-22)
+
+El motor nativo aplica cada geometría de forma asíncrona. Mientras se arrastra un vértice (y 200 ms después de soltarlo), Flutter dibuja líneas, relleno y círculos con `MeasurementDragOverlay`, y el motor recibe `geometryDrawnByCaller` para no dibujarlos. La detección del toque no cambia. FlutterMap no se ve afectado.

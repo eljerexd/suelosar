@@ -17,6 +17,27 @@ void main() {
       CordobaPmtilesDelivery.instance,
     ];
 
+    if (!usesOnDemandPmtilesDelivery) {
+      // Escritorio (sin entrega Play): los PMTiles están en disco, el estado
+      // inicial es available y download() es no-op. El flujo
+      // notInstalled → downloading → available es solo de Android.
+      expect(
+        deliveries.map((delivery) => delivery.status),
+        everyElement(PmtilesDeliveryStatus.available),
+      );
+      await Future.wait(deliveries.map((delivery) => delivery.checkStatus()));
+      expect(
+        deliveries.map((delivery) => delivery.status),
+        everyElement(PmtilesDeliveryStatus.available),
+      );
+      await Future.wait(deliveries.map((delivery) => delivery.download()));
+      expect(
+        deliveries.map((delivery) => delivery.status),
+        everyElement(PmtilesDeliveryStatus.available),
+      );
+      return;
+    }
+
     expect(
       deliveries.map((delivery) => delivery.status),
       everyElement(PmtilesDeliveryStatus.notInstalled),

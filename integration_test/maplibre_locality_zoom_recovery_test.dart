@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io' show Platform;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -428,8 +429,10 @@ void main() {
       );
     }
 
+    // GisMapScreen libera el motor que recibe al desmontarse; no se vuelve a
+    // llamar dispose() aquí (un segundo dispose() dispara el assert de
+    // ChangeNotifier sobre _cameraRevision).
     await tester.pumpWidget(const MaterialApp(home: SizedBox()));
-    engine.dispose();
     engine = MapLibreEngine();
     await tester.pumpWidget(
       MaterialApp(
@@ -555,6 +558,14 @@ Future<void> _screenshot(
   String name,
 ) async {
   await tester.pump(const Duration(milliseconds: 100));
+  // En escritorio binding.takeScreenshot no está soportado (MissingPlugin).
+  // Esos puntos siguen verificados por las aserciones de la prueba (símbolos,
+  // zoom, posición y recuperación); en Windows no hay evidencia visual y no se
+  // declara validación visual para estos checkpoints.
+  if (!Platform.isAndroid) {
+    debugPrint('LOCALITY_CHECKPOINT_NO_VISUAL_EVIDENCE $name');
+    return;
+  }
   await binding.takeScreenshot(name);
 }
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show Platform;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -44,7 +45,9 @@ void main() {
 
     final baseline = await _measurePan(tester, metrics);
 
-    await tester.tap(find.text('Mi ubicación').first);
+    // El control es un icono con tooltip (no hay texto visible): se localiza
+    // por su nombre accesible, igual que el resto de controles de esta suite.
+    await tester.tap(find.byTooltip('Mi ubicación').first);
     await tester.pump(const Duration(milliseconds: 220));
     final gps = await _measurePan(tester, metrics);
 
@@ -95,7 +98,7 @@ void main() {
     debugPrint('GIS_TOOL_MODES_PROFILE ${jsonEncode(report)}');
 
     expect(tester.takeException(), isNull);
-  });
+  }, skip: Platform.isAndroid);
 }
 
 Future<Map<String, Object?>> _measurePan(

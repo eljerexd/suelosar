@@ -246,8 +246,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   maxWidth: 420,
                                 ),
                                 child: Text(
-                                  'Cartografía de Suelos de la '
-                                  'Provincia de Buenos Aires',
+                                  'Cartografía de suelos de Argentina',
                                   textAlign: TextAlign.center,
                                   style: Theme.of(context).textTheme.bodyLarge
                                       ?.copyWith(

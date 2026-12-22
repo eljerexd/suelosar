@@ -50,8 +50,8 @@ void main() {
   test('each saved state maps to its established width and round geometry', () {
     for (final (state, lineWidth, areaWidth) in [
       (SavedMeasurementVisualState.normal, 4.0, 3.0),
-      (SavedMeasurementVisualState.hovered, 5.5, 4.5),
-      (SavedMeasurementVisualState.selected, 8.0, 6.0),
+      (SavedMeasurementVisualState.hovered, 4.5, 3.0),
+      (SavedMeasurementVisualState.selected, 5.0, 3.0),
     ]) {
       final saved = MeasurementRenderStyles.saved(state);
       final line = MapLibreMeasurementStyles.line(

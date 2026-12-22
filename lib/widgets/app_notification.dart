@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../constants/app_icons.dart';
@@ -22,12 +21,6 @@ abstract final class AppNotification {
     if (overlay == null) return Future<void>.value();
 
     final mediaQuery = MediaQuery.of(context);
-    final isDesktop =
-        mediaQuery.size.width >= 700 &&
-        (kIsWeb ||
-            defaultTargetPlatform == TargetPlatform.windows ||
-            defaultTargetPlatform == TargetPlatform.macOS ||
-            defaultTargetPlatform == TargetPlatform.linux);
     final completer = Completer<void>();
     _activeCompleter = completer;
     late final OverlayEntry entry;
@@ -35,7 +28,6 @@ abstract final class AppNotification {
       builder: (overlayContext) => _NotificationOverlay(
         message: message,
         type: type,
-        isDesktop: isDesktop,
         bottom: bottomOffset + mediaQuery.padding.bottom,
         duration: _durationFor(type),
         onComplete: () => _finishEntry(entry, remove: true),
@@ -74,7 +66,6 @@ class _NotificationOverlay extends StatefulWidget {
   const _NotificationOverlay({
     required this.message,
     required this.type,
-    required this.isDesktop,
     required this.bottom,
     required this.duration,
     required this.onComplete,
@@ -83,7 +74,6 @@ class _NotificationOverlay extends StatefulWidget {
 
   final String message;
   final AppNotificationType type;
-  final bool isDesktop;
   final double bottom;
   final Duration duration;
   final VoidCallback onComplete;
@@ -121,7 +111,7 @@ class _NotificationOverlayState extends State<_NotificationOverlay>
 
   @override
   Widget build(BuildContext context) {
-    final colors = _colors(widget.type, Theme.of(context).colorScheme);
+    final colors = _colors(widget.type);
     final notification = AnimatedBuilder(
       animation: _entrance,
       builder: (context, child) => Opacity(
@@ -134,27 +124,22 @@ class _NotificationOverlayState extends State<_NotificationOverlay>
       child: Material(
         color: colors.background,
         elevation: 5,
-        shadowColor: Theme.of(
-          context,
-        ).colorScheme.shadow.withValues(alpha: 0.2),
+        shadowColor: Theme.of(context).colorScheme.shadow
+            .withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(14),
         child: Container(
           constraints: const BoxConstraints(maxWidth: 420),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: BoxDecoration(
-            border: Border.all(color: colors.border),
-            borderRadius: BorderRadius.circular(14),
-          ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(colors.icon, size: 19, color: colors.foreground),
+              Icon(colors.icon, size: 19, color: Colors.white),
               const SizedBox(width: 9),
               Flexible(
                 child: Text(
                   widget.message,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colors.foreground,
+                    color: Colors.white,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -165,57 +150,39 @@ class _NotificationOverlayState extends State<_NotificationOverlay>
       ),
     );
 
+    // Centrado abajo en todas las plataformas, igual que los paneles del mapa.
     return Positioned(
       left: 20,
-      right: widget.isDesktop ? null : 20,
+      right: 20,
       bottom: widget.bottom,
-      child: widget.isDesktop
-          ? notification
-          : Align(alignment: Alignment.bottomCenter, child: notification),
+      child: Align(alignment: Alignment.bottomCenter, child: notification),
     );
   }
 
-  _NotificationColors _colors(
-    AppNotificationType type,
-    ColorScheme colorScheme,
-  ) => switch (type) {
-    AppNotificationType.success => _NotificationColors(
-      background: const Color(0xFFF1F5EB),
-      foreground: const Color(0xFF445538),
-      border: const Color(0xFFB9C8AA),
+  // Fondos oscuros con texto blanco para que se distingan sobre el mapa claro.
+  _NotificationColors _colors(AppNotificationType type) => switch (type) {
+    AppNotificationType.success => const _NotificationColors(
+      background: Color(0xFF5E7045),
       icon: AppIcons.success,
     ),
-    AppNotificationType.information => _NotificationColors(
-      background: colorScheme.surfaceContainerLow,
-      foreground: colorScheme.onSurface,
-      border: colorScheme.outlineVariant,
+    AppNotificationType.information => const _NotificationColors(
+      background: Color(0xFF3F463A),
       icon: AppIcons.information,
     ),
     AppNotificationType.warning => const _NotificationColors(
-      background: Color(0xFFFFF6E8),
-      foreground: Color(0xFF725119),
-      border: Color(0xFFE4C78E),
+      background: Color(0xFF8A6116),
       icon: AppIcons.warning,
     ),
     AppNotificationType.error => const _NotificationColors(
-      background: Color(0xFFFFF0ED),
-      foreground: Color(0xFF7B352E),
-      border: Color(0xFFE0B0A9),
+      background: Color(0xFF9A3F36),
       icon: AppIcons.error,
     ),
   };
 }
 
 class _NotificationColors {
-  const _NotificationColors({
-    required this.background,
-    required this.foreground,
-    required this.border,
-    required this.icon,
-  });
+  const _NotificationColors({required this.background, required this.icon});
 
   final Color background;
-  final Color foreground;
-  final Color border;
   final IconData icon;
 }

@@ -24,3 +24,14 @@
   declara 833. Manda el índice; el comentario está desactualizado.
 - "Suelos menores" o "roca expuesta" no son series y no tienen PDF.
 - Los informes de `data/provinces/cordoba/` citados por la auditoría del 08/11 no están en esta rama.
+
+## Paisaje en la ficha GIS (2026-12-22)
+
+- El PMTiles solo trae `PAISAJE` en 52 de 1.959 unidades.
+- `assets/data/cordoba_unit_landscapes.json` (clave `OBJECTID`, verificada con `SIMBC`) completa 1.162 más
+  con la descripción de la unidad cartográfica de las cartas 1:50.000 de `suelos.cba.gov.ar`: 1008 de la
+  hoja donde está la unidad y 154 de la hoja más cercana que describe ese símbolo.
+- Sin paisaje: 745 = 545 polígonos sin símbolo (por ubicación, en su mayoría pueblos, ríos y lagunas) + 200 con símbolo sin descripción hallada.
+- Cartas descargadas: `Desktop\DESARROLLO SUELOSAR\Cordoba\cartas_sitio` (fuera del repositorio).
+- El texto es un resumen: las primeras oraciones de la carta, hasta unos 350 caracteres, sin reescribir.
+- Lo aplica `CordobaFeatureMetadataRepository` al abrir la ficha; el mapa no cambia.

@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,7 +21,13 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('Mapa de suelos'), findsOneWidget);
+    // El motor por defecto es FlutterMap en todas las plataformas: MapLibre
+    // solo se usa con --dart-define SUelosAR_MAPLIBRE_NATIVE=true.
+    // El título depende de la orientación: en Android vertical es «Mapa».
     expect(find.byType(FlutterMap), findsOneWidget);
+    expect(
+      find.text(Platform.isAndroid ? 'Mapa' : 'Mapa de suelos'),
+      findsOneWidget,
+    );
   });
 }

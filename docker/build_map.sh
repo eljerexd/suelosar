@@ -39,6 +39,10 @@ MEDIUM_MAX_ZOOM="${MEDIUM_MAX_ZOOM:-10}"
 INTERMEDIATE_MAX_ZOOM="${INTERMEDIATE_MAX_ZOOM:-12}"
 SOURCE_SHAPEFILE="${SOURCE_SHAPEFILE:-}"
 SOURCE_SRS="${SOURCE_SRS:-}"
+# Optional: numeric attribute whose value becomes the MVT feature id
+# (Tippecanoe --use-attribute-for-id). Empty keeps --generate-ids sequential
+# ids, i.e. the original behavior for every existing dataset.
+ID_ATTRIBUTE="${ID_ATTRIBUTE:-}"
 # Comma-separated subset of the required attributes below that may be
 # present as an empty column (schema still enforced) instead of needing at
 # least one populated sample. Empty by default: every dataset that does not
@@ -76,7 +80,7 @@ if [[ -n "${SOURCE_SHAPEFILE}" ]]; then
   fi
 else
   mapfile -d '' SHAPEFILES < <(
-    find "${INPUT_DIR}" -maxdepth 1 -type f -iname '*.shp' -print0
+    find "${INPUT_DIR}" -maxdepth 1 -type f \( -iname '*.shp' -o -iname '*.gpkg' \) -print0
   )
 
   if (( ${#SHAPEFILES[@]} == 0 )); then
@@ -92,13 +96,24 @@ fi
 [[ -f "${SOURCE_SHAPEFILE}" ]] || fail "Shapefile not found: ${SOURCE_SHAPEFILE}"
 
 SOURCE_BASE="${SOURCE_SHAPEFILE%.*}"
-find_sidecar "${SOURCE_BASE}" dbf >/dev/null \
-  || fail "Required .dbf sidecar is missing."
-find_sidecar "${SOURCE_BASE}" shx >/dev/null \
-  || fail "Required .shx sidecar is missing."
-if [[ -z "${SOURCE_SRS}" ]]; then
-  find_sidecar "${SOURCE_BASE}" prj >/dev/null \
-    || fail "A .prj sidecar or SOURCE_SRS is required."
+# Shapefile sidecars are required only for .shp input. A GeoPackage carries
+# its own attributes and CRS, so GDAL reads it directly.
+if [[ "${SOURCE_SHAPEFILE,,}" == *.shp ]]; then
+  find_sidecar "${SOURCE_BASE}" dbf >/dev/null \
+    || fail "Required .dbf sidecar is missing."
+  find_sidecar "${SOURCE_BASE}" shx >/dev/null \
+    || fail "Required .shx sidecar is missing."
+  if [[ -z "${SOURCE_SRS}" ]]; then
+    find_sidecar "${SOURCE_BASE}" prj >/dev/null \
+      || fail "A .prj sidecar or SOURCE_SRS is required."
+  fi
+elif [[ "${SOURCE_SHAPEFILE,,}" != *.gpkg ]]; then
+  fail "Unsupported source format (expected .shp or .gpkg): ${SOURCE_SHAPEFILE}"
+fi
+
+if [[ -n "${ID_ATTRIBUTE}" ]]; then
+  [[ "${ID_ATTRIBUTE}" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] \
+    || fail "ID_ATTRIBUTE must be a plain attribute name."
 fi
 
 WORK_DIR="$(mktemp -d /tmp/suelosar-gis.XXXXXX)"
@@ -243,6 +258,14 @@ COMMON_OPTIONS=(
   --read-parallel
   --no-progress-indicator
 )
+if [[ -n "${ID_ATTRIBUTE}" ]]; then
+  # FlatGeobuf input reaches Tippecanoe as strings, so the numeric text must
+  # be converted explicitly; otherwise the id silently falls back to sequence.
+  COMMON_OPTIONS+=(
+    --use-attribute-for-id="${ID_ATTRIBUTE}"
+    --convert-stringified-ids-to-numbers
+  )
+fi
 
 log "Building low-detail LOD (z${MIN_ZOOM}-z${LOW_MAX_ZOOM})"
 tippecanoe \

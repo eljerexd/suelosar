@@ -35,15 +35,17 @@ abstract final class MeasurementRenderStyles {
     areaOutline: MeasurementStrokeStyle(width: 3),
     distance: MeasurementStrokeStyle(width: 4),
   );
+  // Al guardar, la medición queda seleccionada: el borde no engrosa y la
+  // selección se nota por el relleno (en distancias, apenas por el ancho).
   static const hoveredSaved = SavedMeasurementRenderStyle(
     areaFillOpacity: 0.34,
-    areaOutline: MeasurementStrokeStyle(width: 4.5),
-    distance: MeasurementStrokeStyle(width: 5.5),
+    areaOutline: MeasurementStrokeStyle(width: 3),
+    distance: MeasurementStrokeStyle(width: 4.5),
   );
   static const selectedSaved = SavedMeasurementRenderStyle(
     areaFillOpacity: 0.42,
-    areaOutline: MeasurementStrokeStyle(width: 6),
-    distance: MeasurementStrokeStyle(width: 8),
+    areaOutline: MeasurementStrokeStyle(width: 3),
+    distance: MeasurementStrokeStyle(width: 5),
   );
 
   static SavedMeasurementRenderStyle saved(SavedMeasurementVisualState state) =>

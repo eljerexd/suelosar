@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -92,37 +93,50 @@ void main() {
     );
     expect(active, hasLength(3));
 
-    engine.setProvinceBoundaryHighlight(
-      coverageId: 'test-province',
-      rings: const [
-        [LatLng(-34.0, -58.0), LatLng(-35.0, -58.0), LatLng(-35.0, -59.0)],
-      ],
-      fillColor: const Color(0x1A62695C),
-      borderColor: const Color(0x73765D83),
-    );
-    await engine.debugSyncProvinceHighlights();
-    final provinceSnapshot = engine.debugProvinceHighlightData!;
-    expect(
-      engine.debugProvinceHighlightLayerIds,
-      containsAll({
-        'suelosar-province-highlight-fill',
-        'suelosar-province-highlight-outline',
-      }),
-    );
-    final provinceFeature =
-        ((jsonDecode(provinceSnapshot) as Map)['features'] as List)
-            .cast<Map<String, dynamic>>()
-            .singleWhere((feature) => feature['id'] == 'test-province');
-    expect(provinceFeature['geometry']['type'], 'MultiPolygon');
-    expect(provinceFeature['geometry']['coordinates'][0][0], [
-      [-58.0, -34.0],
-      [-58.0, -35.0],
-      [-59.0, -35.0],
-      [-58.0, -34.0],
-    ]);
-    engine.move(engine.camera.center, engine.camera.zoom + 0.25);
-    await tester.pump();
-    expect(engine.debugProvinceHighlightData, provinceSnapshot);
+    // El resaltado de provincia (contorno previo a la descarga del PMTiles) hoy
+    // solo se aplica en Android: MapLibreEngine.setProvinceBoundaryHighlight
+    // retorna sin hacer nada en otras plataformas, y el código no documenta
+    // por qué. En Windows esta parte es NOT_APPLICABLE: no cuenta como éxito
+    // ni como fallo de la medición.
+    if (defaultTargetPlatform != TargetPlatform.android) {
+      // ignore: avoid_print
+      print(
+        'NOT_APPLICABLE: resaltado de provincia solo se aplica en Android '
+        '(plataforma: $defaultTargetPlatform).',
+      );
+    } else {
+      engine.setProvinceBoundaryHighlight(
+        coverageId: 'test-province',
+        rings: const [
+          [LatLng(-34.0, -58.0), LatLng(-35.0, -58.0), LatLng(-35.0, -59.0)],
+        ],
+        fillColor: const Color(0x1A62695C),
+        borderColor: const Color(0x73765D83),
+      );
+      await engine.debugSyncProvinceHighlights();
+      final provinceSnapshot = engine.debugProvinceHighlightData!;
+      expect(
+        engine.debugProvinceHighlightLayerIds,
+        containsAll({
+          'suelosar-province-highlight-fill',
+          'suelosar-province-highlight-outline',
+        }),
+      );
+      final provinceFeature =
+          ((jsonDecode(provinceSnapshot) as Map)['features'] as List)
+              .cast<Map<String, dynamic>>()
+              .singleWhere((feature) => feature['id'] == 'test-province');
+      expect(provinceFeature['geometry']['type'], 'MultiPolygon');
+      expect(provinceFeature['geometry']['coordinates'][0][0], [
+        [-58.0, -34.0],
+        [-58.0, -35.0],
+        [-59.0, -35.0],
+        [-58.0, -34.0],
+      ]);
+      engine.move(engine.camera.center, engine.camera.zoom + 0.25);
+      await tester.pump();
+      expect(engine.debugProvinceHighlightData, provinceSnapshot);
+    }
 
     engine.setSavedMeasurementGeometry(
       measurements: [

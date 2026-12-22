@@ -25,8 +25,72 @@ class CordobaFeatureMetadataRepository {
 
   final AssetBundle _assetBundle;
   Future<Map<String, Map<String, Object?>>>? _indexFuture;
+  Future<Map<String, ({String symbol, String text})>>? _landscapesFuture;
 
-  Future<GisFeature> enrichCardFeature(GisFeature feature) async {
+  Future<GisFeature> enrichCardFeature(GisFeature feature) async =>
+      _withLandscape(await _withMetadata(feature));
+
+  /// The map only carries `PAISAJE` for a few units; the rest comes from the
+  /// unit description in the soil survey sheet where each unit lies.
+  Future<GisFeature> _withLandscape(GisFeature feature) async {
+    if (_hasValue(feature.properties['PAISAJE'])) return feature;
+    final objectId = _integer(feature.properties['OBJECTID']);
+    final symbol = _text(feature.properties['SIMBC']);
+    if (objectId == null || symbol == null) return feature;
+    final ({String symbol, String text})? landscape;
+    try {
+      landscape = (await (_landscapesFuture ??=
+          _loadLandscapes()))[objectId.toString()];
+    } catch (error) {
+      // The rest of the card must not be lost over a missing description.
+      debugPrint('Córdoba landscapes unavailable: $error');
+      return feature;
+    }
+    if (landscape == null || landscape.symbol != symbol) return feature;
+    return _copyWith(feature, {
+      ...feature.properties,
+      'PAISAJE': landscape.text,
+    });
+  }
+
+  Future<Map<String, ({String symbol, String text})>> _loadLandscapes() async {
+    final decoded = jsonDecode(
+      await _assetBundle.loadString(AssetPaths.cordobaUnitLandscapes),
+    );
+    if (decoded is! Map ||
+        decoded['version'] != 1 ||
+        decoded['province'] != 'cordoba' ||
+        decoded['identityField'] != 'OBJECTID' ||
+        decoded['texts'] is! List ||
+        decoded['units'] is! Map) {
+      throw const FormatException('Invalid Córdoba landscape index.');
+    }
+    final texts = [
+      for (final item in decoded['texts'] as List)
+        '${item['landscape']}\n\n'
+            'Fuente: Carta de Suelos, Hoja ${item['hoja']} (INTA).',
+    ];
+    return {
+      for (final item in (decoded['units'] as Map).entries)
+        item.key as String: (
+          symbol: item.value['SIMBC'] as String,
+          text: texts[item.value['text'] as int],
+        ),
+    };
+  }
+
+  static GisFeature _copyWith(
+    GisFeature feature,
+    Map<String, Object?> properties,
+  ) => GisFeature(
+    id: feature.id,
+    geometry: feature.geometry,
+    properties: Map<String, Object?>.unmodifiable(properties),
+    locality: feature.locality,
+    soilMapId: feature.soilMapId,
+  );
+
+  Future<GisFeature> _withMetadata(GisFeature feature) async {
     final objectId = _integer(feature.properties['OBJECTID']);
     if (objectId == null) return feature;
 
@@ -55,13 +119,7 @@ class CordobaFeatureMetadataRepository {
     }
     if (!changed) return feature;
 
-    return GisFeature(
-      id: feature.id,
-      geometry: feature.geometry,
-      properties: Map<String, Object?>.unmodifiable(properties),
-      locality: feature.locality,
-      soilMapId: feature.soilMapId,
-    );
+    return _copyWith(feature, properties);
   }
 
   Future<Map<String, Map<String, Object?>>> _loadIndex() async {

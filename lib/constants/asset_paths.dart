@@ -55,6 +55,8 @@ class AssetPaths {
       'assets/data/cordoba_feature_metadata.json';
   static const String cordobaSeriesPercentageSupplement =
       'assets/data/cordoba_series_percentage_supplement.json';
+  static const String cordobaUnitLandscapes =
+      'assets/data/cordoba_unit_landscapes.json';
   static const String cordobaSeriesPdf =
       'assets/pdfs_cordoba/cordoba_series.pdf';
   static const String cordobaAgronomicReferenceMap =

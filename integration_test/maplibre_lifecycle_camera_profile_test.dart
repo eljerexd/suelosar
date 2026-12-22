@@ -37,12 +37,16 @@ void main() {
         home: GisMapScreen(repository: repository, engine: engine),
       ),
     );
+    // Arranque en frío: en el emulador Android MapLibre tarda más de los 10 s
+    // del valor por defecto. Se da hasta 60 s; las aserciones posteriores no
+    // cambian.
     await _waitUntil(
       tester,
       () =>
           engine.debugReferenceBasemapLoaded &&
           engine.debugReferenceLabelSpritesReady &&
           engine.debugNativeAnnotationLayersReady,
+      attempts: 1200,
     );
     final initialSymbols = await _waitForSymbols(tester, engine);
     expect(initialSymbols, greaterThan(0));
@@ -138,7 +142,31 @@ void main() {
       expect(engine.debugReferenceBasemapLoaded, isTrue);
       expect(engine.debugCitySourcePresent, isTrue);
       expect(engine.debugStyleLoadCount, 1);
-      expect(engine.debugNativeAnnotationLayerIds, hasLength(12));
+      // Conjunto exacto de capas de anotación que registra MapLibreEngine:
+      // 8 de ciudades, 4 de departamentos, 2 de ubicación actual y 2 de
+      // marcadores personales (16). El recuento antiguo (12) no incluía las
+      // de ubicación y marcadores personales, que la app agrega siempre.
+      expect(
+        engine.debugNativeAnnotationLayerIds,
+        unorderedEquals({
+          'suelosar-city-dots',
+          'suelosar-city-secondary-dots',
+          'suelosar-city-dots-zoom-95',
+          'suelosar-city-dots-zoom-115',
+          'suelosar-city-labels',
+          'suelosar-city-secondary-labels',
+          'suelosar-city-labels-zoom-95',
+          'suelosar-city-labels-zoom-115',
+          'suelosar-department-labels',
+          'suelosar-department-labels-zoom-77',
+          'suelosar-department-labels-zoom-86',
+          'suelosar-department-labels-zoom-94',
+          'suelosar-current-location-accuracy',
+          'suelosar-current-location-marker',
+          'suelosar-personal-marker-circles',
+          'suelosar-personal-markers',
+        }),
+      );
       expect(engine.debugAdministrativeBoundaryLayerIds, hasLength(3));
       final symbolsImmediatelyAfterPdf = await engine
           .debugRenderedReferenceSymbolCount();
@@ -337,8 +365,12 @@ Future<void> _moveToAndWaitForIdle(
   );
 }
 
-Future<void> _waitUntil(WidgetTester tester, bool Function() condition) async {
-  for (var attempt = 0; attempt < 200; attempt++) {
+Future<void> _waitUntil(
+  WidgetTester tester,
+  bool Function() condition, {
+  int attempts = 200,
+}) async {
+  for (var attempt = 0; attempt < attempts; attempt++) {
     if (condition()) return;
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 50)),

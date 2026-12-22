@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -114,10 +115,14 @@ void main() {
         sources.single.id,
         'soil_polygons',
       ));
+      // OBJECTID llega como texto desde la tesela: _decodeValue prefiere
+      // dartStringValue. El filtro nativo debe usar el mismo tipo que guarda
+      // la tesela para coincidir, así que se espera '939' (no 939 entero).
+      expect(selectedGg12.properties['OBJECTID'], isA<String>());
       expect(engine.debugSelectionFilters[selectionLayer], [
         '==',
         'OBJECTID',
-        939,
+        '939',
       ]);
 
       engine.setSelectedSoilFeature(
@@ -195,7 +200,13 @@ void main() {
       await _waitUntil(tester, () => selectedByTap.length > 2);
       expect(selectedByTap.last.id, '406');
       expect(selectedByTap.last.properties['SIMBC'], 'GG12');
-      expect(engine.debugSelectionFilters[selectionLayer], ['==', r'$id', 406]);
+      // El selector prefiere OBJECTID (estable entre teselas vecinas, ver
+      // MapLibreFeatureSelector.forFeature), no el id de tesela.
+      expect(engine.debugSelectionFilters[selectionLayer], [
+        '==',
+        'OBJECTID',
+        '939',
+      ]);
 
       engine.setSelectedSoilFeature(null);
       expect(engine.debugVisibleSelectionLayerIds, isEmpty);
@@ -224,6 +235,11 @@ LatLng _interiorPoint(GisFeature feature, {int? polygonIndex}) {
     final maxLon = outer.map((point) => point.longitude).reduce(_max);
     final minLat = outer.map((point) => point.latitude).reduce(_min);
     final maxLat = outer.map((point) => point.latitude).reduce(_max);
+    // Se elige el punto interior más alejado de cualquier borde. El primero
+    // que aparece en la cuadrícula puede quedar a metros del borde, y un
+    // desfase de proyección del tap lo llevaría al polígono vecino.
+    LatLng? best;
+    var bestDistance = -1.0;
     for (var row = 1; row < 24; row++) {
       for (var column = 1; column < 24; column++) {
         final candidate = LatLng(
@@ -232,10 +248,17 @@ LatLng _interiorPoint(GisFeature feature, {int? polygonIndex}) {
         );
         if (_contains(outer, candidate) &&
             !rings.skip(1).any((ring) => _contains(ring, candidate))) {
-          return candidate;
+          final distance = rings
+              .map((ring) => _distanceToRing(candidate, ring))
+              .reduce(math.min);
+          if (distance > bestDistance) {
+            bestDistance = distance;
+            best = candidate;
+          }
         }
       }
     }
+    if (best != null) return best;
   }
   throw StateError('Feature ${feature.id} has no sampleable polygon interior.');
 }
@@ -276,4 +299,31 @@ Future<void> _waitUntil(WidgetTester tester, bool Function() condition) async {
     await tester.pump();
   }
   fail('Timed out while waiting for the MapLibre selection test.');
+}
+
+/// Distancia mínima (en grados, con longitud escalada por cos(lat)) desde
+/// [point] a los segmentos de [ring].
+double _distanceToRing(LatLng point, List<LatLng> ring) {
+  final cosLat = math.cos(point.latitude * math.pi / 180);
+  double distance = double.infinity;
+  for (var i = 0; i < ring.length; i++) {
+    final a = ring[i];
+    final b = ring[(i + 1) % ring.length];
+    final ax = a.longitude * cosLat;
+    final ay = a.latitude;
+    final bx = b.longitude * cosLat;
+    final by = b.latitude;
+    final px = point.longitude * cosLat;
+    final py = point.latitude;
+    final dx = bx - ax;
+    final dy = by - ay;
+    final lengthSquared = dx * dx + dy * dy;
+    final t = lengthSquared == 0
+        ? 0.0
+        : (((px - ax) * dx + (py - ay) * dy) / lengthSquared).clamp(0.0, 1.0);
+    final cx = ax + dx * t - px;
+    final cy = ay + dy * t - py;
+    distance = math.min(distance, math.sqrt(cx * cx + cy * cy));
+  }
+  return distance;
 }

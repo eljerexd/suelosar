@@ -276,6 +276,7 @@ class MapLibreEngine implements SoilMapEngine {
   bool _showAccuracyCircle = false;
   List<LatLng> _distanceMeasurementPoints = const [];
   List<LatLng> _areaMeasurementPoints = const [];
+  bool _measurementDrawnByCaller = false;
   Color _measurementColor = Colors.blue;
   List<SoilMapMeasurementMarker> _measurementMarkers = const [];
   List<SavedMeasurement> _savedMeasurements = const [];
@@ -2806,9 +2807,13 @@ class MapLibreEngine implements SoilMapEngine {
     await _ensureMeasurementStyleSetup();
     if (_disposed) return;
     var data = MapLibreMeasurementData.build(
-      distancePoints: _distanceMeasurementPoints,
-      areaPoints: _areaMeasurementPoints,
-      activeMarkers: _measurementMarkers,
+      distancePoints: _measurementDrawnByCaller
+          ? const []
+          : _distanceMeasurementPoints,
+      areaPoints: _measurementDrawnByCaller ? const [] : _areaMeasurementPoints,
+      activeMarkers: _measurementDrawnByCaller
+          ? const []
+          : _measurementMarkers,
       activeColor: _measurementColor,
       savedMeasurements: _savedMeasurements,
       highlightedId: _highlightedMeasurementId,
@@ -2822,9 +2827,13 @@ class MapLibreEngine implements SoilMapEngine {
       return;
     }
     data = MapLibreMeasurementData.build(
-      distancePoints: _distanceMeasurementPoints,
-      areaPoints: _areaMeasurementPoints,
-      activeMarkers: _measurementMarkers,
+      distancePoints: _measurementDrawnByCaller
+          ? const []
+          : _distanceMeasurementPoints,
+      areaPoints: _measurementDrawnByCaller ? const [] : _areaMeasurementPoints,
+      activeMarkers: _measurementDrawnByCaller
+          ? const []
+          : _measurementMarkers,
       activeColor: _measurementColor,
       savedMeasurements: _savedMeasurements,
       highlightedId: _highlightedMeasurementId,
@@ -3686,10 +3695,12 @@ class MapLibreEngine implements SoilMapEngine {
   void setMeasurementGeometry({
     required List<LatLng> distancePoints,
     required List<LatLng> areaPoints,
+    bool geometryDrawnByCaller = false,
     required Color color,
     List<SoilMapMeasurementMarker> markers = const [],
   }) {
     if (_disposed) return;
+    _measurementDrawnByCaller = geometryDrawnByCaller;
     _distanceMeasurementPoints = List.unmodifiable(distancePoints);
     _areaMeasurementPoints = List.unmodifiable(areaPoints);
     _measurementColor = color;

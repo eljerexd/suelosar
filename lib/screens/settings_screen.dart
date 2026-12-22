@@ -73,21 +73,15 @@ class SettingsScreen extends StatelessWidget {
                   showComingSoon: false,
                   children: [_ReduceAnimationsSetting()],
                 ),
-                const SizedBox(height: 18),
-                // One card, two concepts kept apart only by the section's
-                // own divider + the "Caché" label: the province-manager
-                // row is Android only (nothing to show on Windows —
-                // bundled provinces there, no on-demand delivery), the
-                // cache row stays on every platform exactly as before.
-                _SettingsSection(
-                  icon: AppIcons.delete,
-                  title: 'Datos y almacenamiento',
-                  showComingSoon: false,
-                  children: [
-                    if (Platform.isAndroid) const _ProvincialMapsSetting(),
-                    const _CacheSubsection(),
-                  ],
-                ),
+                if (Platform.isAndroid) ...const [
+                  SizedBox(height: 18),
+                  _SettingsSection(
+                    icon: AppIcons.delete,
+                    title: 'Datos y almacenamiento',
+                    showComingSoon: false,
+                    children: [_ProvincialMapsSetting()],
+                  ),
+                ],
                 const SizedBox(height: 18),
                 const _SettingsSection(
                   icon: AppIcons.synchronization,
@@ -152,7 +146,8 @@ class AboutSuelosArScreen extends StatelessWidget {
                       Text(
                         'Aplicación profesional para visualizar cartas de '
                         'suelo, realizar mediciones de campo y consultar '
-                        'memorias descriptivas de la Provincia de Buenos Aires.',
+                        'memorias descriptivas de Argentina. La cobertura se '
+                        'amplía provincia por provincia.',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                           height: 1.35,
@@ -548,14 +543,6 @@ String _mapsCacheStem(File file) {
       : withoutSuffix;
 }
 
-Future<int> _mapsCacheSizeBytes() async {
-  var total = 0;
-  for (final file in await _mapsCacheFiles()) {
-    total += await file.length();
-  }
-  return total;
-}
-
 /// Real on-disk bytes used by each province's cached copy, keyed by the
 /// same stem [_mapsCacheStem] derives — a single directory scan feeding
 /// both the "Cartografía" manager's per-province cards and its "Espacio
@@ -591,7 +578,7 @@ String _provinceCacheStem(MapCoverage coverage) {
 const int _mapsCacheAutoTrimThresholdBytes = 500 * 1024 * 1024;
 
 /// Best-effort, lazy safety net — runs only when the cache size is checked
-/// (i.e. whenever Configuración's "Limpiar caché de mapas" row builds),
+/// (i.e. whenever the province map manager refreshes its sizes),
 /// never on a timer or in the background. Only ever removes an *older*
 /// duplicate for a province that already has a newer file cached; the most
 /// recently modified file per province is always kept, since that's the
@@ -634,31 +621,6 @@ Future<void> _autoTrimMapsCacheIfNeeded() async {
       // Skip a file that's still open/locked; try the next one.
     }
   }
-}
-
-/// Deletes every currently-cached copy (unlike the automatic trim above,
-/// this is the user explicitly asking to reclaim the space right now, so it
-/// removes the current file per province too, not just orphaned old ones —
-/// they're only ever a copy of what's already bundled in the app, so the
-/// map screen just recreates whichever it needs next time it's opened;
-/// nothing the user created is stored here).
-Future<bool> _clearMapsCache() async {
-  var allDeleted = true;
-  for (final file in await _mapsCacheFiles()) {
-    try {
-      await file.delete();
-    } on FileSystemException {
-      // Most likely still held open by an active map screen elsewhere in
-      // the app (Windows in particular refuses to delete open files).
-      allDeleted = false;
-    }
-  }
-  return allDeleted;
-}
-
-Future<int> _loadMapsCacheSize() async {
-  await _autoTrimMapsCacheIfNeeded();
-  return _mapsCacheSizeBytes();
 }
 
 String _formatCacheSize(int bytes) {
@@ -857,7 +819,11 @@ class _ProvinceCartographyManagerState
     final confirmed = await confirmDestructiveAction(
       context,
       title: 'Eliminar datos de $displayName',
-      message: 'Se liberarán ${_formatCacheSize(sizeBytes)}.',
+      message: sizeBytes > 0
+          ? 'Se liberarán ${_formatCacheSize(sizeBytes)}. Para volver a usar '
+                'su mapa habrá que descargarlo de nuevo.'
+          : 'Para volver a usar su mapa habrá que descargarlo de nuevo.',
+      alwaysConfirm: true,
     );
     if (!confirmed || !mounted) return;
 
@@ -971,7 +937,9 @@ class _ProvinceCartographyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
-    final sizeLabel = sizeBytes == null ? '…' : _formatCacheSize(sizeBytes!);
+    final dataLabel = sizeBytes == null
+        ? 'Datos de suelos'
+        : 'Datos de suelos · ${_formatCacheSize(sizeBytes!)}';
 
     final (
       IconData statusIcon,
@@ -1018,7 +986,7 @@ class _ProvinceCartographyCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   progress == null
-                      ? 'Datos de suelos · $sizeLabel'
+                      ? dataLabel
                       : 'Descargando · ${progress!.label}',
                   style: textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
@@ -1129,96 +1097,6 @@ class _CartographyActionButton extends StatelessWidget {
   }
 }
 
-class _ClearMapsCacheSetting extends StatefulWidget {
-  const _ClearMapsCacheSetting();
-
-  @override
-  State<_ClearMapsCacheSetting> createState() => _ClearMapsCacheSettingState();
-}
-
-class _ClearMapsCacheSettingState extends State<_ClearMapsCacheSetting> {
-  late Future<int> _sizeFuture = _loadMapsCacheSize();
-  bool _clearing = false;
-
-  Future<void> _handleTap(int currentSize) async {
-    if (currentSize <= _mapsCacheAutoTrimThresholdBytes) return;
-    final confirmed = await confirmDestructiveAction(
-      context,
-      title: 'Limpiar caché de mapas',
-      message:
-          'Se van a borrar ${_formatCacheSize(currentSize)} de mapas '
-          'preparados para uso sin conexión. Se vuelven a preparar '
-          'automáticamente la próxima vez que abras el mapa.',
-    );
-    if (!confirmed || !mounted) return;
-
-    setState(() => _clearing = true);
-    final success = await _clearMapsCache();
-    if (!mounted) return;
-    setState(() {
-      _clearing = false;
-      _sizeFuture = _mapsCacheSizeBytes();
-    });
-    AppNotification.show(
-      context,
-      message: success
-          ? 'Caché de mapas liberada.'
-          : 'No se pudo liberar la caché. Cerrá el mapa e intentá de nuevo.',
-      type: success ? AppNotificationType.success : AppNotificationType.error,
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return FutureBuilder<int>(
-      future: _sizeFuture,
-      builder: (context, snapshot) {
-        final size = snapshot.data;
-        // Below the same threshold the automatic trim uses, there's nothing
-        // worth reclaiming yet — say so and disable the button, rather than
-        // inviting a delete that would just get re-downloaded immediately.
-        final belowThreshold =
-            size != null && size <= _mapsCacheAutoTrimThresholdBytes;
-        final label = size == null
-            ? '...'
-            : belowThreshold
-            ? 'Nada que limpiar'
-            : _formatCacheSize(size);
-        return _SettingsRow(
-          title: 'Limpiar caché de mapas',
-          trailing: _clearing
-              ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: Text(
-                        label,
-                        style: Theme.of(context).textTheme.bodyMedium
-                            ?.copyWith(color: colorScheme.onSurfaceVariant),
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: 'Limpiar caché de mapas',
-                      onPressed: (size != null && !belowThreshold)
-                          ? () => unawaited(_handleTap(size))
-                          : null,
-                      icon: const Icon(AppIcons.delete, size: 20),
-                    ),
-                  ],
-                ),
-        );
-      },
-    );
-  }
-}
-
 class _NavigationSetting extends StatelessWidget {
   const _NavigationSetting({required this.title, required this.onTap});
 
@@ -1300,39 +1178,6 @@ class _ProvincialMapsSetting extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-}
-
-/// The other half of the shared "Datos y almacenamiento" card — a small
-/// "Caché" label plus the pre-existing "Limpiar caché de mapas" row.
-/// Sharing one card with [_ProvincialMapsSetting] means the two concepts
-/// are kept apart only by this label and the divider `_SettingsSection`
-/// already draws between its children, per the explicit "una sola
-/// tarjeta" requirement — not by a second card. Cross-platform: this is
-/// exactly what "Datos y almacenamiento" already showed on every platform
-/// before the cartography manager existed.
-class _CacheSubsection extends StatelessWidget {
-  const _CacheSubsection();
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 4, bottom: 2),
-          child: Text(
-            'Caché',
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ),
-        const _ClearMapsCacheSetting(),
-      ],
     );
   }
 }

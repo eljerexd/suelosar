@@ -296,9 +296,12 @@ abstract interface class SoilMapEngine {
   ///
   /// No-op for FlutterMapEngine, which renders geometry and marker widgets in
   /// `_MeasurementLayer` as before.
+  /// With [geometryDrawnByCaller] the engine keeps the points for hit tests
+  /// but leaves the active lines and fill to the caller.
   void setMeasurementGeometry({
     required List<LatLng> distancePoints,
     required List<LatLng> areaPoints,
+    bool geometryDrawnByCaller = false,
     required Color color,
     List<SoilMapMeasurementMarker> markers = const [],
   });

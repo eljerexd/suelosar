@@ -242,6 +242,7 @@ class FlutterMapEngine implements SoilMapEngine {
   void setMeasurementGeometry({
     required List<LatLng> distancePoints,
     required List<LatLng> areaPoints,
+    bool geometryDrawnByCaller = false,
     required Color color,
     List<SoilMapMeasurementMarker> markers = const [],
   }) {

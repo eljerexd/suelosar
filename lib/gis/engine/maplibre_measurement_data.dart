@@ -146,7 +146,8 @@ class MapLibreMeasurementData {
 
     return MapLibreMeasurementData(
       active: _collection(activeFeatures, snapshotVersion),
-      saved: _collection(savedFeatures, snapshotVersion),
+      // Sin versión: así solo cambia, y se reenvía, cuando cambian las guardadas.
+      saved: _collection(savedFeatures),
       snapshotVersion: snapshotVersion,
     );
   }
@@ -165,11 +166,12 @@ class MapLibreMeasurementData {
   };
 
   static String _collection(
-    List<Map<String, Object?>> features,
-    int snapshotVersion,
-  ) => jsonEncode({
+    List<Map<String, Object?>> features, [
+    int? snapshotVersion,
+  ]) => jsonEncode({
     'type': 'FeatureCollection',
-    'properties': {'snapshotVersion': snapshotVersion},
+    if (snapshotVersion != null)
+      'properties': {'snapshotVersion': snapshotVersion},
     'features': features,
   });
 

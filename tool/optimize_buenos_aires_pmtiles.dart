@@ -33,13 +33,14 @@ import 'package:pmtiles/pmtiles.dart';
 import 'package:pmtiles/src/directory.dart' as pmdir;
 import 'package:vector_tile/raw/raw_vector_tile.dart' as raw;
 
-/// The 16 attributes SuelosAR's own code reads from a Buenos Aires
+/// The 17 attributes (the 16 original ones plus SIMBOLO_CARTA, the printed
+/// map symbol) SuelosAR's own code reads from a Buenos Aires
 /// feature's properties (`lib/gis/gis_map_screen.dart`,
 /// `lib/gis/gis_soil_series.dart`, `lib/gis/engine/maplibre_engine.dart`) —
 /// everything else in the source dataset's 36-field schema is dead weight
 /// the app never touches.
 const keptAttributes = {
-  'SIMBC', 'CAP_USO', 'Nombre_UC',
+  'SIMBC', 'SIMBOLO_CARTA', 'CAP_USO', 'Nombre_UC',
   'SERIE1', 'SERIE2', 'SERIE3', 'SERIE4', 'SERIE5', 'SERIE6',
   'PORC1', 'PORC2', 'PORC3', 'PORC4', 'PORC5', 'PORC6',
   'OBJECTID',

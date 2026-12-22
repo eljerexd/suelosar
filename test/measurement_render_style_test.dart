@@ -21,11 +21,11 @@ void main() {
     );
 
     expect(normal.distance.width, 4);
-    expect(hovered.distance.width, 5.5);
-    expect(selected.distance.width, 8);
+    expect(hovered.distance.width, 4.5);
+    expect(selected.distance.width, 5);
     expect(normal.areaOutline.width, 3);
-    expect(hovered.areaOutline.width, 4.5);
-    expect(selected.areaOutline.width, 6);
+    expect(hovered.areaOutline.width, 3);
+    expect(selected.areaOutline.width, 3);
     expect(
       [
         normal.areaFillOpacity,
