@@ -25,6 +25,10 @@ Módulos dinámicos: `santaFePmtiles`, `buenosAiresPmtiles`, `cordobaPmtiles`
 - **AAB de Google Play:** según la configuración, esos tres van en módulos bajo demanda. No se
   inspeccionó un AAB.
 - **Código de la app:** trata todo Android salvo `web` como bajo demanda, sea APK o AAB.
+- **Estado de la descarga (2026-12-22):** Play puede dejar de enviar avisos si se cierra su proceso
+  (visto con San Luis: el módulo se instaló y el cartel quedó esperando). Por eso
+  `PmtilesDeliveryBridge` además consulta cada segundo `getSessionState` y los módulos instalados.
+  **PENDING:** probarlo desde una instalación de Play.
 
 Tabla completa en [gis/pmtiles.md](../gis/pmtiles.md).
 

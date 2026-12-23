@@ -2,6 +2,8 @@ package ar.com.suelosar
 
 import android.app.Activity
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import com.google.android.play.core.splitinstall.SplitInstallException
 import com.google.android.play.core.splitinstall.SplitInstallManager
@@ -39,6 +41,11 @@ class PmtilesDeliveryBridge(
         private const val CONFIRMATION_REQUEST_CODE = 0x5541
 
         private const val TAG = PmtilesAssetRefresher.TAG
+
+        private const val POLL_INTERVAL_MS = 1000L
+
+        /** Outlasts the Dart side's install timeout, so it never polls forever. */
+        private const val MAX_POLLS = 900
     }
 
     private val manager: SplitInstallManager =
@@ -61,7 +68,17 @@ class PmtilesDeliveryBridge(
      */
     var activity: Activity? = null
 
-    private val listener = SplitInstallStateUpdatedListener { state ->
+    private val pollHandler = Handler(Looper.getMainLooper())
+    private val polls = mutableMapOf<Int, Runnable>()
+    private val lastUpdates = mutableMapOf<Int, String>()
+
+    private val listener = SplitInstallStateUpdatedListener { state -> handle(state) }
+
+    /** Entry point for both the listener and the poller; repeats are dropped. */
+    private fun handle(state: SplitInstallSessionState) {
+        val update = "${state.status()} ${state.errorCode()} ${state.bytesDownloaded()}" +
+            "/${state.totalBytesToDownload()}"
+        if (lastUpdates.put(state.sessionId(), update) == update) return
         Log.i(
             TAG,
             "session ${state.sessionId()} ${statusName(state.status())}" +
@@ -78,7 +95,63 @@ class PmtilesDeliveryBridge(
         if (state.status() == SplitInstallSessionStatus.REQUIRES_USER_CONFIRMATION) {
             requestUserConfirmation(state)
         }
+        if (isTerminal(state.status())) stopPolling(state.sessionId())
     }
+
+    /**
+     * The listener alone is not enough: Play drops our notifications when the
+     * process it talks to us from is killed, and the download carries on with
+     * nobody watching. Asking for the session state reconnects every time.
+     */
+    private fun startPolling(sessionId: Int, module: String) {
+        stopPolling(sessionId)
+        var remaining = MAX_POLLS
+        val poll = object : Runnable {
+            override fun run() {
+                if (polls[sessionId] !== this) return
+                if (manager.installedModules.contains(module)) {
+                    finishInstalled(sessionId, module)
+                    return
+                }
+                manager.getSessionState(sessionId)
+                    .addOnSuccessListener { state ->
+                        if (polls[sessionId] === this && state != null) handle(state)
+                    }
+                    .addOnFailureListener { error ->
+                        Log.w(TAG, "session $sessionId state unavailable: ${error.message}")
+                    }
+                if (--remaining > 0) pollHandler.postDelayed(this, POLL_INTERVAL_MS)
+            }
+        }
+        polls[sessionId] = poll
+        pollHandler.postDelayed(poll, POLL_INTERVAL_MS)
+    }
+
+    private fun stopPolling(sessionId: Int) {
+        polls.remove(sessionId)?.let(pollHandler::removeCallbacks)
+    }
+
+    /** The module is on disk, whether or not Play ever said so. */
+    private fun finishInstalled(sessionId: Int, module: String) {
+        stopPolling(sessionId)
+        PmtilesAssetRefresher.instance?.refresh(context)
+        Log.i(TAG, "session $sessionId installed=[$module] (seen on disk)")
+        events?.success(
+            mapOf(
+                "sessionId" to sessionId,
+                "status" to statusName(SplitInstallSessionStatus.INSTALLED),
+                "errorCode" to 0,
+                "bytesDownloaded" to 0L,
+                "totalBytesToDownload" to 0L,
+                "modules" to listOf(module),
+            ),
+        )
+    }
+
+    private fun isTerminal(status: Int): Boolean =
+        status == SplitInstallSessionStatus.INSTALLED ||
+            status == SplitInstallSessionStatus.FAILED ||
+            status == SplitInstallSessionStatus.CANCELED
 
     init {
         manager.registerListener(listener)
@@ -91,6 +164,8 @@ class PmtilesDeliveryBridge(
 
     fun dispose() {
         manager.unregisterListener(listener)
+        pollHandler.removeCallbacksAndMessages(null)
+        polls.clear()
         methodChannel.setMethodCallHandler(null)
         eventChannel.setStreamHandler(null)
         events = null
@@ -143,6 +218,7 @@ class PmtilesDeliveryBridge(
                     .addOnSuccessListener { sessionId ->
                         Log.i(TAG, "install $module: session $sessionId")
                         result.success(sessionId)
+                        if (sessionId != 0) startPolling(sessionId, module)
                     }
                     .addOnFailureListener { error ->
                         // Surfaces Play's own error code when it has one, so
