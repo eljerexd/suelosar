@@ -26,6 +26,11 @@ class DeviceIdentityService {
       _deviceUuid = stored;
       return;
     }
+    await regenerate();
+  }
+
+  Future<void> regenerate() async {
+    final preferences = await SharedPreferences.getInstance();
     final generated = UuidV4.generate();
     await preferences.setString(storageKey, generated);
     _deviceUuid = generated;

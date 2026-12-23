@@ -13,6 +13,7 @@ import 'initial_history_sync.dart';
 import 'sync_logger.dart';
 import 'sync_diagnostic_recorder.dart';
 import 'sync_identity_continuity_guard.dart';
+import 'sync_identity_reset.dart';
 import 'device_registration_gate.dart';
 import 'authenticated_rpc_http_client.dart';
 import 'authenticated_session_gate.dart';
@@ -37,6 +38,12 @@ class SyncBootstrap {
   static bool _startupAttempted = false;
   static String? _startupError;
   static SyncStartupFailureKind? _startupFailureKind;
+  static bool _previousSessionMissing = false;
+
+  /// The saved session is gone and only pairing again can recover sync.
+  static bool get needsRelink =>
+      _previousSessionMissing &&
+      _startupFailureKind == SyncStartupFailureKind.identityContinuity;
 
   static bool get isConfigured => _configured;
   static bool get isConnected =>
@@ -94,6 +101,25 @@ class SyncBootstrap {
     _startupAttempted = false;
     _startupError = null;
     _startupFailureKind = null;
+    await start();
+    return isConnected;
+  }
+
+  /// Explicit user action: drops the lost identity and starts a new one.
+  static Future<bool> relinkWithNewIdentity() async {
+    if (_starting != null) await _starting;
+    if (!needsRelink) return false;
+    await _coordinator?.dispose();
+    _coordinator = null;
+    _registrationGate.invalidate();
+    _registrationResult = null;
+    _registeredAuthUserId = null;
+    _registeredDeviceUuid = null;
+    await SyncIdentityReset.run();
+    _previousSessionMissing = false;
+    _startupError = null;
+    _startupFailureKind = null;
+    _startupAttempted = false;
     await start();
     return isConnected;
   }
@@ -237,6 +263,9 @@ class SyncBootstrap {
         outcome: continuityIssue?.name ?? 'succeeded',
       );
       if (continuityIssue != null) {
+        _previousSessionMissing =
+            continuityIssue ==
+            SyncIdentityContinuityIssue.previousSessionMissing;
         _startupFailureKind = SyncStartupFailureKind.identityContinuity;
         _startupError = switch (continuityIssue) {
           SyncIdentityContinuityIssue.previousSessionMissing =>
@@ -389,6 +418,17 @@ class SyncBootstrap {
       _registrationGate.authorization.revoke();
       await _coordinator?.pause();
       _startupFailureKind = _failureKind(stage, error);
+      // A rejected refresh token removes the session during this same run.
+      // Report it now instead of waiting for the next launch.
+      final lostSession =
+          _startupFailureKind == SyncStartupFailureKind.authentication &&
+          _client != null &&
+          _client!.auth.currentSession == null &&
+          await _hasPreviousIdentity();
+      if (lostSession) {
+        _previousSessionMissing = true;
+        _startupFailureKind = SyncStartupFailureKind.identityContinuity;
+      }
       final pairingDiagnostic = error is DevicePairingException
           ? error.diagnostic
           : null;
@@ -413,6 +453,29 @@ class SyncBootstrap {
     }
   }
 
+  static Future<bool> _hasPreviousIdentity() async {
+    final preferences = await SharedPreferences.getInstance();
+    return SyncIdentityContinuityGuard.evaluate(
+          boundAuthUserId: preferences.getString(
+            SyncIdentityContinuityGuard.boundAuthUserIdStorageKey,
+          ),
+          currentAuthUserId: null,
+          hasSuccessfulSync:
+              preferences
+                  .getString(SyncCoordinator.lastSuccessfulSyncStorageKey)
+                  ?.trim()
+                  .isNotEmpty ==
+              true,
+          hasStoredGroup:
+              preferences
+                  .getString(SyncIdentityContinuityGuard.groupStorageKey)
+                  ?.trim()
+                  .isNotEmpty ==
+              true,
+        ) !=
+        null;
+  }
+
   static Future<void> dispose() async {
     await _authSubscription?.cancel();
     _authSubscription = null;
@@ -425,6 +488,7 @@ class SyncBootstrap {
     _startupAttempted = false;
     _startupError = null;
     _startupFailureKind = null;
+    _previousSessionMissing = false;
   }
 
   static Future<bool> synchronizeNow() async {

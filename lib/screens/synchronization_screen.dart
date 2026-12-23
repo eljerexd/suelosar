@@ -1,3 +1,5 @@
+import '../widgets/sync_relink_dialog.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -144,6 +146,7 @@ class _SynchronizationScreenState extends State<SynchronizationScreen> {
                             Expanded(
                               child: _DevicesCard(
                                 service: _pairingService,
+                                needsRelink: _service.needsRelink,
                                 onAdd: _openPairing,
                                 onInspect: _showDeviceInformation,
                                 onRename: _renameDevice,
@@ -157,6 +160,7 @@ class _SynchronizationScreenState extends State<SynchronizationScreen> {
                         const SizedBox(height: 18),
                         _DevicesCard(
                           service: _pairingService,
+                          needsRelink: _service.needsRelink,
                           onAdd: _openPairing,
                           onInspect: _showDeviceInformation,
                           onRename: _renameDevice,
@@ -190,7 +194,12 @@ class _SynchronizationScreenState extends State<SynchronizationScreen> {
   Future<void> _startServices() async {
     await _service.start();
     try {
-      await _pairingService.start();
+      try {
+        await _pairingService.start();
+      } catch (_) {
+        // A lost session makes registration fail; the button can still fix it.
+        if (!_service.needsRelink) rethrow;
+      }
       if (widget.openPairingOnStart) {
         if (mounted) await _openPairing();
       } else if (_pairingService.hasPeers && !_service.isSynchronizing) {
@@ -202,6 +211,18 @@ class _SynchronizationScreenState extends State<SynchronizationScreen> {
   }
 
   Future<void> _openPairing() async {
+    if (_service.needsRelink) {
+      if (!await confirmSyncRelink(context) || !mounted) return;
+      final connected = await _service.relink();
+      if (connected) {
+        try {
+          await _pairingService.start();
+        } catch (_) {
+          // Reported below through the pairing service state.
+        }
+      }
+      if (!mounted) return;
+    }
     if (!_pairingService.isConfigured) {
       AppNotification.show(
         context,
@@ -706,6 +727,7 @@ class _DeviceCard extends StatelessWidget {
 class _DevicesCard extends StatelessWidget {
   const _DevicesCard({
     required this.service,
+    required this.needsRelink,
     required this.onAdd,
     required this.onInspect,
     required this.onRename,
@@ -713,6 +735,7 @@ class _DevicesCard extends StatelessWidget {
   });
 
   final DevicePairingService service;
+  final bool needsRelink;
   final VoidCallback onAdd;
   final ValueChanged<PairedDevice> onInspect;
   final ValueChanged<PairedDevice> onRename;
@@ -737,6 +760,7 @@ class _DevicesCard extends StatelessWidget {
                     key: const ValueKey('empty-devices'),
                     loading: service.status == DevicePairingStatus.loading,
                     configured: service.isConfigured,
+                    needsRelink: needsRelink,
                   )
                 : Column(
                     key: ValueKey(
@@ -775,11 +799,13 @@ class _EmptyDevices extends StatelessWidget {
   const _EmptyDevices({
     required this.loading,
     required this.configured,
+    required this.needsRelink,
     super.key,
   });
 
   final bool loading;
   final bool configured;
+  final bool needsRelink;
 
   @override
   Widget build(BuildContext context) {
@@ -798,7 +824,9 @@ class _EmptyDevices extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: Text(
-            configured
+            needsRelink
+                ? 'Se perdió la vinculación de este dispositivo. Volvé a agregarlo.'
+                : configured
                 ? 'No hay dispositivos vinculados.'
                 : 'Configurá Supabase para vincular dispositivos.',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(

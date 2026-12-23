@@ -36,6 +36,8 @@ class SynchronizationService extends ChangeNotifier {
     InitialHistorySyncProgress Function()? initialHistoryProgress,
     SynchronizeAction? reuploadLocalDataAction,
     SynchronizeAction? retryStartupAction,
+    bool Function()? needsRelink,
+    SynchronizeAction? relinkAction,
   }) : _engine = engine ?? SyncEngine.instance,
        _connectivity = connectivity ?? ConnectivityService.instance,
        _queue = queue ?? SyncEngine.instance.queue,
@@ -58,7 +60,9 @@ class SynchronizationService extends ChangeNotifier {
            (() => SyncBootstrap.initialHistoryProgress),
        _reuploadLocalDataAction =
            reuploadLocalDataAction ?? SyncBootstrap.reuploadLocalData,
-       _retryStartupAction = retryStartupAction ?? SyncBootstrap.retryStartup;
+       _retryStartupAction = retryStartupAction ?? SyncBootstrap.retryStartup,
+       _needsRelink = needsRelink ?? (() => SyncBootstrap.needsRelink),
+       _relinkAction = relinkAction ?? SyncBootstrap.relinkWithNewIdentity;
 
   final SyncEngine _engine;
   final ConnectivityService _connectivity;
@@ -74,6 +78,8 @@ class SynchronizationService extends ChangeNotifier {
   final InitialHistorySyncProgress Function() _initialHistoryProgress;
   final SynchronizeAction _reuploadLocalDataAction;
   final SynchronizeAction _retryStartupAction;
+  final bool Function() _needsRelink;
+  final SynchronizeAction _relinkAction;
   StreamSubscription<ConnectivityStatus>? _connectivitySubscription;
   bool _started = false;
   bool _disposed = false;
@@ -120,6 +126,8 @@ class SynchronizationService extends ChangeNotifier {
     SyncStartupFailureKind.coordinator,
   }.contains(startupFailureKind);
 
+  bool get needsRelink => _needsRelink();
+
   String? get lastDownloadCursor => _lastDownloadCursor;
   String? get lastPairingRpcDiagnostic => _lastPairingRpcDiagnostic;
   bool get isBackendConfigured => _backendConfigured();
@@ -147,6 +155,20 @@ class SynchronizationService extends ChangeNotifier {
     try {
       final preferences = await SharedPreferences.getInstance();
       _operations = await _queue.readAll();
+      // Relinking replaces the device UUID; pairing must not use the old one.
+      final storedUuid = preferences.getString(
+        DeviceIdentityService.storageKey,
+      );
+      if (storedUuid != null &&
+          _device.uuid.isNotEmpty &&
+          storedUuid != _device.uuid) {
+        _device = SynchronizationDeviceDetails(
+          name: _device.name,
+          uuid: storedUuid,
+          appVersion: _device.appVersion,
+          platform: _device.platform,
+        );
+      }
       _lastSuccessfulAt = DateTime.tryParse(
         preferences.getString(SyncCoordinator.lastSuccessfulSyncStorageKey) ??
             '',
@@ -183,6 +205,13 @@ class SynchronizationService extends ChangeNotifier {
     final started = await _reuploadLocalDataAction();
     await refresh();
     return started;
+  }
+
+  Future<bool> relink() async {
+    final connected = await _relinkAction();
+    await refresh();
+    if (!_disposed) _notifyIfChanged('relink');
+    return connected;
   }
 
   Future<void> clearPendingQueue() async {
@@ -231,6 +260,7 @@ class SynchronizationService extends ChangeNotifier {
       _lastSuccessfulAt,
       lastError,
       startupFailureKind,
+      needsRelink,
       _lastDownloadCursor,
       _lastPairingRpcDiagnostic,
       isBackendConfigured,

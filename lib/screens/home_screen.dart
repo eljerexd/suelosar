@@ -656,7 +656,7 @@ class _HomeSynchronizationStatusState extends State<_HomeSynchronizationStatus>
       isScrollControlled: true,
       constraints: const BoxConstraints(maxWidth: 520),
       builder: (sheetContext) => _SynchronizationStatusContent(
-        isLinked: _isLinked,
+        isLinked: _isLinked && !_service.needsRelink,
         presentation: presentation,
         linkedDevices: _pairingService.peerCount,
         lastSuccessfulAt: _service.lastSuccessfulAt,
@@ -719,7 +719,7 @@ class _HomeSynchronizationStatusState extends State<_HomeSynchronizationStatus>
         SizedBox(
           width: 340,
           child: _SynchronizationStatusContent(
-            isLinked: _isLinked,
+            isLinked: _isLinked && !_service.needsRelink,
             presentation: presentation,
             linkedDevices: _pairingService.peerCount,
             lastSuccessfulAt: _service.lastSuccessfulAt,
@@ -746,6 +746,18 @@ class _HomeSynchronizationStatusState extends State<_HomeSynchronizationStatus>
         secondaryText: 'Un momento…',
         semanticLabel: 'Sincronización. Consultando estado.',
         showProgress: true,
+      );
+    }
+    if (_service.needsRelink) {
+      return const _HomeSyncPresentation(
+        icon: Icons.link_off_outlined,
+        color: Color(0xFFA66A13),
+        statusLabel: 'Volvé a vincular',
+        primaryText: 'Se perdió la vinculación',
+        secondaryText: 'Volvé a agregar este dispositivo.',
+        semanticLabel:
+            'Sincronización. Se perdió la vinculación. Volver a vincular.',
+        showAlert: true,
       );
     }
     if (!_isLinked) {
@@ -836,6 +848,7 @@ class _HomeSyncPresentation {
     required this.secondaryText,
     required this.semanticLabel,
     this.showProgress = false,
+    this.showAlert = false,
   });
 
   final IconData icon;
@@ -845,6 +858,7 @@ class _HomeSyncPresentation {
   final String secondaryText;
   final String semanticLabel;
   final bool showProgress;
+  final bool showAlert;
 }
 
 class _SyncStatusChip extends StatelessWidget {
@@ -898,10 +912,17 @@ class _SyncStatusChip extends StatelessWidget {
                       ),
                     )
                   else
-                    Icon(
-                      presentation.icon,
-                      size: compact ? 19 : 17,
-                      color: presentation.color,
+                    Badge(
+                      key: const ValueKey('sync-alert-badge'),
+                      isLabelVisible: presentation.showAlert,
+                      backgroundColor: presentation.color,
+                      label: const Text('!'),
+                      offset: const Offset(8, -6),
+                      child: Icon(
+                        presentation.icon,
+                        size: compact ? 19 : 17,
+                        color: presentation.color,
+                      ),
                     ),
                   if (compactLabel != null) ...[
                     const SizedBox(width: 4),
@@ -982,7 +1003,9 @@ class _SynchronizationStatusContent extends StatelessWidget {
             const SizedBox(height: 12),
             if (!isLinked) ...[
               Text(
-                'Protegé tus datos sincronizando tus dispositivos.',
+                presentation.showAlert
+                    ? 'Se perdió la vinculación de este dispositivo. Volvé a agregarlo.'
+                    : 'Protegé tus datos sincronizando tus dispositivos.',
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
