@@ -34,6 +34,12 @@ vincula a un grupo distinto del anterior, no pasan a ese grupo (re-subirlos con 
 chocaría con las políticas RLS del grupo viejo). El equipo anterior queda en la lista de los
 demás hasta quitarlo. **PENDING:** probarlo contra un proyecto hospedado y en un teléfono.
 
+## Errores de renovación sin red (2026-12-24)
+
+Un fallo reintentable (sin Internet o sin DNS) llega como error del stream de sesión. Los escuchas
+deben usar `listenToAuthState` (`lib/sync/auth_state_subscription.dart`): sin manejo de error,
+Crashlytics lo registra como fatal. La sesión se conserva; queda anotado en el diagnóstico.
+
 ## Documentos
 
 - `docs/SUPABASE_SYNC_E2E_AND_PAIRING_DIAGNOSTICS.md`, `docs/SUPABASE_LOCAL_PAIRING_SQL_QA_20261126.md`

@@ -16,6 +16,7 @@ import 'sync_identity_continuity_guard.dart';
 import 'sync_identity_reset.dart';
 import 'device_registration_gate.dart';
 import 'authenticated_rpc_http_client.dart';
+import 'auth_state_subscription.dart';
 import 'authenticated_session_gate.dart';
 import 'sync_startup_failure.dart';
 import 'supabase_sync_backend_adapter.dart';
@@ -212,30 +213,33 @@ class SyncBootstrap {
       }
       final activeClient = client;
       _client = activeClient;
-      _authSubscription ??= activeClient.auth.onAuthStateChange.listen((_) {
-        if (!_registrationGate.authorization.isAuthorized || canSynchronize) {
-          return;
-        }
-        final currentUserId = activeClient.auth.currentUser?.id;
-        _registrationGate.authorization.revoke();
-        _startupFailureKind =
-            currentUserId != null && currentUserId != _registeredAuthUserId
-            ? SyncStartupFailureKind.identityContinuity
-            : SyncStartupFailureKind.authentication;
-        _startupError =
-            _startupFailureKind == SyncStartupFailureKind.identityContinuity
-            ? 'La sesión cambió y ya no coincide con el dispositivo registrado.'
-            : 'La sesión de Supabase ya no está disponible.';
-        unawaited(
-          SyncDiagnosticRecorder.record(
-            origin: 'SyncBootstrap',
-            stage: 'revalidate_auth_session',
-            outcome: 'failed',
-            errorCategory: _startupFailureKind!.name,
-          ),
-        );
-        unawaited(_coordinator?.pause());
-      });
+      _authSubscription ??= listenToAuthState(
+        activeClient.auth.onAuthStateChange,
+        (_) {
+          if (!_registrationGate.authorization.isAuthorized || canSynchronize) {
+            return;
+          }
+          final currentUserId = activeClient.auth.currentUser?.id;
+          _registrationGate.authorization.revoke();
+          _startupFailureKind =
+              currentUserId != null && currentUserId != _registeredAuthUserId
+              ? SyncStartupFailureKind.identityContinuity
+              : SyncStartupFailureKind.authentication;
+          _startupError =
+              _startupFailureKind == SyncStartupFailureKind.identityContinuity
+              ? 'La sesión cambió y ya no coincide con el dispositivo registrado.'
+              : 'La sesión de Supabase ya no está disponible.';
+          unawaited(
+            SyncDiagnosticRecorder.record(
+              origin: 'SyncBootstrap',
+              stage: 'revalidate_auth_session',
+              outcome: 'failed',
+              errorCategory: _startupFailureKind!.name,
+            ),
+          );
+          unawaited(_coordinator?.pause());
+        },
+      );
 
       stage = 'read_local_auth_and_continuity_state';
       final preferences = await SharedPreferences.getInstance();
